@@ -305,8 +305,31 @@ const M = (() => {
         for (const m of o.marks || []) if (m.on(i) && i / N < P(t, m.at, m.at + (m.d ?? 1))) { col = m.col; tall = m.tall ? 1 : 0; }
         g.fillStyle = col; g.fillRect((i % cols) * cw, Math.floor(i / cols) * rh + (tall ? 2 : 6), Math.max(1.2, cw * .82), rh - (tall ? 4 : 12)); } } };
   }
+
+  // ---------- 춤추는 소리 막대 (2026-11-29 seewav) — 소리 크기만큼 막대가 위아래로 솟음 (seewav 와 같은 모양: 위 막대 + 아래 0.9배 흐린 막대) ----------
+  // frames: ["0012..", …] 프레임마다 막대 높이(두 자리 0~99) 문자열 (mkdata.py 가 seewav 를 돌려 받아 둔 값, 30프레임)
+  // draw(t, { frames, t0: 재생 시작 초, col, bg, rows: [frames2] (스테레오 두 줄), grow: 0~1 (막대가 자라나는 정도), loop: [a초, b초] (그 구간을 되풀이, 기본 = 전체 되풀이, false = 마지막 프레임에서 멈춤) })
+  function waveBars(x, y, w, h, par) {
+    const cv = el('canvas', null, { position: 'absolute', left: px(x), top: px(y) }, par); cv.width = w; cv.height = h; const g = cv.getContext('2d');
+    return { el: cv, draw(t, o = {}) {
+      const rows = o.rows || [o.frames], K = rows.length, cols = o.cols || [o.col || '#0FA55A', o.col2 || '#8A4FD8'];
+      g.fillStyle = o.bg || '#000'; g.fillRect(0, 0, w, h);
+      rows.forEach((fr, r) => {
+        if (!fr || !fr.length) return; let i = Math.floor((t - (o.t0 || 0)) * 30); const lp = o.loop === false ? null : (o.loop || [0, fr.length / 30]);
+        if (lp) { const a = Math.round(lp[0] * 30), L = Math.max(1, Math.round((lp[1] - lp[0]) * 30)); if (i >= a) i = a + (i - a) % L; }
+        i = clamp(i, 0, fr.length - 1); const s = fr[i], n = s.length / 2;
+        const bw = w / (n * 1.2), pad = bw * .1, mid = h * (1 + 2 * r) / (2 * K), grow = o.grow ?? 1;
+        for (let k = 0; k < n; k++) {
+          const v = +s.substr(k * 2, 2) / 99 * grow, half = .5 * v * h / K, X = pad + k * (bw + 2 * pad);
+          g.globalAlpha = 1; g.fillStyle = cols[r]; g.fillRect(X, mid - half, bw, half);
+          g.globalAlpha = .8; g.fillRect(X, mid, bw, .9 * half);
+        }
+        g.globalAlpha = 1;
+      });
+    } };
+  }
   return { C, cfg, clamp, P, eOut, eIO, eBack, lerp, popIn, out, shake, el, box, tf, esc, textW, wrap, fitSize, caption, stamp, hand, pen, ellipsePath, arrowPath, circleAround,
-    count, term, qr, scanAt, pillRender, stars, icon, iconTile, fallback, ending, run, dateCard, dayGrid,
+    count, term, qr, scanAt, pillRender, stars, icon, iconTile, fallback, ending, run, dateCard, dayGrid, waveBars,
     pill: (html, ok, x, y, w, h = 52) => { const e = box(x, y, w, h, 'pill ' + (ok ? 'ok' : 'ng')); e.innerHTML = html; return e; },
     get parent() { return parent; } };
 })();

@@ -2,13 +2,16 @@
 사용 (날짜 폴더의 demo/render 안에서): python3 ../../../tools/motion/render_thumbs.py [id ...]
   thumb.html(= tools/motion/thumb-template.html 복사) + thumbs.js 의 THUMBS 를 읽어 그림마다 ../../media/<file> 로 저장 (.jpg 는 품질 92)
   id 를 적으면 그 그림만. 장면은 3초짜리 한 장으로 돌리고 마지막 프레임을 찍음 (움직임은 모두 그 안에 끝나게)"""
-import pathlib, sys
+import os, pathlib, sys
 from playwright.sync_api import sync_playwright
 
 PAGE = pathlib.Path("thumb.html").resolve()
 OUT = pathlib.Path("../../media").resolve()
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    try:
+        b = p.chromium.launch()
+    except Exception:  # 내려받은 크롬이 없으면 설치된 크롬을 씀 (render_motion.py 와 같은 방식, 2026-11-29)
+        b = p.chromium.launch(executable_path=next(e for e in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/opt/pw-browsers/chromium-1243/chrome-linux/chrome") if os.path.exists(e)))
     ids = sys.argv[1:]
     if not ids:
         t = b.new_page(); t.goto(PAGE.as_uri() + "?s=__none&mode=thumb&w=100&h=100")

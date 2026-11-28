@@ -1,0 +1,192 @@
+{
+ "install": {
+  "venv_sec": 2.01,
+  "pip_sec": 0.9,
+  "rc": 0,
+  "packages": {
+   "numpy": "2.5.5",
+   "pip": "26.2.2",
+   "pycairo": "1.29.2",
+   "seewav": "0.1.1",
+   "tqdm": "4.70.1"
+  },
+  "n_with": 3,
+  "site_mb": 64.3,
+  "self_kb": 11.8,
+  "numpy_mb": 52.8,
+  "python": "3.13.18",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright ",
+  "first_pip_sec": 7.09,
+  "note": "pip_sec 는 같은 작업 공간 두 번째 설치(내려받은 파일 캐시 사용 가능). 첫 설치(새 가상환경, 2026-11-29 같은 날 /tmp/sw)는 7.09초"
+ },
+ "default": {
+  "sec": 11.13,
+  "rc": 0,
+  "cmd": "seewav 가상노래.mp3",
+  "w": 480,
+  "h": 300,
+  "fps": "60/1",
+  "audio": true,
+  "len": 30.0,
+  "mb": 2.12
+ },
+ "youtube": {
+  "sec": 52.25,
+  "rc": 0,
+  "cmd": "seewav -W 1920 -H 1080 -r 30 가상노래.mp3 유튜브.mp4",
+  "w": 1920,
+  "h": 1080,
+  "fps": "30/1",
+  "audio": true,
+  "len": 30.0,
+  "mb": 2.8,
+  "tmp_peak_mb": 8.7
+ },
+ "shorts": {
+  "sec": 53.05,
+  "rc": 0,
+  "cmd": "seewav -W 1080 -H 1920 -r 30 가상노래.mp3 쇼츠.mp4",
+  "w": 1080,
+  "h": 1920,
+  "fps": "30/1",
+  "audio": true,
+  "len": 30.0,
+  "mb": 2.82
+ },
+ "color_white": {
+  "sec": 24.61,
+  "rc": 0,
+  "cmd": "seewav -W 1280 -H 720 -r 30 -c 1,0.45,0.1 --white 가상노래.mp3 주황흰바탕.mp4",
+  "w": 1280,
+  "h": 720,
+  "fps": "30/1",
+  "audio": true,
+  "len": 30.0,
+  "mb": 2.85
+ },
+ "bars100": {
+  "sec": 26.1,
+  "rc": 0,
+  "cmd": "seewav -W 1280 -H 720 -r 30 -B 100 가상노래.mp3 막대100.mp4",
+  "w": 1280,
+  "h": 720,
+  "fps": "30/1",
+  "audio": true,
+  "len": 30.0,
+  "mb": 4.15
+ },
+ "bars20": {
+  "sec": 25.34,
+  "rc": 0,
+  "cmd": "seewav -W 1280 -H 720 -r 30 -B 20 가상노래.mp3 막대20.mp4",
+  "w": 1280,
+  "h": 720,
+  "fps": "30/1",
+  "audio": true,
+  "len": 30.0,
+  "mb": 1.21
+ },
+ "stereo": {
+  "sec": 26.16,
+  "rc": 0,
+  "cmd": "seewav -W 1280 -H 720 -r 30 --stereo 가상노래.wav 스테레오.mp4",
+  "w": 1280,
+  "h": 720,
+  "fps": "30/1",
+  "audio": true,
+  "len": 30.0,
+  "mb": 3.47
+ },
+ "stereo_mono": {
+  "sec": 0.25,
+  "rc": 1,
+  "cmd": "seewav --stereo 가상말소리.wav x.mp4",
+  "err": "AssertionError: stereo requires stereo audio file"
+ },
+ "seek": {
+  "sec": 8.86,
+  "rc": 0,
+  "cmd": "seewav -W 1280 -H 720 -r 30 -s 14 -d 10 가상노래.mp3 후렴10초.mp4",
+  "w": 1280,
+  "h": 720,
+  "fps": "30/1",
+  "audio": true,
+  "len": 10.0,
+  "mb": 0.94
+ },
+ "talk": {
+  "sec": 17.05,
+  "rc": 0,
+  "cmd": "seewav -W 1280 -H 720 -r 30 가상말소리.mp3 말소리.mp4",
+  "w": 1280,
+  "h": 720,
+  "fps": "30/1",
+  "audio": true,
+  "len": 20.0,
+  "mb": 1.36
+ },
+ "long_default": {
+  "sec": 60.69,
+  "rc": 0,
+  "cmd": "seewav 가상노래3분.wav 3분기본.mp4",
+  "w": 480,
+  "h": 300,
+  "fps": "60/1",
+  "audio": true,
+  "len": 180.0,
+  "mb": 11.53
+ },
+ "long_youtube": {
+  "sec": 316.04,
+  "rc": 0,
+  "cmd": "seewav -W 1920 -H 1080 -r 30 가상노래3분.wav 3분유튜브.mp4",
+  "w": 1920,
+  "h": 1080,
+  "fps": "30/1",
+  "audio": true,
+  "len": 180.0,
+  "mb": 15.52,
+  "tmp_peak_mb": 52.0
+ },
+ "err_video": {
+  "sec": 0.15,
+  "rc": 1,
+  "cmd": "seewav 화면있는영상.mp4 y.mp4",
+  "err": "ValueError: 화면있는영상.mp4 should contain only audio."
+ },
+ "err_missing": {
+  "sec": 0.15,
+  "rc": 1,
+  "cmd": "seewav 없는노래.mp3 y.mp4",
+  "err": "OSError: 없는노래.mp3 does not exist or is of a wrong type."
+ },
+ "err_odd": {
+  "sec": 2.21,
+  "rc": 1,
+  "cmd": "seewav -W 1281 -H 720 -r 30 -d 3 가상노래.mp3 홀수.mp4",
+  "err": "subprocess.CalledProcessError: Command '['ffmpeg', '-y', '-loglevel', 'panic', '-r', '30', '-f', 'image2', '-s', '1281x720', '-i', '%06d.png', '-i', PosixPath('/tmp/seewav-bench/가상노래.mp3'), '-t', '3.0', '-c:a', 'aac', '-vcodec', 'libx264', '-crf', '10', '-pix_fmt', 'yuv420p', PosixPath('/tmp/seewav-",
+  "err_short": "subprocess.CalledProcessError: Command '['ffmpeg', … returned non-zero exit status 187.",
+  "out_bytes": 0
+ },
+ "space_name": {
+  "sec": 1.41,
+  "rc": 0,
+  "cmd": "seewav -d 3 내 노래.mp3 내 노래 영상.mp4",
+  "w": 480,
+  "h": 300,
+  "fps": "60/1",
+  "audio": true,
+  "len": 3.0,
+  "mb": 0.22
+ },
+ "overwrite": {
+  "rc": 0,
+  "before_mb": 2.12,
+  "after_mb": 0.22,
+  "asked": false
+ },
+ "no_ffmpeg": {
+  "rc": 1,
+  "err": "FileNotFoundError: [Errno 2] No such file or directory: 'ffprobe'"
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "collage": {
+  "sec": 0.69,
+  "scores": [
+   0.91,
+   0.9,
+   0.88,
+   0.92,
+   0.8,
+   0.79
+  ],
+  "size": [
+   1920,
+   1080
+  ],
+  "people": 6,
+  "cat": 1,
+  "default_name": "가상단체사진_anonymized.jpg"
+ },
+ "modes": {
+  "mosaic": 0.6,
+  "solid": 0.58,
+  "img": 0.6,
+  "scores": 0.64
+ },
+ "conditions": [
+  {
+   "kind": "기본",
+   "th02": 0.91,
+   "n02": 1,
+   "th005": 0.91,
+   "n005": 2
+  },
+  {
+   "kind": "작게 (얼굴 폭 약 26px)",
+   "th02": 0.81,
+   "n02": 1,
+   "th005": 0.81,
+   "n005": 1
+  },
+  {
+   "kind": "아주 작게 (얼굴 폭 약 13px)",
+   "th02": 0.49,
+   "n02": 1,
+   "th005": 0.49,
+   "n005": 1
+  },
+  {
+   "kind": "점처럼 작게 (얼굴 폭 약 7px)",
+   "th02": 0,
+   "n02": 0,
+   "th005": 0.11,
+   "n005": 1
+  },
+  {
+   "kind": "아주 어둡게 (밝기 5%)",
+   "th02": 0.86,
+   "n02": 1,
+   "th005": 0.86,
+   "n005": 1
+  },
+  {
+   "kind": "흑백",
+   "th02": 0.9,
+   "n02": 1,
+   "th005": 0.9,
+   "n005": 2
+  },
+  {
+   "kind": "조금 흐리게",
+   "th02": 0.88,
+   "n02": 1,
+   "th005": 0.88,
+   "n005": 1
+  },
+  {
+   "kind": "많이 흐리게",
+   "th02": 0,
+   "n02": 0,
+   "th005": 0.16,
+   "n005": 1
+  },
+  {
+   "kind": "거꾸로 180도",
+   "th02": 0.69,
+   "n02": 1,
+   "th005": 0.69,
+   "n005": 2
+  },
+  {
+   "kind": "마스크 (코·입 가림)",
+   "th02": 0.67,
+   "n02": 1,
+   "th005": 0.67,
+   "n005": 1
+  },
+  {
+   "kind": "선글라스 + 마스크",
+   "th02": 0.45,
+   "n02": 1,
+   "th005": 0.45,
+   "n005": 1
+  },
+  {
+   "kind": "눈 아래 전부 가림",
+   "th02": 0,
+   "n02": 0,
+   "th005": 0.07,
+   "n005": 2
+  }
+ ],
+ "cat": {
+  "th02": [],
+  "th005": [
+   0.06
+  ]
+ },
+ "smiley": {
+  "th02": [],
+  "th005": []
+ },
+ "thresh": {
+  "0.02": 62,
+  "0.05": 9,
+  "0.2": 6,
+  "0.5": 6,
+  "0.7": 6,
+  "0.9": 3
+ },
+ "big": {
+  "default_sec": 1.81,
+  "default_n": 6,
+  "scale_sec": 0.54,
+  "scale_n": 6
+ },
+ "video": {
+  "src": {
+   "programs": [],
+   "streams": [
+    {
+     "codec_type": "video",
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "30/1"
+    },
+    {
+     "codec_type": "audio",
+     "r_frame_rate": "0/0"
+    }
+   ],
+   "format": {
+    "duration": "12.000000",
+    "size": "2019332"
+   }
+  },
+  "default_sec": 35.91,
+  "default_streams": [
+   "video"
+  ],
+  "default_size": 1883056,
+  "keep_sec": 39.1,
+  "keep_streams": [
+   "video",
+   "audio"
+  ],
+  "keep_size": 1996929,
+  "scale_sec": 13.84
+ },
+ "exif": {
+  "src": [
+   true,
+   3
+  ],
+  "default": [
+   false,
+   0
+  ],
+  "keep": [
+   true,
+   3
+  ]
+ },
+ "folder": {
+  "sec": 0.82,
+  "after1": [
+   "가상단체사진.jpg",
+   "가상단체사진_anonymized.jpg",
+   "고양이.jpg",
+   "고양이_anonymized.jpg",
+   "위치정보사진.jpg",
+   "위치정보사진_anonymized.jpg"
+  ],
+  "after2": [
+   "가상단체사진.jpg",
+   "가상단체사진_anonymized.jpg",
+   "가상단체사진_anonymized_anonymized.jpg",
+   "고양이.jpg",
+   "고양이_anonymized.jpg",
+   "고양이_anonymized_anonymized.jpg",
+   "위치정보사진.jpg",
+   "위치정보사진_anonymized.jpg",
+   "위치정보사진_anonymized_anonymized.jpg"
+  ]
+ },
+ "overwrite": {
+  "before": 38702,
+  "after": 198574,
+  "out": "Input:  /home/claude/daily-github-pick/2026-11-30-deface/demo/sample/가상단체사진.jpg\nOutput: /home/claude/daily-github-pick/2026-11-30-deface/demo/work/덮어쓰기.jpg"
+ },
+ "errors": {
+  "notfound": [
+   0.2,
+   0,
+   "Input:  /home/claude/daily-github-pick/2026-11-30-deface/demo/work/없는사진.jpg\nOutput: /home/claude/daily-github-pick/2026-11-30-deface/demo/work/없는사진_anonymized.jpg\nFile /home/claude/daily-github-pick/2026-11-30-deface/demo/work/없는사진.jpg not found. Skipping..."
+  ],
+  "txt": [
+   0.2,
+   0,
+   "Input:  /home/claude/daily-github-pick/2026-11-30-deface/demo/work/메모.txt\nOutput: /home/claude/daily-github-pick/2026-11-30-deface/demo/work/메모_anonymized.txt\nFile /home/claude/daily-github-pick/2026-11-30-deface/demo/work/메모.txt has an unknown type text/plain. Skipping..."
+  ],
+  "cam": [
+   0.52,
+   0,
+   "Input:  <video0>\nOutput: None\nCould not find video device <video0>. Please set a valid input."
+  ],
+  "space_noquote": [
+   0.36,
+   0,
+   "Input:  내\nOutput: 내_anonymized\nFile 내 not found. Skipping...\nInput:  사진.jpg\nOutput: 사진_anonymized.jpg\nFile 사진.jpg not found. Skipping...\n\nBatch progress:   0%|          | 0/2 [00:00<?, ?it/s]\nBatch progress: 100%|██████████| 2/2 [00:00<00:00, 12464.50it/s]"
+  ]
+ },
+ "pym": {
+  "m_deface": [
+   0.01,
+   1,
+   "/tmp/claude-0/w/venv/bin/python: No module named deface.__main__; 'deface' is a package and cannot be directly executed"
+  ],
+  "m_deface_deface": [
+   0.17,
+   0,
+   "1.5.0"
+  ]
+ },
+ "bat_check": {
+  "blur": [
+   0.56,
+   0
+  ],
+  "mosaic": [
+   0.64,
+   0
+  ],
+  "solid": [
+   0.58,
+   0
+  ],
+  "video_mosaic_k": [
+   37.57,
+   0,
+   [
+    "video",
+    "audio"
+   ]
+  ]
+ },
+ "install": {
+  "sec": 10.94,
+  "version": "1.5.0",
+  "python": "3.13.18",
+  "n_with": 12,
+  "site_mb": 697,
+  "self_mb": 7.1,
+  "wheel_mb": 6.85,
+  "opencv_mb": 288,
+  "imageio_ffmpeg_mb": 165,
+  "packages": {
+   "deface": "1.5.0",
+   "ImageIO": "2.38.2",
+   "imageio-ffmpeg": "0.8.2",
+   "lazy-loader": "0.6",
+   "networkx": "3.7",
+   "numpy": "2.5.5",
+   "opencv-python": "5.1.0.95",
+   "packaging": "26.4",
+   "pillow": "13.0.0",
+   "scikit-image": "0.26.0",
+   "scipy": "1.18.1",
+   "tifffile": "2026.11.26",
+   "tqdm": "4.70.1"
+  },
+  "note": "2026-11-30 새 가상환경 첫 설치 10.94초(pip install deface). onnxruntime 없음 → OpenCV로 얼굴 찾기(auto). ffmpeg는 imageio-ffmpeg 안에 들어 있어 따로 설치하지 않음"
+ }
+}

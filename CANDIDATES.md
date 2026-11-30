@@ -69,7 +69,7 @@
 | ✅ Day 29 (segno) | heuer/segno · redacted/XKCD-password-generator | 와이파이 QR · 외우기 쉬운 비밀번호 | 독일·개인 | 800·1.4천 | pip `segno`·`xkcdpass` | 성공 (11/24 재확인: segno 1.6.6, 설치 0.61초·함께 설치되는 프로그램 0개, 와이파이 QR 0.06초 29칸·zxing-cpp 읽기 OK(한글 이름), MECARD 33칸·vCard 41칸, 한글 984자까지, 가운데 10% 가림은 H만 성공·15%는 모두 실패, 색 5가지 OK, 여백 0칸은 어두운 바탕에서 실패, 1,000장 2.1초, `python -m segno` 안 됨 → `-m segno.cli`, 휴대폰 카메라 확인 못 함, 별 822) | zxcvbn 편과 묶기 | ★3 |
 |  | sml2h3/ddddocr | 보안문자(캡차) 읽는 AI | 중국 | 1.5만 | pip `ddddocr` | 5자 중 4자 | 캡차는 사람만 읽을까? | ★3 |
 |  | ShieldMnt/invisible-watermark | AI 그림에 숨은 표식 | 미국 | 2천 | pip `invisible-watermark` | 파이썬 + dwtDctSvd 방식만 안정 | AI 그림의 숨은 도장 | ★3 |
-|  | kerrickstaley/genanki · miurahr/pykakasi | Anki 카드 파일 만들기 · 일본어 한자 읽기 | 미국·일본 | 2.8천·500 | pip | 성공 | 여행 회화 카드 1초 | ★3 |
+| ✅ Day 38 (genanki) | kerrickstaley/genanki · miurahr/pykakasi | Anki 카드 파일 만들기 · 일본어 한자 읽기 | 미국·일본 | 2.8천·500 | pip | 성공 (12/1 재확인: genanki 0.13.1, 설치 1.0초·함께 설치되는 프로그램 4개 약 3.6MB, 명령어 없음 → 예제 파일 단어장만들기.py, 가상 단어 40개 → 카드 80장 0.02초·52.2KB, Anki 공식 파이썬 라이브러리 anki 26.09.4로 불러오기 확인(Anki 화면 프로그램 없음), 빈칸 문장 10개 → 17장, 그림 5+소리 1 → 77KB, 기본 GUID로 고쳐 다시 넣으면 48개(중복 3)·앞면 GUID 45개, 1초 안 다시 만들면 반영 안 됨, CP949 CSV는 UTF-8로 읽으면 오류, 1만 개 0.24초·3.12MB) | 여행 회화 카드 1초 | ★3 |
 
 ## 호기심·재미
 | 추천 | 저장소 | 한 줄 | 만든 곳 | 별 | 설치 | 테스트 결과 | 숏폼 훅 | 쓸모 |

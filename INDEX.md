@@ -42,3 +42,4 @@
 | 35 | 2026-11-28 | [MiniMax-AI/MiniMax-H3-Image](https://github.com/MiniMax-AI/MiniMax-H3-Image) | 글·참고 그림으로 약 1,600만 화소 그림을 만들고 고치는 공개 그림 AI, 공식 최소 VRAM 표기 없음 · 공식 예시는 80GB 그래픽카드에서 번갈아 올려 최고 약 65GB · 모델 라이선스 제외 지역에 대한민국 포함 | 이미지·AI 생성 | 사양체크 | 477 | [바로가기](2026-11-28-spec-MiniMax-H3-Image/) |
 | 36 | 2026-11-29 | [adefossez/seewav](https://github.com/adefossez/seewav) | 노래·녹음 파일을 넣으면 소리 크기만큼 막대가 솟는 영상(mp4)으로 바꿔 주는 무료 '음악 분수' (ffmpeg 따로 설치 · 모양은 막대 하나) | 소리·영상 | ★★★☆☆ | 340 | [바로가기](2026-11-29-seewav/) |
 | 37 | 2026-11-30 | [ORB-HD/deface](https://github.com/ORB-HD/deface) | 사진·영상을 넣으면 얼굴만 찾아 흐림·모자이크·검은 상자로 가려 주는 무료 '얼굴 흐림 스티커' (아주 작은·많이 가린 얼굴은 놓침 · 위치 정보 기본 삭제) | 개인정보·사진 | ★★★½☆ | 1,647 | [바로가기](2026-11-30-deface/) |
+| 38 | 2026-12-01 | [kerrickstaley/genanki](https://github.com/kerrickstaley/genanki) | 단어 목록(CSV)을 Anki 암기 카드 파일(.apkg)로 찍어 주는 무료 '단어 카드 인쇄소' (파이썬 예제 파일 필요 · 다시 만들 땐 카드 번호 고정) | 공부·암기 | ★★★☆☆ | 2,832 | [바로가기](2026-12-01-genanki/) |

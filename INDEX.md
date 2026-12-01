@@ -43,3 +43,4 @@
 | 36 | 2026-11-29 | [adefossez/seewav](https://github.com/adefossez/seewav) | 노래·녹음 파일을 넣으면 소리 크기만큼 막대가 솟는 영상(mp4)으로 바꿔 주는 무료 '음악 분수' (ffmpeg 따로 설치 · 모양은 막대 하나) | 소리·영상 | ★★★☆☆ | 340 | [바로가기](2026-11-29-seewav/) |
 | 37 | 2026-11-30 | [ORB-HD/deface](https://github.com/ORB-HD/deface) | 사진·영상을 넣으면 얼굴만 찾아 흐림·모자이크·검은 상자로 가려 주는 무료 '얼굴 흐림 스티커' (아주 작은·많이 가린 얼굴은 놓침 · 위치 정보 기본 삭제) | 개인정보·사진 | ★★★½☆ | 1,647 | [바로가기](2026-11-30-deface/) |
 | 38 | 2026-12-01 | [kerrickstaley/genanki](https://github.com/kerrickstaley/genanki) | 단어 목록(CSV)을 Anki 암기 카드 파일(.apkg)로 찍어 주는 무료 '단어 카드 인쇄소' (파이썬 예제 파일 필요 · 다시 만들 땐 카드 번호 고정) | 공부·암기 | ★★★☆☆ | 2,832 | [바로가기](2026-12-01-genanki/) |
+| 39 | 2026-12-02 | [li-plus/seam-carving](https://github.com/li-plus/seam-carving) | 사진 속 주인공은 그대로 두고 빈 하늘 같은 줄만 빼서 비율을 바꾸는 무료 '사진 수선집' (파이썬 예제 파일 필요 · 빈 곳이 적으면 찌그러짐) | 사진·이미지 | ★★★☆☆ | 120 | [바로가기](2026-12-02-seam-carving/) |

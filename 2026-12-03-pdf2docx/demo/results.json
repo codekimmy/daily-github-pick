@@ -1,0 +1,184 @@
+{
+ "version": "0.5.13",
+ "pymupdf": "2.2",
+ "notice_first_s": 0.75,
+ "notice_s": 0.54,
+ "notice": {
+  "paragraphs_nonempty": 8,
+  "tables": 2,
+  "images": 0,
+  "table_shapes": [
+   [
+    10,
+    4
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "kb": 37.9,
+  "text_pct": 83.1,
+  "pdf_chars": 497,
+  "docx_chars": 497,
+  "table_rows": [
+   [
+    "구분",
+    "11월",
+    "12월",
+    "증감"
+   ],
+   [
+    "일반관리비",
+    "38,500원",
+    "38,500원",
+    "변동 없음"
+   ],
+   [
+    "청소비",
+    "12,000원",
+    "12,000원",
+    "변동 없음"
+   ],
+   [
+    "경비비",
+    "21,400원",
+    "21,400원",
+    "변동 없음"
+   ],
+   [
+    "승강기 유지비",
+    "4,800원",
+    "4,800원",
+    "변동 없음"
+   ],
+   [
+    "난방비",
+    "31,200원",
+    "58,700원",
+    "+27,500원"
+   ],
+   [
+    "급탕비",
+    "9,800원",
+    "13,600원",
+    "+3,800원"
+   ],
+   [
+    "세대 전기료",
+    "46,300원",
+    "51,900원",
+    "+5,600원"
+   ],
+   [
+    "세대 수도료",
+    "15,700원",
+    "15,100원",
+    "-600원"
+   ],
+   [
+    "합계",
+    "179,700원",
+    "216,000원",
+    "+36,300원"
+   ]
+  ],
+  "docx_pages": 1,
+  "pdf_spaces": 79,
+  "docx_spaces": 79,
+  "title": "2026년 12월 관리비 안내문"
+ },
+ "edit_cells_changed": 4,
+ "font_split_s": 0.65,
+ "font_split": {
+  "paragraphs_nonempty": 6,
+  "tables": 2,
+  "images": 0,
+  "table_shapes": [
+   [
+    10,
+    4
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "kb": 39.8,
+  "pdf_spaces": 79,
+  "docx_spaces": 25,
+  "title": "2026년 12월관리비안내문"
+ },
+ "minutes_s": 0.69,
+ "minutes": {
+  "paragraphs_nonempty": 15,
+  "tables": 1,
+  "images": 3,
+  "table_shapes": [
+   [
+    6,
+    5
+   ]
+  ],
+  "kb": 49.7,
+  "text_pct": 86.2,
+  "pdf_chars": 500,
+  "docx_chars": 521,
+  "docx_pages": 3,
+  "log_tail": [
+   "[INFO] (1/2) Page 1",
+   "[INFO] (2/2) Page 2",
+   "[INFO] Terminated in 0.25s."
+  ]
+ },
+ "pages_s": 0.5,
+ "pages_only": {
+  "paragraphs_nonempty": 3,
+  "tables": 1,
+  "images": 0,
+  "table_shapes": [
+   [
+    6,
+    5
+   ]
+  ],
+  "kb": 37.1,
+  "first_line": "4. 회비 정산"
+ },
+ "pages_one_based_first_line": "4. 회비 정산",
+ "default_name": [
+  "독서모임회의록.docx",
+  "독서모임회의록.pdf"
+ ],
+ "scan_s": 0.4,
+ "scan": {
+  "paragraphs_nonempty": 0,
+  "tables": 0,
+  "images": 1,
+  "table_shapes": [],
+  "kb": 160.5,
+  "pdf_chars": 0,
+  "docx_chars": 0
+ },
+ "pw_none_s": 0.33,
+ "pw_none_rc": 1,
+ "pw_none_msg": [
+  "[ERROR] Require password for /home/claude/daily-github-pick/2026-12-03-pdf2docx/demo/out/암호안내문.pdf."
+ ],
+ "pw_none_docx_exists": false,
+ "pw_s": 0.68,
+ "pw_rc": 0,
+ "pw_docx_exists": true,
+ "pw_wrong_msg": [
+  "[ERROR] Incorrect password."
+ ],
+ "missing_msg": "pymupdf.FileNotFoundError: no such file: '/home/claude/daily-github-pick/2026-12-03-pdf2docx/demo/sample/없는파일.pdf'",
+ "big_pages": 20,
+ "big_s": 2.05,
+ "big_tables": 10,
+ "install": {
+  "seconds": 6.0,
+  "size_mb": 467,
+  "extra_packages": 19
+ }
+}

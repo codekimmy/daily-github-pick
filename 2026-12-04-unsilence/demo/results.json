@@ -1,0 +1,238 @@
+{
+ "sample": {
+  "lecture": 99.66,
+  "lecture_talk": 41.66,
+  "lecture_quiet": 56.0,
+  "lecture_sentences": 10,
+  "podcast": 50.56
+ },
+ "iv_lecture": {
+  "n": 21,
+  "silent": 11,
+  "audible": 10,
+  "silent_sec": 59.58,
+  "audible_sec": 40.02
+ },
+ "iv_fan": {
+  "n": 1,
+  "silent": 0,
+  "audible": 1,
+  "silent_sec": 0,
+  "audible_sec": 99.6
+ },
+ "iv_fan_sl25": {
+  "n": 50,
+  "silent": 25,
+  "audible": 25,
+  "silent_sec": 16.76,
+  "audible_sec": 82.84
+ },
+ "iv_fan_sl20": {
+  "n": 21,
+  "silent": 11,
+  "audible": 10,
+  "silent_sec": 59.68,
+  "audible_sec": 39.92
+ },
+ "iv_fan_sl15": {
+  "n": 21,
+  "silent": 11,
+  "audible": 10,
+  "silent_sec": 59.98,
+  "audible_sec": 39.62
+ },
+ "basic": {
+  "sec": 7.59,
+  "rc": 0,
+  "src": 99.6,
+  "out": 50.85,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "",
+  "saved_pct": 48.9
+ },
+ "binge": {
+  "sec": 6.64,
+  "rc": 0,
+  "src": 99.6,
+  "out": 41.08,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "-as 1.25 -ss 8",
+  "saved_pct": 58.8
+ },
+ "fast_ss20": {
+  "sec": 7.11,
+  "rc": 0,
+  "src": 99.6,
+  "out": 44.68,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "-ss 20",
+  "saved_pct": 55.1
+ },
+ "mute_silent": {
+  "sec": 7.06,
+  "rc": 0,
+  "src": 99.6,
+  "out": 50.85,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "-sv 0",
+  "saved_pct": 48.9
+ },
+ "fan": {
+  "sec": 10.71,
+  "rc": 0,
+  "src": 99.6,
+  "out": 99.65,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "",
+  "saved_pct": -0.1
+ },
+ "fan_sl25": {
+  "sec": 11.72,
+  "rc": 0,
+  "src": 99.6,
+  "out": 92.31,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "-sl -25",
+  "saved_pct": 7.3
+ },
+ "fan_sl20": {
+  "sec": 7.57,
+  "rc": 0,
+  "src": 99.6,
+  "out": 50.81,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "-sl -20",
+  "saved_pct": 49.0
+ },
+ "fan_sl15": {
+  "sec": 7.09,
+  "rc": 0,
+  "src": 99.6,
+  "out": 50.55,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "-sl -15",
+  "saved_pct": 49.2
+ },
+ "podcast_ao": {
+  "sec": 0.99,
+  "rc": 0,
+  "src": 50.63,
+  "out": 29.05,
+  "streams": [
+   "audio"
+  ],
+  "opts": "-ao",
+  "saved_pct": 42.6
+ },
+ "podcast_mp3_noao": {
+  "sec": 180.08,
+  "rc": "timeout",
+  "src": 50.63,
+  "out": null,
+  "streams": [],
+  "opts": ""
+ },
+ "no_audio": {
+  "sec": 180.01,
+  "rc": "timeout",
+  "src": 99.6,
+  "out": null,
+  "streams": [],
+  "opts": ""
+ },
+ "space_name": {
+  "sec": 6.61,
+  "rc": 0,
+  "src": 99.6,
+  "out": 50.85,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "",
+  "saved_pct": 48.9
+ },
+ "exists_no_y": {
+  "rc": 0,
+  "log": "",
+  "size_after": 1
+ },
+ "ten_min": {
+  "sec": 37.89,
+  "rc": 0,
+  "src": 597.65,
+  "out": 306.51,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "",
+  "saved_pct": 48.7
+ },
+ "ten_min_t4": {
+  "sec": 31.57,
+  "rc": 0,
+  "src": 597.65,
+  "out": 306.51,
+  "streams": [
+   "video",
+   "audio"
+  ],
+  "opts": "-t 4",
+  "saved_pct": 48.7
+ },
+ "install": {
+  "sec": 0.52,
+  "packages": [
+   "colorama 0.4.6",
+   "commonmark 0.9.2",
+   "pip 26.2.2",
+   "Pygments 2.21.0",
+   "rich 10.10.0",
+   "setuptools 79.0.1",
+   "unsilence 1.0.9"
+  ],
+  "error_without_setuptools": "ModuleNotFoundError: No module named 'pkg_resources'",
+  "setuptools_sec": 0.52,
+  "help_rc_after": 0,
+  "site_mb": 22.3,
+  "python": "3.13.18"
+ },
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "cpu": 4,
+ "quiet_db": {
+  "lec": -52.6,
+  "fan": -25.5,
+  "talk": -9.6,
+  "fan_max": -21.6
+ },
+ "frames": {
+  "orig_board": 41.89,
+  "res_board_orig": 75.17,
+  "res_board": 38.21
+ }
+}

@@ -1,0 +1,525 @@
+{
+ "plain1": {
+  "sec": 8.11,
+  "rc": 0,
+  "warn": false,
+  "args": "",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 599.0,
+  "cover": 11.41,
+  "md5": "939c177ca3"
+ },
+ "plain2": {
+  "sec": 8.53,
+  "rc": 0,
+  "warn": false,
+  "args": "",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 585.0,
+  "cover": 6.02,
+  "md5": "bd65f00946"
+ },
+ "seed_a": {
+  "sec": 7.57,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 1004 --seed 1004",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 87.0,
+  "cover": 2.76,
+  "md5": "ba679f9691"
+ },
+ "seed_b": {
+  "sec": 7.43,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 1004 --seed 1004",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 87.0,
+  "cover": 2.76,
+  "md5": "ba679f9691"
+ },
+ "seed_c": {
+  "sec": 7.05,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 1004 --seed 1005",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 195.3,
+  "cover": 4.4,
+  "md5": "59586ca958"
+ },
+ "rnd1": {
+  "sec": 8.23,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 1 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 38.9,
+  "cover": 1.53,
+  "md5": "a6c1224b05"
+ },
+ "rnd2": {
+  "sec": 7.53,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 2 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 1036.8,
+  "cover": 16.64,
+  "md5": "c2d42a1103"
+ },
+ "rnd3": {
+  "sec": 8.66,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 3 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 63.5,
+  "cover": 2.69,
+  "md5": "70a65cf96c"
+ },
+ "rnd4": {
+  "sec": 5.69,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 4 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 461.6,
+  "cover": 6.71,
+  "md5": "def79151d7"
+ },
+ "rnd5": {
+  "sec": 7.25,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 5 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 475.4,
+  "cover": 7.05,
+  "md5": "24aacb50a2"
+ },
+ "rnd6": {
+  "sec": 6.79,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 6 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 634.9,
+  "cover": 7.24,
+  "md5": "72752f507b"
+ },
+ "rnd7": {
+  "sec": 8.59,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 7 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 858.6,
+  "cover": 19.27,
+  "md5": "8215f284e9"
+ },
+ "rnd8": {
+  "sec": 5.31,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 8 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 208.2,
+  "cover": 3.93,
+  "md5": "228b2283d3"
+ },
+ "rnd9": {
+  "sec": 7.64,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 9 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 568.1,
+  "cover": 9.88,
+  "md5": "51cd46d0bd"
+ },
+ "rnd10": {
+  "sec": 7.32,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 10 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 230.1,
+  "cover": 3.41,
+  "md5": "b657a8bdd4"
+ },
+ "rnd11": {
+  "sec": 8.71,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 11 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 478.6,
+  "cover": 8.62,
+  "md5": "a37853b283"
+ },
+ "rnd12": {
+  "sec": 6.96,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 12 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 914.3,
+  "cover": 20.05,
+  "md5": "ecaf912ae4"
+ },
+ "rnd13": {
+  "sec": 8.39,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 13 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 428.7,
+  "cover": 4.5,
+  "md5": "432e6115b2"
+ },
+ "rnd14": {
+  "sec": 7.52,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 14 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 605.7,
+  "cover": 8.47,
+  "md5": "0d3d8008f7"
+ },
+ "rnd15": {
+  "sec": 5.92,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 15 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 520.8,
+  "cover": 10.05,
+  "md5": "e24edc3136"
+ },
+ "rnd16": {
+  "sec": 5.87,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 16 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 172.6,
+  "cover": 1.36,
+  "md5": "b02900721a"
+ },
+ "rnd17": {
+  "sec": 9.64,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 17 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 62.0,
+  "cover": 1.04,
+  "md5": "bdab454f84"
+ },
+ "rnd18": {
+  "sec": 6.61,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 18 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 381.2,
+  "cover": 7.48,
+  "md5": "47d0f6f030"
+ },
+ "rnd19": {
+  "sec": 7.43,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 19 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 432.6,
+  "cover": 4.91,
+  "md5": "82e7d64d35"
+ },
+ "rnd20": {
+  "sec": 6.55,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 20 --seed 7",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 149.3,
+  "cover": 3.56,
+  "md5": "80d0701bc4"
+ },
+ "rnd_summary": {
+  "n": 20,
+  "cover": [
+   1.53,
+   16.64,
+   2.69,
+   6.71,
+   7.05,
+   7.24,
+   19.27,
+   3.93,
+   9.88,
+   3.41,
+   8.62,
+   20.05,
+   4.5,
+   8.47,
+   10.05,
+   1.36,
+   1.04,
+   7.48,
+   4.91,
+   3.56
+  ],
+  "under1": 0,
+  "under5": 9,
+  "over20": 1,
+  "avg_sec": 7.33
+ },
+ "cli_func": {
+  "sec": 3.03,
+  "rc": 0,
+  "warn": true,
+  "args": "--function1 random.uniform(-1,1)*x**2-math.sin(y**2)+abs(y-x) --function2 random.uniform(-1,1)*y**3-math.cos(x**2)+2*x --seed 1018",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 19.6,
+  "cover": 0.0,
+  "md5": "51170a57d4"
+ },
+ "cli_cfg": {
+  "rc": 0,
+  "out": "[ERROR] Something went wrong. Message: Provided config file is not supported. It should be either file or io.IOBase.",
+  "made": false
+ },
+ "cli_size": {
+  "rc": 0,
+  "err": "",
+  "made": true,
+  "size": [
+   2000,
+   2000
+  ]
+ },
+ "cli_night": {
+  "sec": 8.42,
+  "rc": 0,
+  "warn": false,
+  "args": "--function-seed 3 --seed 7 --projection polar --color white --bgcolor black",
+  "size": [
+   2000,
+   2000
+  ],
+  "kb": 532.2,
+  "cover": 6.49,
+  "md5": "6f8266ff9c"
+ },
+ "ex_1018": {
+  "sec": 4.47,
+  "rc": 0,
+  "out": "씨앗 1018 → 수학그림_1018_밤하늘_원_정사각.png  (4.0초)\n결과 폴더: /home/claude/daily-github-pick/2026-12-05-samila/demo/out/ex"
+ },
+ "ex_1018_again": {
+  "sec": 4.35,
+  "rc": 0,
+  "out": "씨앗 1018 → 수학그림_1018_밤하늘_원_정사각(2).png  (3.9초)\n결과 폴더: /home/claude/daily-github-pick/2026-12-05-samila/demo/out/ex"
+ },
+ "ex_77": {
+  "sec": 4.38,
+  "rc": 0,
+  "out": "씨앗 77 → 수학그림_77_금빛_원_정사각.png  (4.0초)\n결과 폴더: /home/claude/daily-github-pick/2026-12-05-samila/demo/out/ex"
+ },
+ "ex_2026": {
+  "sec": 3.95,
+  "rc": 0,
+  "out": "씨앗 2026 → 수학그림_2026_노을_원_휴대폰.png  (3.6초)\n결과 폴더: /home/claude/daily-github-pick/2026-12-05-samila/demo/out/ex"
+ },
+ "ex_wall": {
+  "sec": 4.03,
+  "rc": 0,
+  "out": "씨앗 1018 → 수학그림_1018_연필_네모_바탕화면.png  (3.7초)\n결과 폴더: /home/claude/daily-github-pick/2026-12-05-samila/demo/out/ex"
+ },
+ "ex_cfg": {
+  "sec": 4.38,
+  "rc": 0,
+  "out": "설정 파일 수학그림_1018_밤하늘_원_정사각.json → 수학그림_1018_밤하늘_원_정사각_다시.png  (4.0초)"
+ },
+ "ex_files": {
+  "수학그림_1018_밤하늘_원_정사각(2).png": {
+   "size": [
+    2000,
+    2000
+   ],
+   "kb": 1481.5,
+   "md5": "7ceb72f357",
+   "cover": 33.23
+  },
+  "수학그림_1018_밤하늘_원_정사각.png": {
+   "size": [
+    2000,
+    2000
+   ],
+   "kb": 1481.5,
+   "md5": "7ceb72f357",
+   "cover": 33.23
+  },
+  "수학그림_1018_밤하늘_원_정사각_다시.png": {
+   "size": [
+    2000,
+    2000
+   ],
+   "kb": 1481.5,
+   "md5": "7ceb72f357",
+   "cover": 33.23
+  },
+  "수학그림_1018_연필_네모_바탕화면.png": {
+   "size": [
+    1920,
+    1080
+   ],
+   "kb": 473.3,
+   "md5": "4b9f7dac2e",
+   "cover": 6.46
+  },
+  "수학그림_2026_노을_원_휴대폰.png": {
+   "size": [
+    1080,
+    1920
+   ],
+   "kb": 590.3,
+   "md5": "b58377d5f2",
+   "cover": null
+  },
+  "수학그림_77_금빛_원_정사각.png": {
+   "size": [
+    2000,
+    2000
+   ],
+   "kb": 1733.3,
+   "md5": "6d57d163dc",
+   "cover": null
+  }
+ },
+ "ex_summary": {
+  "n": 20,
+  "cover": [
+   36.15,
+   22.57,
+   30.7,
+   36.01,
+   20.68,
+   21.2,
+   33.88,
+   36.16,
+   26.88,
+   20.57,
+   26.34,
+   25.79,
+   33.71,
+   34.54,
+   21.88,
+   29.41,
+   23.57,
+   33.52,
+   20.64,
+   20.96
+  ],
+  "under1": 0,
+  "under5": 0,
+  "min": 20.57,
+  "max": 36.16
+ },
+ "install": {
+  "version": "1.6",
+  "deps": 12,
+  "deps_list": "art 6.5, matplotlib 3.11.2, numpy 2.5.5, pillow 13.0.0, contourpy, cycler, fonttools, kiwisolver, packaging, pyparsing, python-dateutil, tzdata",
+  "sec": 2.58,
+  "note": "새 가상환경, 파이썬 3.13.18 (pip 캐시 있음)",
+  "size_mb": 141
+ },
+ "exists": {
+  "before_bytes": 1,
+  "after_bytes": 97556,
+  "asked": false,
+  "note": "samila --function-seed 1 --seed 1 --save-image ov.png (1바이트 파일이 있을 때) → 묻지 않고 덮어씀"
+ }
+}

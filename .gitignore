@@ -6,3 +6,4 @@
 # 2026-12-04: 시연용 가상 영상·소리(mksample.py로 다시 만듦)와 npm 내려받은 파일은 커밋하지 않음
 2026-12-04-unsilence/demo/sample/
 **/node_modules/
+2026-12-06-pedalboard/demo/sample/

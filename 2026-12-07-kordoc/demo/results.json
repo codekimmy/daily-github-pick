@@ -1,0 +1,149 @@
+{
+ "version": "4.25.51",
+ "date": "2026-12-07",
+ "install": {
+  "sec": 18.77,
+  "line": "added 145 packages in 19s",
+  "packages": 145,
+  "mb": 695.2,
+  "onnx_mb": 592.7
+ },
+ "install_lite": {
+  "sec": 5.55,
+  "mb": 56.3,
+  "packages": 119,
+  "hwp_md_same": true,
+  "png": {
+   "rc": 1,
+   "line": "[kordoc] 오류: PNG 래스터에는 sharp가 필요합니다 (npm install sharp). sharp 없이 쓰려면 format: \"s"
+  }
+ },
+ "node": "v22.23.5",
+ "cli_version": "4.25.51",
+ "hwp_md": {
+  "sec": 0.34,
+  "rc": 0,
+  "hwp_bytes": 21504,
+  "md_chars": 919,
+  "tables": 13,
+  "rowspan": 1,
+  "colspan": 3,
+  "texts": [
+   "글상자 앞 본문",
+   "글상자 첫 문단 안내",
+   "결재 구분",
+   "검토자 서명",
+   "가람",
+   "나래",
+   "협조 의견란",
+   "결재 비고 사항",
+   "글상자 끝 문단 안내",
+   "글상자 뒤 본문"
+  ]
+ },
+ "to_hwpx": {
+  "sec": 0.52,
+  "rc": 0,
+  "bytes": 21138,
+  "line": "[kordoc] 서식 그대로 변환: /home/claude/daily-github-pick/2026-12-07-kordoc/demo/work/결재표.hwpx (21,138 바이트)"
+ },
+ "render_hwp": {
+  "sec": 0.55,
+  "line": "[kordoc] 렌더 png (1페이지 중 1건, 텍스트 16·이미지 0·표 13·도형 1) → /home/claude/daily-github-pick/2026-12-07-kordoc/demo/work/page_hwp/page_001.png"
+ },
+ "generate": {
+  "sec": 0.37,
+  "rc": 0,
+  "md_lines": 21,
+  "bytes": 64372,
+  "warn": [
+   "[kordoc] ⚠ 표기법 [TILDE_SPACE] L5 \"~\" — 물결표(∼) 앞뒤는 붙여 씀 (예) 2. 20.∼2. 24., 09:00∼18:00)"
+  ]
+ },
+ "render_md": {
+  "sec": 0.49,
+  "line": "[kordoc] 렌더 png (1페이지 중 1건, 텍스트 32·이미지 0·표 1·도형 0) → /home/claude/daily-github-pick/2026-12-07-kordoc/demo/work/page_md/page_001.png"
+ },
+ "roundtrip": {
+  "sec": 0.48,
+  "auto_marks": [
+   "가.",
+   "나.",
+   "다.",
+   "끝."
+  ],
+  "table_rows": 3,
+  "text": "# 2026년 겨울방학 돌봄교실 운영 안내\n\n\n## 1. 운영 개요\n\n가. 기간: 2026. 12. 29.(화) \\~ 2027. 2. 26.(금)\n\n나. 장소: 본관 1층 돌봄교실\n\n다. 대상: 1\\~2학년 신청 학생 40명\n\n\n## 2. 하루 일정\n\n| 시간 | 내용 | 담당 |\n| --- | --- | --- |\n| 09:00\\~10:00 | 독서 활동 | 돌봄전담사 |\n| 10:00\\~12:00 | 방과후 특강(미술·체육) | 외부 강사 |\n| 12:00\\~13:00 | 점심 식사 | 돌봄전담사 |\n\n\n## 3. 신청 방법\n\n가. 신청서를 담임 선생님께 제출\n\n나. 문의: 교무실 02-123-4567, 담당 김하늘(sky.kim@example.com)\n\n다. 보호자 연락처: 010-1234-5678\n\n끝."
+ },
+ "lint": {
+  "sec": 0.44,
+  "rc": 0,
+  "out": "[kordoc] 표기법 검수: 위반 1건 (error 0, warning 1)\n  L5 [warning] TILDE_SPACE: \"~\" — 물결표(∼) 앞뒤는 붙여 씀 → 예) 2. 20.∼2. 24., 09:00∼18:00"
+ },
+ "redact": {
+  "sec": 0.57,
+  "rc": 0,
+  "head": "[kordoc] 안내문.hwpx: phone 4건, email 2건 → /home/claude/daily-github-pick/2026-12-07-kordoc/demo/work/안내문_가림.hwpx",
+  "items": [
+   "- [phone] 02-●●●-4567 (body @ Contents/section0.xml)",
+   "- [email] s●●●●●●@example.com (body @ Contents/section0.xml)",
+   "- [phone] 010-●●●●-5678 (body @ Contents/section0.xml)",
+   "- [phone] 02-●●●-4567 (preview @ Preview/PrvText.txt)",
+   "- [email] s●●●●●●@example.com (preview @ Preview/PrvText.txt)",
+   "- [phone] 010-●●●●-5678 (preview @ Preview/PrvText.txt)"
+  ],
+  "after": [
+   "나. 문의: 교무실 02-●●●-4567, 담당 김하늘(s●●●●●●@example.com)",
+   "다. 보호자 연락처: 010-●●●●-5678"
+  ]
+ },
+ "redact_name": {
+  "sec": 0.77,
+  "head": "[kordoc] 안내문.hwpx: phone 4건, name 2건, email 2건 (dry-run)"
+ },
+ "compare": {
+  "sec": 0.38,
+  "rc": 1,
+  "out": "추가 0 · 삭제 0 · 변경 2 · 동일 10\n~ 다. 대상: 1~2학년 신청 학생 40명\n  → 다. 대상: 1~2학년 신청 학생 45명\n~ [표]\n  → [표]"
+ },
+ "pdf_md": {
+  "sec": 0.57,
+  "rc": 0,
+  "table_kept": true,
+  "merged_lines": [
+   "가 . 기간: 2026. 12. 29.(화) \\~ 2027. 2. 26.(금) 나 . 장소: 본관 1층 돌봄교실",
+   "나 . 문의: 교무실 02-123-4567, 담당 김하늘(sky.kim@example.com) 다 . 보호자 연락처: 010-1234-5678"
+  ],
+  "text": "### 2026년 겨울방학 돌봄교실 운영 안내\n\n1. 운영 개요\n\n가 . 기간: 2026. 12. 29.(화) \\~ 2027. 2. 26.(금) 나 . 장소: 본관 1층 돌봄교실\n\n다 . 대상: 1\\~2학년 신청 학생 40명\n\n2. 하루 일정\n\n| 시간 | 내용 | 담당 |\n| --- | --- | --- |\n| 09:00\\~10:00 | 독서 활동 | 돌봄전담사 |\n| 10:00\\~12:00 | 방과후 특강(미술·체육) | 외부 강사 |\n| 12:00\\~13:00 | 점심 식사 | 돌봄전담사 |\n\n3. 신청 방법\n\n가 . 신청서를 담임 선생님께 제출\n\n나 . 문의: 교무실 02-123-4567, 담당 김하늘(sky.kim@example.com) 다 . 보호자 연락처: 010-1234-5678\n\n끝 ."
+ },
+ "render_pdf": {
+  "rc": 1,
+  "out": "[kordoc] 오류: PDF 렌더에는 puppeteer-core 가 필요합니다 (npm install puppeteer-core). SVG/HTML/PNG 는 Chromium 없이 됩니다"
+ },
+ "big": {
+  "sections": 100,
+  "tables": 100,
+  "gen_sec": 0.41,
+  "bytes": 720396,
+  "parse_sec": 0.5,
+  "tables_back": 100,
+  "render_sec": 1.97,
+  "render_line": "[kordoc] 렌더 png (21페이지 중 21건, 텍스트 1502·이미지 0·표 100·도형 0) → /home/claude/daily-github-pick/2026-12-07-kordoc/demo/work/page_big"
+ },
+ "ocr": {
+  "rc": 1,
+  "out": "[kordoc] OCR 모델 준비 실패: 문서 처리 중 오류가 발생했습니다"
+ },
+ "err_missing": {
+  "rc": 1,
+  "line": "[kordoc] ERROR: 없는파일.hwp — 파일 또는 디렉토리를 찾을 수 없습니다"
+ },
+ "err_fake": {
+  "rc": 1,
+  "line": "  → 지원하지 않는 파일 형식입니다."
+ },
+ "overwrite": {
+  "before": 1,
+  "after": 641
+ }
+}

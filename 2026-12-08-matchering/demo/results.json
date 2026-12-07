@@ -1,0 +1,218 @@
+{
+ "install": {
+  "sec": 4.09,
+  "packages": 20,
+  "with_": 19,
+  "freeze": [
+   "cffi==2.1.1",
+   "formulaic==1.2.2",
+   "interface_meta==2.0.1",
+   "llvmlite==0.50.0",
+   "matchering==2.0.6",
+   "narwhals==2.30.0",
+   "numba==0.68.1",
+   "numpy==2.5.5",
+   "packaging==26.4",
+   "pandas==3.1.2",
+   "patsy==1.0.3",
+   "pycparser==3.12",
+   "python-dateutil==4.0.0",
+   "resampy==0.4.3",
+   "scipy==1.18.1",
+   "soundfile==0.14.0",
+   "statsmodels==0.15.0",
+   "typing_extensions==4.16.0",
+   "tzdata==2026.6",
+   "wrapt==2.6.0.dev1"
+  ],
+  "mb": 471,
+  "ok": true
+ },
+ "version": "2.0.6",
+ "files": {
+  "가상내노래.wav": {
+   "lufs": -25.0,
+   "peak": -10.6,
+   "hi": 0.01,
+   "lo": 65.6,
+   "width": 3.2,
+   "sec": 40.0,
+   "sr": 44100
+  },
+  "가상참고곡_신나는.wav": {
+   "lufs": -8.8,
+   "peak": -0.6,
+   "hi": 8.01,
+   "lo": 54.3,
+   "width": 24.8,
+   "sec": 40.0,
+   "sr": 44100
+  },
+  "가상참고곡_잔잔한.wav": {
+   "lufs": -17.0,
+   "peak": -0.7,
+   "hi": 0.0,
+   "lo": 89.7,
+   "width": 7.6,
+   "sec": 40.0,
+   "sr": 44100
+  }
+ },
+ "match": {
+  "신나는": {
+   "sec": 0.55,
+   "result": {
+    "lufs": -10.9,
+    "peak": -0.6,
+    "hi": 0.6,
+    "lo": 62.5,
+    "width": 26.8,
+    "sec": 40.0,
+    "sr": 44100
+   },
+   "diff_before": 12.0,
+   "diff_after": 4.6
+  },
+  "잔잔한": {
+   "sec": 0.6,
+   "result": {
+    "lufs": -17.1,
+    "peak": -2.1,
+    "hi": 0.01,
+    "lo": 88.8,
+    "width": 7.8,
+    "sec": 40.0,
+    "sr": 44100
+   },
+   "diff_before": 4.2,
+   "diff_after": 3.6
+  }
+ },
+ "nolimiter": {
+  "lufs": -9.3,
+  "peak": 6.9,
+  "hi": 0.73,
+  "lo": 64.9,
+  "width": 25.4,
+  "sec": 40.0,
+  "sr": 44100
+ },
+ "formats": {
+  "wav16": 6890.7,
+  "wav24": 10336.0,
+  "flac": 3145.0,
+  "mp3": 746.0
+ },
+ "ex": {
+  "기본": {
+   "sec": 1.89,
+   "out": [
+    "맞추는 중: 내노래.wav ← 참고곡 참고곡.wav",
+    "완료 0.62초 → 내노래_맞춤.wav"
+   ]
+  },
+  "같은이름": {
+   "sec": 1.76,
+   "out": [
+    "맞추는 중: 내노래.wav ← 참고곡 참고곡.wav",
+    "완료 0.51초 → 내노래_맞춤(2).wav"
+   ]
+  },
+  "mp3저장": {
+   "sec": 2.8,
+   "out": [
+    "맞추는 중: 내노래.wav ← 참고곡 참고곡.wav",
+    "완료 1.47초 → 내노래_맞춤.mp3"
+   ]
+  },
+  "미리듣기": {
+   "sec": 2.57,
+   "out": [
+    "맞추는 중: 내노래.wav ← 참고곡 참고곡.wav",
+    "완료 0.84초 → 내노래_맞춤(3).wav",
+    "미리듣기 → 내노래_미리듣기_원본.wav",
+    "미리듣기 → 내노래_미리듣기_결과.wav"
+   ]
+  },
+  "mp3입력_ffmpeg없음": {
+   "sec": 1.92,
+   "out": [
+    "맞추는 중: 가상내노래.mp3 ← 참고곡 가상참고곡_신나는.mp3",
+    "완료 0.67초 → /home/claude/daily-github-pick/2026-12-08-matchering/demo/sample/가상내노래_맞춤.wav"
+   ]
+  },
+  "m4a_ffmpeg없음": {
+   "sec": 1.43,
+   "out": [
+    "맞추는 중: 가상내노래.m4a ← 참고곡 참고곡.wav",
+    "실패: 내 노래 파일을 읽지 못했습니다. wav·flac·mp3로 바꿔 넣거나, m4a 같은 파일은 ffmpeg를 설치하시기 바랍니다"
+   ]
+  },
+  "m4a_ffmpeg있음": {
+   "sec": 1.81,
+   "out": [
+    "맞추는 중: 가상내노래.m4a ← 참고곡 참고곡.wav",
+    "주의: 내 노래가 mp3처럼 손실 압축 파일입니다. wav·flac 원본을 쓰는 편이 좋습니다",
+    "완료 0.67초 → /tmp/가상내노래_맞춤(2).wav"
+   ]
+  },
+  "모노": {
+   "sec": 1.63,
+   "out": [
+    "맞추는 중: 가상내노래_모노.wav ← 참고곡 참고곡.wav",
+    "완료 0.52초 → /home/claude/daily-github-pick/2026-12-08-matchering/demo/sample/가상내노래_모노_맞춤.wav"
+   ]
+  },
+  "같은파일": {
+   "sec": 1.18,
+   "out": [
+    "맞추는 중: 내노래.wav ← 참고곡 내노래.wav",
+    "실패: 내 노래와 참고곡이 같은 소리입니다. 서로 다른 파일을 넣으시기 바랍니다"
+   ]
+  },
+  "짧은파일": {
+   "sec": 1.41,
+   "out": [
+    "맞추는 중: 짧은파일.wav ← 참고곡 참고곡.wav",
+    "실패: 내 노래가 너무 짧습니다"
+   ]
+  },
+  "16분": {
+   "sec": 1.55,
+   "out": [
+    "맞추는 중: 가상16분노래.wav ← 참고곡 참고곡.wav",
+    "실패: 내 노래가 15분보다 깁니다. matchering은 15분까지만 처리합니다"
+   ]
+  },
+  "없는파일": {
+   "sec": 0.02,
+   "out": [
+    "내 노래 파일이 없습니다: 없는노래.wav"
+   ]
+  }
+ },
+ "mono_result": {
+  "lufs": -11.2,
+  "peak": -0.6,
+  "hi": 0.6,
+  "lo": 63.1,
+  "width": 0.0,
+  "sec": 40.0,
+  "sr": 44100
+ },
+ "m4a_result": null,
+ "overwrite_kb": 6890.7,
+ "ten_min": {
+  "sec": 11.4,
+  "mem_mb": 2931,
+  "result": -10.9
+ },
+ "cli": "/usr/local/bin/python3: No module named matchering.__main__; 'matchering' is a package and cannot be directly executed",
+ "env": {
+  "python": "3.13.18",
+  "cpu": 4,
+  "soundfile": "0.14.0",
+  "libsndfile": "1.2.2",
+  "numpy": "2.5.3"
+ }
+}

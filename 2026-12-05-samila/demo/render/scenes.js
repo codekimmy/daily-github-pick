@@ -1,19 +1,19 @@
 // samila (2026-12-05 픽, 2026-12-05 시연) 모션 장면 — tools/motion 키트 (GUIDE 5-4)
-// 숫자: data.js 의 RES (= demo/results.json 시연 측정값)만 씀 · PTS = 예제 파일 공식으로 samila가 실제로 계산한 점 일부(각도, 거리)
-// 그림: mkdata.py 가 만든 img/*.jpg — samila 실제 결과 그림을 줄인 것 (ex_* = 예제 파일, rnd* = 명령어 무작위 공식, seed_* = 시드 번호 시연)
+// 숫자: data.js 의 RES (= demo/results.json 시연 측정값)만 씀 · PTS = 예제 파일 수식으로 samila가 실제로 계산한 점 일부(각도, 거리)
+// 그림: mkdata.py 가 만든 img/*.jpg — samila 실제 결과 그림을 줄인 것 (ex_* = 예제 파일, rnd* = 명령어 무작위 수식, seed_* = 시드 번호 시연)
 // 시간: 모두 S.cue(i)(자막 i 의 시작 초) 기준 → 음성 길이에 맞춰 구간이 바뀌어도 그대로 따라감
 // 롱폼 14개 장 + 숏폼 5장면 모두 직접 만듦 (기본 장면 없음), end 를 뺀 모든 장·장면에 냥봇(2~4번 반응)
-// 비유 하나: '수학 그림 자판기' — 시드 번호를 넣으면 공식이 점을 찍어 그림을 뽑아 줌, 같은 번호 = 같은 그림
+// 비유 하나: '수학 그림 자판기' — 시드 번호를 넣으면 수식이 점을 찍어 그림을 뽑아 줌, 같은 번호 = 같은 그림
 // 이 편에서 새로 만든 연출: 점 찍기(grow — samila가 계산한 점을 계산 순서대로 찍어 그림이 완성되는 모습, 원 모양)
 //   · 결과 그림 격자(gallery — 작은 그림 20장이 잔물결로 깔리고, 채운 비율 % 표시, 기준 아래는 회색 + ✗)
 const { C, P, eOut, eIO, lerp, popIn, el, box, tf, caption, stamp, hand, pen, ellipsePath, arrowPath, count, term, pill, pillRender, stars, iconTile, ending } = M;
 const DISCLAIMER = ['정보 제공용 · 2026-12-05 클라우드 시연 결과(운영자 직접 검증 아님) · 그림은 samila가 만든 실제 결과',
-  '공식을 무작위로 맡기면 빈 그림이 자주 나옴 · 명령어 옵션 일부(--function1·--load-config·--size)는 시연에서 작동 안 함'];
+  '수식을 무작위로 맡기면 빈 그림이 자주 나옴 · 명령어 옵션 일부(--function1·--load-config·--size)는 시연에서 작동 안 함'];
 const f1 = v => Number(v).toFixed(1);
 const secOf = k => Number((RES[k].out.match(/\(([\d.]+)초/) || [0, 0])[1]);   // 예제 파일이 찍은 '(4.0초)'
 const EX = secOf('ex_1018');                          // 예제 파일 1018 한 장
 const RS = RES.rnd_summary, XS = RES.ex_summary, INS = RES.install;
-const NPT = PTS[1018].n;                              // 공식이 계산한 점 수 (629×629)
+const NPT = PTS[1018].n;                              // 수식이 계산한 점 수 (629×629)
 const SCENES = {};
 
 // ---------- 공통 도우미 ----------
@@ -109,7 +109,7 @@ SCENES.title = S => {
   const sd = el('div', 'chip', { position: 'relative', fontSize: '44px', background: C.yellow }, fl, '시드 1018');
   const ar = () => el('div', null, { fontSize: '60px', fontWeight: '900', color: C.orange }, fl, '→');
   const a1 = ar();
-  const mid = el('div', 'mono', { fontSize: '40px', fontWeight: '900', padding: '14px 22px', border: '4px dashed #141414', borderRadius: '16px', color: C.orange, lineHeight: '1.3', textAlign: 'center' }, fl, 'samila<br><span style="font-size:24px;color:#141414">공식 2개 · 점 약 40만 개</span>');
+  const mid = el('div', 'mono', { fontSize: '40px', fontWeight: '900', padding: '14px 22px', border: '4px dashed #141414', borderRadius: '16px', color: C.orange, lineHeight: '1.3', textAlign: 'center' }, fl, 'samila<br><span style="font-size:24px;color:#141414">수식 2개 · 점 약 40만 개</span>');
   const a2 = ar();
   const pic = el('img', null, { width: '270px', height: '270px', borderRadius: '14px', border: '4px solid #141414', flex: 'none' }, fl); pic.src = IMG('ex_1018.jpg');
   const parts = [sd, a1, mid, a2, pic];
@@ -126,10 +126,10 @@ SCENES.title = S => {
     nb.render(t, [{ at: c0 + .6, a: 'enter' }, { at: c0 + 1.2, a: 'wave' }, { at: c1 + 2.5, a: 'nod' }, { at: c2 + 3.6 - .35, a: 'stamp' }]);
   };
 };
-// ---- 01 무엇인가: 시드 번호가 자판기에 쏙 → 공식 카드 + 점 카운트 → 같은 시드 = 같은 그림 / 1만 바꿔도 다른 그림 → 정보 알약 ----
+// ---- 01 무엇인가: 시드 번호가 자판기에 쏙 → 수식 카드 + 점 카운트 → 같은 시드 = 같은 그림 / 1만 바꿔도 다른 그림 → 정보 알약 ----
 SCENES.what = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['samila', '='], ['*수학 그림 자판기*']], [['공식', '2개가'], ['점', '*약 40만 개*']], [['같은', '시드', '→'], ['*같은 그림*']], [['2021년', '공개'], ['*MIT*', '무료']]]);
+  const caps = capsOf(S, [[['samila', '='], ['*수학 그림 자판기*']], [['수식', '2개가'], ['점', '*약 40만 개*']], [['같은', '시드', '→'], ['*같은 그림*']], [['2021년', '공개'], ['*MIT*', '무료']]]);
   const seed = chipAt('시드 번호', 250, 330, { fontSize: '34px', background: C.yellow });
   const pot = box(140, 560, 420, 300, 'card', { background: '#FBE4D6', padding: '28px', borderRadius: '22px' });
   el('div', null, { fontSize: '38px', fontWeight: '900', textAlign: 'center', marginTop: '60px' }, pot, '그림 자판기');
@@ -183,10 +183,10 @@ SCENES.install = S => {
     nb.render(t, [{ at: c[0] + .4, a: 'enter' }, { at: c[1] + 3.0, a: 'nod' }, { at: c[2] + 2.6 - .35, a: 'stamp' }, { at: c[3] + 1.0, a: 'point', dir: 'left' }]);
   };
 };
-// ---- 03 시연 ① 명령 한 줄: 명령 창 → 평균 7.3초 카운트 → 무작위 공식 그림 20장 격자, 5% 아래 9장 회색 ✗ → 최고 20.1% 손글씨 ----
+// ---- 03 시연 ① 명령 한 줄: 명령 창 → 평균 7.3초 카운트 → 무작위 수식 그림 20장 격자, 5% 아래 9장 회색 ✗ → 최고 20.1% 손글씨 ----
 SCENES.demo1 = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['명령', '*한 줄*로'], ['그냥', '그리기']], [['공식도', '*무작위*'], ['평균', f1(RS.avg_sec) + '초']], [['20장', '중', '*' + RS.under5 + '장*'], ['화면 5%도', '못 채움']], [['가장', '많이', '채워도'], ['*' + Math.max(...RS.cover).toFixed(1) + '%*']]]);
+  const caps = capsOf(S, [[['명령', '*한 줄*로'], ['그냥', '그리기']], [['수식도', '*무작위*'], ['평균', f1(RS.avg_sec) + '초']], [['20장', '중', '*' + RS.under5 + '장*'], ['화면 5%도', '못 채움']], [['가장', '많이', '채워도'], ['*' + Math.max(...RS.cover).toFixed(1) + '%*']]]);
   const tm = term(110, 330, 560, 330, { fs: 22 });
   const avg = big(130, 700, '0초', 90); const al = label(130, 820, '한 장 평균 (20장)', 28);
   const gl = gallery(720, 340, 7, 110, N20('rnd'), RS.cover, { th: 5, fs: 18, gap: 12 });
@@ -211,7 +211,7 @@ SCENES.demo2 = S => {
   const Cc = art(1100, 330, 400, 400, 'seed_c.jpg', '그림 시드만 1005 (가운데 확대)', { bg: '#fff', barBg: '#FBE4D6' });
   const p1 = pill('✓ 파일 내용까지 같음 (' + RES.seed_a.md5.slice(0, 6) + '…)', true, 110, 800, 850, 56), p2 = pill('✗ 다른 그림', false, 1100, 800, 446, 56);
   const tm = term(110, 330, 1490, 300, { fs: 30 });
-  const k1 = chipAt('공식 시드', 560, 680, { fontSize: '30px', background: C.yellow }), k2 = chipAt('그림 시드', 1000, 680, { fontSize: '30px', background: '#E2F3EA' });
+  const k1 = chipAt('수식 시드', 560, 680, { fontSize: '30px', background: C.yellow }), k2 = chipAt('그림 시드', 1000, 680, { fontSize: '30px', background: '#E2F3EA' });
   const nb = NB();
   return t => {
     caps.forEach(k => k.render(t));
@@ -298,7 +298,7 @@ SCENES.demo5 = S => {
 SCENES.opts = S => {
   const c = [0, 1, 2, 3].map(S.cue);
   const caps = capsOf(S, [[['자주', '쓰는'], ['*옵션*']], [['같은', '그림', '다시'], ['*시드 두 개*']], [['*polar*'], ['→', '원', '모양']], [['점 색·바탕색'], ['*--color*']]]);
-  const R = [['--function-seed 숫자 · --seed 숫자', '공식 시드 · 그림 시드 (둘 다 적으면 같은 그림)'], ['--projection polar', '원 모양 (기본은 네모)'], ['--color 색 · --bgcolor 색', '점 색 · 바탕색 (white, black, gold …)']];
+  const R = [['--function-seed 숫자 · --seed 숫자', '수식 시드 · 그림 시드 (둘 다 적으면 같은 그림)'], ['--projection polar', '원 모양 (기본은 네모)'], ['--color 색 · --bgcolor 색', '점 색 · 바탕색 (white, black, gold …)']];
   const cd = box(110, 330, 1000, 560, 'card', { padding: '28px 34px' });
   const rows = R.map((r, i) => { const d = el('div', null, { padding: '22px 0', borderBottom: i < 2 ? '3px dashed #ddd' : 'none' }, cd);
     el('div', 'mono', { fontSize: '28px', fontWeight: '900', color: C.orange }, d, M.esc(r[0])); el('div', null, { fontSize: '28px', fontWeight: '800', marginTop: '8px' }, d, M.esc(r[1])); return d; });
@@ -330,8 +330,8 @@ SCENES.uses = S => {
 // ---- 10 아쉬운 점: 카드 3장 + 빨간 펜 동그라미(①) + 손글씨 ----
 SCENES.cons = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['아쉬운', '점도'], ['*짚어 봄*']], [['무작위', '공식'], ['→', '*빈 그림*', '자주']], [['명령어', '옵션'], ['*일부 작동 안 함*']], [['어떤', '그림일지'], ['*미리 모름*']]]);
-  const T = [['①', '무작위 공식 → 빈 그림', '20장 중 ' + RS.under5 + '장이 화면 5% 미만'], ['②', '명령어 옵션 일부 작동 안 함', '--function1 · --load-config · --size'], ['③', '어떤 그림일지 미리 모름', '여러 번호를 넣어 보고 고르기']];
+  const caps = capsOf(S, [[['아쉬운', '점도'], ['*짚어 봄*']], [['무작위', '수식'], ['→', '*빈 그림*', '자주']], [['명령어', '옵션'], ['*일부 작동 안 함*']], [['어떤', '그림일지'], ['*미리 모름*']]]);
+  const T = [['①', '무작위 수식 → 빈 그림', '20장 중 ' + RS.under5 + '장이 화면 5% 미만'], ['②', '명령어 옵션 일부 작동 안 함', '--function1 · --load-config · --size'], ['③', '어떤 그림일지 미리 모름', '여러 번호를 넣어 보고 고르기']];
   const cards = T.map((k, i) => { const b = box(110, 330 + i * 190, 1060, 165, 'card', { padding: '22px 30px', display: 'flex', alignItems: 'center', gap: '28px' });
     el('div', null, { fontSize: '60px', fontWeight: '900', color: C.red }, b, k[0]); const d = el('div', null, {}, b);
     el('div', null, { fontSize: '36px', fontWeight: '900' }, d, M.esc(k[1])); el('div', null, { fontSize: '26px', fontWeight: '800', color: '#555', marginTop: '6px' }, d, M.esc(k[2])); return b; });
@@ -416,7 +416,7 @@ SCENES.s_conv = S => {
 };
 SCENES.s_limit = S => {
   const c0 = S.cue(0);
-  const cap = caption(c0 - .1, null, S.V ? [['무작위', '공식은'], ['*' + RS.under5 + '/20*', '빈', '그림']] : [['무작위', '공식은'], ['20장', '중', '*' + RS.under5 + '장*', '거의', '빈', '그림']]);
+  const cap = caption(c0 - .1, null, S.V ? [['무작위', '수식은'], ['*' + RS.under5 + '/20*', '빈', '그림']] : [['무작위', '수식은'], ['20장', '중', '*' + RS.under5 + '장*', '거의', '빈', '그림']]);
   const gl = S.V ? gallery(70, 520, 5, 170, N20('rnd'), RS.cover, { th: 5, fs: 22, gap: 22 }) : gallery(110, 340, 10, 130, N20('rnd'), RS.cover, { th: 5, fs: 20, gap: 14 });
   const st = stamp(RS.under5 + ' / 20', S.V ? 640 : 1300, S.V ? 1440 : 760, 66);
   const nb = NBX(S);

@@ -26,12 +26,12 @@ const THUMBS = {
     const nb = M.buddy(780, 120, .5);
     return t => { cap.render(t); st.render(t, 0); nb.render(t, [{ at: 2.4, a: 'nod' }]); };
   } },
-  // ---- 블로그 그림 1: 명령어 무작위 공식 20장 vs 예제 파일 20장 ----
+  // ---- 블로그 그림 1: 명령어 무작위 수식 20장 vs 예제 파일 20장 ----
   compare: { w: 1600, h: 900, file: 'compare.png', bg: C.beige, scene: S => {
-    const cap = caption(-1, null, [['무작위 공식', '*9/20* 거의 빈 그림', '· 예제 파일', '*20/20*']], { x: 60, y: 40, size: 54 });
-    label(60, 140, '명령어 samila (공식도 무작위, 시드 1~20) · 화면을 채운 비율', 26);
+    const cap = caption(-1, null, [['무작위 수식', '*9/20* 거의 빈 그림', '· 예제 파일', '*20/20*']], { x: 60, y: 40, size: 54 });
+    label(60, 140, '명령어 samila (수식도 무작위, 시드 1~20) · 화면을 채운 비율', 26);
     const g1 = gallery(60, 190, 10, 100, N20('rnd'), RS.cover, { th: 5, fs: 18, gap: 40 }); g1.render(9, 0, 0);
-    label(60, 500, '예제 파일 수학그림.py (공식 README 예시 공식, 시드 1~20)', 26);
+    label(60, 500, '예제 파일 수학그림.py (공식 README 예시 수식, 시드 1~20)', 26);
     const g2 = gallery(60, 550, 10, 100, N20('ex'), XS.cover, { th: 5, fs: 18, gap: 40, bg: '#000' }); g2.render(9, 0, 0);
     foot();
     return t => { cap.render(t); };
@@ -42,7 +42,7 @@ const THUMBS = {
     const a = art(60, 170, 430, 430, 'ex_1018.jpg', '1018 · 첫 번째'), b = art(530, 170, 430, 430, 'ex_1018.jpg', '1018 · 다시'), c = art(1000, 170, 430, 430, 'ex_1018.jpg', '설정 파일(.json)로 다시');
     [pill('✓ 같음', true, 530, 680, 430, 56), pill('✓ 같음', true, 1000, 680, 430, 56)].forEach(p => done(p, true));
     label(60, 760, '예제 파일 한 장 약 ' + f1(EX) + '초 · 2000×2000 PNG', 28);
-    label(60, 810, '명령어는 --function-seed(공식 시드)와 --seed(그림 시드)를 함께 적어야 같은 그림 (1004 두 번 = 같음, 1005 = 다름)', 24, null, { color: '#444' });
+    label(60, 810, '명령어는 --function-seed(수식 시드)와 --seed(그림 시드)를 함께 적어야 같은 그림 (1004 두 번 = 같음, 1005 = 다름)', 24, null, { color: '#444' });
     foot();
     return t => { cap.render(t); };
   } },

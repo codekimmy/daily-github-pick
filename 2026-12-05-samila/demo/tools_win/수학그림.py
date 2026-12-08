@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """수학그림.py — samila(사밀라)로 시드 번호마다 하나뿐인 수학 그림(PNG)을 만드는 예제 파일
 
-samila 1.6의 명령어(samila)는 공식을 직접 넣는 --function1 옵션과 --load-config 옵션이
+samila 1.6의 명령어(samila)는 수식을 직접 넣는 --function1 옵션과 --load-config 옵션이
 그림을 만들지 못해(시연 결과: 빈 그림 / 오류), 이 예제 파일은 samila 파이썬 기능을 직접 부릅니다.
 
 사용법 (명령 프롬프트, 이 파일이 있는 폴더에서):
@@ -10,7 +10,7 @@ samila 1.6의 명령어(samila)는 공식을 직접 넣는 --function1 옵션과
   py 수학그림.py 1004 --색 노을           색: 밤하늘(기본) · 금빛 · 노을 · 연필
   py 수학그림.py 1004 --모양 네모           모양: 원(기본) · 네모
   py 수학그림.py 1004 --크기 휴대폰         크기: 정사각(2000×2000, 기본) · 바탕화면(1920×1080) · 휴대폰(1080×1920)
-  py 수학그림.py 1004 --공식 무작위         공식: 예시(공식 README 예시 공식, 기본) · 무작위(samila가 공식을 새로 지음, 빈 그림이 자주 나옴)
+  py 수학그림.py 1004 --수식 무작위         수식: 예시(공식 README 예시 수식, 기본) · 무작위(samila가 수식을 새로 지음, 빈 그림이 자주 나옴)
   py 수학그림.py --설정 수학그림_1004.json  저장해 둔 설정 파일로 같은 그림을 다시 만듦
 결과: 지금 폴더에 수학그림_시드_색_모양_크기.png + 같은 이름의 .json(설정 파일). 같은 이름이 있으면 (2)를 붙임(덮어쓰지 않음)
 """
@@ -25,7 +25,7 @@ except ImportError:
     print("samila가 설치되어 있지 않습니다. 명령 프롬프트에서  py -m pip install samila  를 먼저 실행하시기 바랍니다.")
     sys.exit(1)
 
-# 공식 README의 예시 공식 (x, y는 -π~π 사이 점, random.uniform은 시드 번호에 따라 정해지는 무작위 수)
+# 공식 README의 예시 수식 (x, y는 -π~π 사이 점, random.uniform은 시드 번호에 따라 정해지는 무작위 수)
 F1 = "random.uniform(-1,1)*x**2-math.sin(y**2)+abs(y-x)"
 F2 = "random.uniform(-1,1)*y**3-math.cos(x**2)+2*x"
 COLOR = {  # 점 색, 바탕색, 진하기
@@ -47,11 +47,11 @@ def free_name(p: Path) -> Path:
 
 def make(seed, a):
     t = time.time()
-    if a.공식 == "예시":
+    if a.수식 == "예시":
         g = GenerativeImage(eval("lambda x,y:" + F1), eval("lambda x,y:" + F2))
-        g.function1_str, g.function2_str = F1, F2  # 설정 파일에 공식이 남도록
+        g.function1_str, g.function2_str = F1, F2  # 설정 파일에 수식이 남도록
     else:
-        g = GenerativeImage(func_seed=seed)  # samila가 시드 번호로 공식을 새로 지음
+        g = GenerativeImage(func_seed=seed)  # samila가 시드 번호로 수식을 새로 지음
     g.generate(seed=seed)
     size, depth = SIZE[a.크기]
     g.plot(projection=SHAPE[a.모양], size=size, **COLOR[a.색])
@@ -76,7 +76,7 @@ def main():
     ap.add_argument("--색", default="밤하늘", choices=list(COLOR))
     ap.add_argument("--모양", default="원", choices=list(SHAPE))
     ap.add_argument("--크기", default="정사각", choices=list(SIZE))
-    ap.add_argument("--공식", default="예시", choices=["예시", "무작위"])
+    ap.add_argument("--수식", default="예시", choices=["예시", "무작위"])
     ap.add_argument("--설정", help="저장해 둔 설정 파일(.json)로 다시 그리기")
     a = ap.parse_args()
     if a.설정:

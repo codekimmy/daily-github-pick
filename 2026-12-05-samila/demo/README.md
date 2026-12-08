@@ -2,9 +2,9 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| `bench.py` | samila 1.6으로 ① 명령어 그냥 두 번 ② 시드 번호(공식 시드·그림 시드) 같게 두 번·그림 시드만 바꿈 ③ 무작위 공식 20장(공식 시드 1~20) 채운 비율 ④ `--function1`(빈 그림) ⑤ `--load-config`(오류) ⑥ `--size`(무시) ⑦ 색 옵션 ⑧ 예제 파일 `수학그림.py`(색·크기·설정 파일·같은 이름) + 예시 공식 시드 1~20 채운 비율 ⑨ 같은 이름 덮어쓰기를 재서 → `results.json`, 그림은 `out/`(커밋하지 않음) |
-| `mkdata.py` | `results.json` + `out/` 그림 → `render/data.js`(RES, PTS = 예제 파일 공식으로 samila가 계산한 점 16,000개씩, 시드 1018·77) · `render/img/*.jpg`(실제 결과 그림을 줄인 것) |
-| `tools_win/수학그림.py` | 예제 파일: 시드 번호 여러 개 · `--색` 밤하늘·금빛·노을·연필 · `--모양` 원·네모 · `--크기` 정사각·바탕화면·휴대폰 · `--공식 무작위` · `--설정 파일.json`(다시 그리기) → `수학그림_번호_색_모양_크기.png` + `.json`, 같은 이름이면 `(2)` (덮어쓰지 않음). samila 명령어의 `--function1`·`--load-config`·`--size`가 작동하지 않아 파이썬 기능(GenerativeImage)을 직접 부름 |
+| `bench.py` | samila 1.6으로 ① 명령어 그냥 두 번 ② 시드 번호(수식 시드·그림 시드) 같게 두 번·그림 시드만 바꿈 ③ 무작위 수식 20장(수식 시드 1~20) 채운 비율 ④ `--function1`(빈 그림) ⑤ `--load-config`(오류) ⑥ `--size`(무시) ⑦ 색 옵션 ⑧ 예제 파일 `수학그림.py`(색·크기·설정 파일·같은 이름) + 예시 수식 시드 1~20 채운 비율 ⑨ 같은 이름 덮어쓰기를 재서 → `results.json`, 그림은 `out/`(커밋하지 않음) |
+| `mkdata.py` | `results.json` + `out/` 그림 → `render/data.js`(RES, PTS = 예제 파일 수식으로 samila가 계산한 점 16,000개씩, 시드 1018·77) · `render/img/*.jpg`(실제 결과 그림을 줄인 것) |
+| `tools_win/수학그림.py` | 예제 파일: 시드 번호 여러 개 · `--색` 밤하늘·금빛·노을·연필 · `--모양` 원·네모 · `--크기` 정사각·바탕화면·휴대폰 · `--수식 무작위` · `--설정 파일.json`(다시 그리기) → `수학그림_번호_색_모양_크기.png` + `.json`, 같은 이름이면 `(2)` (덮어쓰지 않음). samila 명령어의 `--function1`·`--load-config`·`--size`가 작동하지 않아 파이썬 기능(GenerativeImage)을 직접 부름 |
 | `tools_win/수학그림.bat` | Windows용: 두 번 누르면 번호 → 색 → 크기를 묻고 같은 폴더의 .py로 그림 (UTF-8 · CRLF · `chcp 65001`). 안의 명령은 리눅스에서 확인, .bat 자체는 Windows 실행 확인 전 |
 | `demo.sh` | 터미널 녹화용 (`PATH=/tmp/sv/bin:$PATH ../../tools/record_terminal.sh demo.sh ../media/terminal.gif`, demo 폴더에서) |
 | `script.py` · `build.py` | 롱폼·숏폼 대본(화면 자막 + 읽는 문장, samila는 "사밀라") → 시간(6.3글자/초, 최소 3초, 쉼 1.1·1.4초) → `render/timing.js`, `narration-*.txt` 4개 (2026-12-04-unsilence 도구를 고쳐 씀) |

@@ -32,7 +32,7 @@ terminal.gif → seam-carving 터미널 시연: seam-carving 1.1.0 확인 → �
 ## 1. seam-carving이란 무엇입니까?
 seam-carving(심 카빙)은 2007년에 발표된 '심 카빙' 방법으로 사진 비율을 바꿔 주는 무료 오픈소스(누구나 무료로 쓰고 고칠 수 있게 공개된 프로그램)입니다. li-plus가 2020년에 GitHub 저장소를 만들었고, GitHub 별은 120개입니다. 최신 버전은 2022-11-12에 PyPI에 올라온 1.1.0입니다.
 
-사진을 정사각형으로 바꾸는 흔한 방법은 가운데만 자르기(양쪽이 잘림)와 눌러 줄이기(모두 홀쭉해짐)입니다. seam-carving은 세 번째 방법으로, **사진에서 덜 중요한 줄만 골라 뺍니다.** seam-carving은 다른 파이썬 코드가 불러 쓰는 도구라서 명령어도 화면도 없습니다. 그래서 사진을 넣으면 결과 사진을 저장하는 **예제 파일(사진비율바꾸기.py)과 끌어다 놓는 .bat 파일**을 이 채널 GitHub 저장소에 함께 올려 두었습니다.
+사진을 정사각형으로 바꾸는 흔한 방법은 가운데만 자르기(양쪽이 잘림)와 눌러 줄이기(모두 홀쭉해짐)입니다. seam-carving은 세 번째 방법으로, **사진에서 덜 중요한 줄만 골라 뺍니다.** seam-carving은 다른 파이썬 코드가 불러 쓰는 도구라서 명령어도 화면도 없습니다. 그래서 사진을 넣으면 결과 사진을 저장하는 **예제 파일(사진비율바꾸기.py)과 끌어다 놓는 .bat 파일**을 저희 GitHub 저장소에 함께 올려 두었습니다.
 
 ## 2. 비유로 쉽게 이해하기
 seam-carving은 **사진 수선집**입니다.
@@ -91,7 +91,7 @@ seam-carving은 **사진 수선집**입니다.
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">운영체제</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">Windows 10·11 (64비트)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">필요한 프로그램</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">파이썬 3.12 이상 (함께 설치되는 numpy·scipy가 3.12 이상 요구)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">따로 설치할 것</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">없음</td></tr>
-<tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">예제 파일</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">이 채널 GitHub 저장소의 <code>사진비율바꾸기.py</code>·<code>사진비율바꾸기.bat</code> (같은 폴더에)</td></tr>
+<tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">예제 파일</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">저희 GitHub 저장소의 <code>사진비율바꾸기.py</code>·<code>사진비율바꾸기.bat</code> (같은 폴더에)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">설치 크기</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">함께 설치되는 프로그램 포함 약 371MB (시연 리눅스)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">화면</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">화면 없는 파이썬 도구 · <code>.bat</code>에 사진을 끌어다 놓아 쓸 수 있음</td></tr>
 </tbody>
@@ -205,14 +205,14 @@ A. 예제 파일은 내 PC 안에서만 사진을 바꿉니다. 인터넷은 설
 A. 시연에서 가로 1920 → 1280px에 29.2초가 걸렸습니다. 휴대폰 원본처럼 큰 사진은 먼저 크기를 줄이면 빨라집니다.
 
 ## 마무리
-seam-carving은 사진 비율을 바꿀 때 자르기·눌러 줄이기 말고 '빈 곳만 덜어내기'라는 세 번째 방법을 써 볼 수 있게 해 주는 무료 도구입니다. 하늘이 넓은 사진이라면 끌어다 놓는 .bat으로 결과를 비교해 보시고, 주인공이 찌그러지면 지킬 곳을 정해 보시기 바랍니다. 예제 파일과 시연 코드는 이 채널 GitHub 저장소(codekimmy/daily-github-pick)의 `2026-12-02-seam-carving` 폴더에 있습니다.
+seam-carving은 사진 비율을 바꿀 때 자르기·눌러 줄이기 말고 '빈 곳만 덜어내기'라는 세 번째 방법을 써 볼 수 있게 해 주는 무료 도구입니다. 하늘이 넓은 사진이라면 끌어다 놓는 .bat으로 결과를 비교해 보시고, 주인공이 찌그러지면 지킬 곳을 정해 보시기 바랍니다. 예제 파일과 시연 코드는 저희 GitHub 저장소(codekimmy/daily-github-pick)의 `2026-12-02-seam-carving` 폴더에 있습니다.
 
 ## ⚠️ 유의사항
 ※ 이 글은 오픈소스 프로젝트를 소개하는 정보 제공용이며, 특정 프로그램 사용을 권하거나 결과를 보장하지 않습니다.
 
 - 글에 나온 실행 결과는 **2026-12-02에 클라우드 작업 공간(리눅스)에서 scikit-image 예제 사진(로켓 = 퍼블릭 도메인, 커피잔 = CC0)으로 자동 실행한 시연 결과**입니다. 운영자가 모든 기능을 직접 검증한 것은 아니며, 버전이나 내 PC 환경(Windows 등)에 따라 다를 수 있습니다.
 - 별 수·버전·기능은 작성 시점 기준이며 바뀔 수 있습니다. 설치 전에 공식 GitHub 저장소를 꼭 확인하시기 바랍니다.
-- 이 채널은 seam-carving 제작자와 관련이 없고, 광고·제휴가 아닙니다. 프로그램은 제작자의 라이선스(MIT)를 따릅니다.
+- 저희는 seam-carving 제작자와 관련이 없고, 광고·제휴가 아닙니다. 프로그램은 제작자의 라이선스(MIT)를 따릅니다.
 - 프로그램 설치·사용으로 생기는 문제(파일 손상, 데이터 손실, 보안 문제 등)의 책임은 사용자에게 있습니다. 중요한 파일은 먼저 백업하고, 공식 GitHub 저장소에서만 받으시기 바랍니다.
 - 원본 사진은 따로 보관하고, 결과 사진에서 사람·물건이 찌그러지지 않았는지 꼭 확인하시기 바랍니다. 바꾼 사진을 원래 모습처럼 올리면 오해를 부를 수 있으니 바꾼 사진임을 밝히시기 바랍니다.
 

@@ -1,10 +1,10 @@
 // seam-carving (2026-12-02 픽, 2026-12-02 시연) 모션 장면 — tools/motion 키트 (GUIDE 5-4)
 // 숫자: data.js 의 RES (= demo/results.json 시연 측정값)만 씀. 사진은 scikit-image 예제 사진(로켓 = SpaceX 퍼블릭 도메인, 커피 = CC0)
-// 그림: mkdata.py 가 seam-carving 1.1.0 으로 만든 결과(img/*.jpg). seam_NNN = 빠질 솔기 NNN개를 빨갛게 칠한 원본, carve_NNN = 솔기 NNN개를 뺀 사진
+// 그림: mkdata.py 가 seam-carving 1.1.0 으로 만든 결과(img/*.jpg). seam_NNN = 빠질 줄 NNN개를 빨갛게 칠한 원본, carve_NNN = 줄 NNN개를 뺀 사진
 // 시간: 모두 S.cue(i)(자막 i 의 시작 초) 기준 → 음성 길이에 맞춰 구간이 바뀌어도 그대로 따라감
 // 롱폼 14개 장 + 숏폼 5장면 모두 직접 만듦 (기본 장면 없음), end 를 뺀 모든 장·장면에 냥봇(2~4번 반응)
-// 비유 하나: '사진 수선집' — 무늬 없는 곳(빈 하늘)을 솔기 따라 덜어내고, 로고(로켓·잔)는 그대로 둠
-// 이 편에서 새로 만든 연출: 솔기가 빨갛게 늘어나는 사진(seamSeq) · 사진 폭이 줄어드는 사진(carveSeq) · 사진 결과 카드(photo)
+// 비유 하나: '사진 수선집' — 무늬 없는 곳(빈 하늘)을 줄 따라 덜어내고, 로고(로켓·잔)는 그대로 둠
+// 이 편에서 새로 만든 연출: 줄이 빨갛게 늘어나는 사진(seamSeq) · 사진 폭이 줄어드는 사진(carveSeq) · 사진 결과 카드(photo)
 const { C, P, eOut, eIO, lerp, popIn, shake, el, box, tf, caption, stamp, hand, pen, ellipsePath, arrowPath, count, term, pill, pillRender, stars, iconTile, ending } = M;
 const DISCLAIMER = ['정보 제공용 · 2026-12-02 클라우드 시연 결과(운영자 직접 검증 아님) · 사진은 scikit-image 예제 사진(퍼블릭 도메인·CC0)',
   '원본 사진은 따로 보관하고, 결과 사진에서 사람·물건이 찌그러지지 않았는지 꼭 확인'];
@@ -36,10 +36,10 @@ function photo(x, y, w, h, srcs, label, o = {}) {
   const lb = label ? el('div', null, { position: 'absolute', left: '0', right: '0', top: h + 'px', height: lh + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: (o.fs || 26) + 'px', fontWeight: '900', background: o.lbg || '#fff', borderTop: '3px solid #141414', whiteSpace: 'nowrap' }, b, label) : null;
   return { b, ims, lb, show(i) { ims.forEach((m, j) => { m.style.opacity = j === i ? 1 : 0; }); } };
 }
-// 솔기 그림 차례: 빨간 솔기가 0개 → 213개로 늘어남 (STEPS 단계 그림을 시간에 따라 바꿈)
+// 줄 그림 차례: 빨간 줄이 0개 → 213개로 늘어남 (STEPS 단계 그림을 시간에 따라 바꿈)
 const seamSeq = (x, y, w, h, label, o) => photo(x, y, w, h, STEPS.map(k => `seam_${pad3(k)}.jpg`), label, o);
 const stepAt = (t, t0, d) => { const p = P(t, t0, t0 + d); let i = 0; STEPS.forEach((k, j) => { if (k <= p * STEPS[STEPS.length - 1]) i = j; }); return i; };
-// 솔기를 뺀 사진 차례: 폭이 640 → 427 로 줄어듦 (그림마다 실제 폭 비율로 그림 상자 폭도 줄임)
+// 줄을 뺀 사진 차례: 폭이 640 → 427 로 줄어듦 (그림마다 실제 폭 비율로 그림 상자 폭도 줄임)
 function carveSeq(x, y, h, scale, label, o = {}) {
   const W0 = RES.rocket_size[0], w = W0 * scale;
   const b = box(x, y, w, h + (label ? 54 : 0), 'card', { padding: '0', overflow: 'hidden' }, o.par);
@@ -50,12 +50,12 @@ function carveSeq(x, y, h, scale, label, o = {}) {
 const sizeTag = (x, y, s, par) => el('div', 'chip mono', { left: x + 'px', top: y + 'px', fontSize: '26px', background: C.ink, color: '#fff' }, par || null, s);
 
 // ======================= 롱폼 (1920×1080) =======================
-// ---- 미리보기: 로켓 사진 → 빨간 솔기 213개 → 폭이 줄어 정사각형 + 1.12초 도장 ----
+// ---- 미리보기: 로켓 사진 → 빨간 줄 213개 → 폭이 줄어 정사각형 + 1.12초 도장 ----
 SCENES.preview = S => {
   const c0 = S.cue(0), c1 = S.cue(1), c2 = S.cue(2), sc = 1.3, h = 427 * sc;
   const caps = [caption(c0 - .1, c1 - .3, [['로켓', '사진을'], ['*정사각형*으로']]), caption(c1 - .1, c2 - .3, [['빼도', '티', '안', '나는'], ['줄', '*213개*']]), caption(c2 - .06, null, [['로켓', '굵기', '*그대로*'], [SQ + '초']])];
-  const sq = seamSeq(110, 330, 640 * sc, h, '원본 640×427 → 빨간 줄 = 뺄 솔기');
-  const cv = carveSeq(110, 330, h, sc, '솔기를 뺀 사진');
+  const sq = seamSeq(110, 330, 640 * sc, h, '원본 640×427 → 빨간 줄 = 뺄 줄');
+  const cv = carveSeq(110, 330, h, sc, '줄을 뺀 사진');
   const sz = sizeTag(1010, 300, '640 × 427');
   const st = stamp(SQ + '초', 1200, 560, 70);
   const pl = pill('✓ 로켓 굵기 13px 그대로', true, 1010, 820, 560, 70);
@@ -103,20 +103,20 @@ SCENES.title = S => {
     nb.render(t, [{ at: c0 + .8, a: 'enter' }, { at: c0 + 1.4, a: 'wave' }, { at: c1 + 1.9, a: 'nod' }, { at: c2 + 4.2 - .35, a: 'stamp' }]);
   };
 };
-// ---- 01 무엇인가: 수선집(옷 품 줄이기) → 중요도 지도 → 빈 하늘 솔기 → 정보 칩 ----
+// ---- 01 무엇인가: 수선집(옷 품 줄이기) → 중요도 지도 → 빈 하늘 줄 → 정보 칩 ----
 SCENES.what = S => {
   const c = [0, 1, 2, 3, 4].map(S.cue);
-  const caps = capsOf(S, [[['seam-carving', '='], ['*사진 수선집*']], [['무늬', '없는', '곳만'], ['*솔기* 따라', '덜어냄']], [['밝은', '곳', '='], ['*무늬·경계* 많음']], [['어두운', '줄을'], ['*한 줄씩* 뺌']], [['2020년', '공개', '·', '별'], ['*120개*']]]);
+  const caps = capsOf(S, [[['seam-carving', '='], ['*사진 수선집*']], [['무늬', '없는', '곳만'], ['*줄* 따라', '덜어냄']], [['밝은', '곳', '='], ['*무늬·경계* 많음']], [['어두운', '줄을'], ['*한 줄씩* 뺌']], [['2020년', '공개', '·', '별'], ['*120개*']]]);
   // 셔츠 그림 (선 그림): 가슴 로고는 그대로, 옆구리 빨간 점선 = 줄일 곳
   const NS = 'http://www.w3.org/2000/svg';
   const shirt = box(110, 340, 620, 540, 'card', { padding: '0' });
   shirt.innerHTML = `<svg width="620" height="470" viewBox="0 0 620 470"><path d="M220 40 L150 70 L60 150 L120 220 L170 180 L170 440 L450 440 L450 180 L500 220 L560 150 L470 70 L400 40 Q310 100 220 40 Z" fill="#E3EDF8" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
     <circle cx="370" cy="170" r="34" fill="#FF5A1F" stroke="#141414" stroke-width="4"/><text x="370" y="182" font-size="30" font-weight="900" text-anchor="middle" fill="#fff">★</text>
     <path id="sl" d="M200 200 L200 430" stroke="#E5482D" stroke-width="7" stroke-dasharray="14 10"/><path d="M420 230 L420 430" stroke="#E5482D" stroke-width="7" stroke-dasharray="14 10"/></svg>`;
-  el('div', null, { position: 'absolute', left: '0', right: '0', top: '470px', height: '70px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', fontWeight: '900', borderTop: '3px solid #141414' }, shirt, '로고(★)는 그대로 · 빨간 솔기만 덜어냄');
+  el('div', null, { position: 'absolute', left: '0', right: '0', top: '470px', height: '70px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', fontWeight: '900', borderTop: '3px solid #141414' }, shirt, '로고(★)는 그대로 · 빨간 줄만 덜어냄');
   const hn = hand('품 줄이기', 520, 760, 40, -4);
   const en = photo(780, 340, 384, 256, 'energy.jpg', '중요도 지도 (밝을수록 무늬·경계)', { fs: 22 });
-  const sm = photo(1200, 340, 384, 256, 'seam_030.jpg', '빈 하늘만 지나는 솔기', { fs: 22 });
+  const sm = photo(1200, 340, 384, 256, 'seam_030.jpg', '빈 하늘만 지나는 줄', { fs: 22 });
   const rk = photo(780, 340, 384, 256, 'rocket.jpg', '원본 사진', { fs: 22 });
   const ar = pen(arrowPath(1170, 470, 1196, 470, 0), 6);
   const lic = ['2020년 공개 · 파이썬', '별 ' + STARS, 'MIT · 무료', '1.1.0 · 2022-11-12'].map((s, i) => chipAt(s, 780 + (i % 2) * 400, 720 + Math.floor(i / 2) * 70, { fontSize: '26px' }));
@@ -158,14 +158,14 @@ SCENES.install = S => {
     nb.render(t, [{ at: c[0] + .4, a: 'enter' }, { at: c[1] + 2.2, a: 'nod' }, { at: c[2] + .2, a: 'point', dir: 'left' }, { at: c[3] + 1.4, a: 'happy' }]);
   };
 };
-// ---- 03 시연 ①: 원본 → 솔기 213줄 → 자르기 ✗ / 눌러 줄이기 ✗ / 솔기 ✓ (로켓 굵기 카운트) ----
+// ---- 03 시연 ①: 원본 → 줄 213개 → 자르기 ✗ / 눌러 줄이기 ✗ / 줄 빼기 ✓ (로켓 굵기 카운트) ----
 SCENES.demo1 = S => {
   const c = [0, 1, 2, 3, 4].map(S.cue), s3 = 400 / 427;
-  const caps = capsOf(S, [[['640×427', '→'], ['*427×427*']], [['솔기', '213줄', '→'], ['*' + SQ + '초*']], [['가운데', '자르기'], ['→', '*철탑 잘림*']], [['눌러', '줄이기'], ['→', '로켓 *홀쭉*']], [['솔기', '빼기'], ['→', '*그대로*']]]);
+  const caps = capsOf(S, [[['640×427', '→'], ['*427×427*']], [['뺄', '줄', '213개', '→'], ['*' + SQ + '초*']], [['가운데', '자르기'], ['→', '*철탑 잘림*']], [['눌러', '줄이기'], ['→', '로켓 *홀쭉*']], [['줄', '빼기'], ['→', '*그대로*']]]);
   const org = seamSeq(110, 340, 640 * 1.2, 427 * 1.2, '원본 640×427');
   const crop = photo(110, 340, 400, 400, 'rocket_square_crop.jpg', '가운데 자르기');
   const squ = photo(590, 340, 400, 400, 'rocket_square_squash.jpg', '눌러 줄이기');
-  const seam = photo(1070, 340, 400, 400, 'rocket_square_seam.jpg', '솔기 빼기 (seam-carving)', { lbg: '#FFF5DC' });
+  const seam = photo(1070, 340, 400, 400, 'rocket_square_seam.jpg', '줄 빼기 (seam-carving)', { lbg: '#FFF5DC' });
   const p1 = pill('✗ 양쪽 106px씩 잘림', false, 110, 812, 400, 64), p2 = pill(`✗ 로켓 ${BODY.orig} → ${BODY.squash}px`, false, 590, 812, 400, 64), p3 = pill(`✓ 로켓 ${BODY.seam}px · 철탑 4개`, true, 1070, 812, 400, 64);
   [p1, p2, p3].forEach(p => { p.style.fontSize = '27px'; });
   const n1 = big(1000, 400, '0줄', 90);
@@ -184,13 +184,13 @@ SCENES.demo1 = S => {
     nb.render(t, [{ at: c[0] + .4, a: 'enter' }, { at: c[1] + 3.2 - .35, a: 'stamp' }, { at: c[2] + 1.6, a: 'oops' }, { at: c[4] + 1.2, a: 'nod' }]);
   };
 };
-// ---- 04 시연 ②: 늘리기 640 → 760 (잡아 늘리기 ✗ / 솔기 끼워 넣기 ✓) ----
+// ---- 04 시연 ②: 늘리기 640 → 760 (잡아 늘리기 ✗ / 줄 끼워 넣기 ✓) ----
 SCENES.demo2 = S => {
   const c = [0, 1, 2].map(S.cue), sc = .95;
-  const caps = capsOf(S, [[['가로', '640', '→'], ['*760*']], [['빈', '하늘', '줄을'], ['*120줄* 더', '·', WD + '초']], [['잡아', '늘리기', 'vs'], ['*솔기* 늘리기']]]);
+  const caps = capsOf(S, [[['가로', '640', '→'], ['*760*']], [['빈', '하늘', '줄을'], ['*120줄* 더', '·', WD + '초']], [['잡아', '늘리기', 'vs'], ['*줄 끼워* 늘리기']]]);
   const org = photo(110, 340, 640 * sc, 427 * sc, 'rocket.jpg', '원본 640×427');
   const str = photo(110, 340, 760 * .95, 427 * .95, 'rocket_wide_stretch.jpg', '잡아 늘리기 760×427');
-  const wid = photo(840, 340, 760 * .95, 427 * .95, 'rocket_wide_seam.jpg', '솔기 늘리기 760×427', { lbg: '#FFF5DC' });
+  const wid = photo(840, 340, 760 * .95, 427 * .95, 'rocket_wide_seam.jpg', '줄 끼워 늘리기 760×427', { lbg: '#FFF5DC' });
   const n = big(1130, 560, '640', 96);
   const pa = pill(`✗ 로켓 ${BODY.orig} → ${BODY.wide_stretch}px (뚱뚱)`, false, 110, 820, 722, 64), pb = pill(`✓ 로켓 ${BODY.wide_seam}px 그대로`, true, 840, 820, 722, 64);
   const nb = NB();
@@ -222,12 +222,12 @@ SCENES.demo3 = S => {
     nb.render(t, [{ at: c[0] + .4, a: 'enter' }, { at: c[0] + 1.4, a: 'point', dir: 'left' }, { at: c[1] + 1.4, a: 'nod' }, { at: c[2] + 1.4, a: 'happy' }]);
   };
 };
-// ---- 06 시연 ④: 커피잔 → 그냥 솔기 ✗(찌그러짐, 빨간 펜) → 지킬 곳 타원 → ✓ ----
+// ---- 06 시연 ④: 커피잔 → 그냥 줄 ✗(찌그러짐, 빨간 펜) → 지킬 곳 타원 → ✓ ----
 SCENES.demo4 = S => {
   const c = [0, 1, 2, 3].map(S.cue);
   const caps = capsOf(S, [[['커피잔', '600×400'], ['→', '*정사각형*']], [['그냥', '빼면'], ['잔이', '*찌그러짐*']], [['잔·접시에'], ['*지킬 곳* 타원']], [['지킬', '곳', '→'], ['잔 *그대로*']]]);
   const org = photo(110, 340, 540, 360, 'coffee.jpg', '원본 600×400');
-  const bad = photo(690, 340, 400, 400, 'coffee_square_seam.jpg', '그냥 솔기 빼기');
+  const bad = photo(690, 340, 400, 400, 'coffee_square_seam.jpg', '그냥 줄 빼기');
   const kb = photo(110, 340, 540, 360, 'coffee_keep_box.jpg', `지킬 곳 = 초록 타원 (${RES.coffee_keep_area_pct}%)`, { fs: 23 });
   const good = photo(1130, 340, 400, 400, 'coffee_square_keep.jpg', '지킬 곳을 정한 결과', { lbg: '#FFF5DC' });
   const p1 = pill('✗ 테두리 찌그러짐', false, 690, 812, 400, 64), p2 = pill(`✓ 잔 모양 그대로 · ${CK}초`, true, 1130, 812, 400, 64);
@@ -248,7 +248,7 @@ SCENES.demo5 = S => {
   const c = [0, 1, 2].map(S.cue), sc = 1.1;
   const caps = capsOf(S, [[['로켓', '→', '세로'], ['쇼츠 *9:16*']], [['*62.5%*', '빼면'], ['철탑이', '겹침']], [['큰', '사진은'], ['*' + BG + '초*']]]);
   const crop = photo(110, 340, 240 * sc, 427 * sc, 'rocket_916_crop.jpg', '가운데 자르기', { fs: 22 });
-  const tall = photo(110 + 240 * sc + 40, 340, 240 * sc, 427 * sc, 'rocket_916_seam.jpg', '솔기 400줄', { fs: 22 });
+  const tall = photo(110 + 240 * sc + 40, 340, 240 * sc, 427 * sc, 'rocket_916_seam.jpg', '줄 400개', { fs: 22 });
   const pl = pill('✗ 철탑 겹치고 휨', false, 110 + 240 * sc + 40, 340 + 427 * sc + 70, 300, 60);
   const ring = pen(ellipsePath(110 + 240 * sc + 40 + 132, 560, 150, 160), 6);
   const bigc = box(1000, 340, 600, 420, 'card', { padding: '30px' });
@@ -323,7 +323,7 @@ SCENES.cons = S => {
 SCENES.summary = S => {
   const c = [0, 1, 2, 3].map(S.cue);
   const caps = capsOf(S, [[['오늘', '내용', '*정리*']], [['seam-carving', '='], ['*사진 수선집*']], [['정사각형', '*' + SQ + '초*'], ['로켓', '그대로']], [['주인공이', '크면'], ['*지킬 곳*']]]);
-  const L = ['seam-carving = 빈 곳의 줄(솔기)만 빼는 사진 수선집', `로켓 640×427 → 정사각형 ${SQ}초 · 로켓 ${BODY.seam}px 그대로`, '주인공이 큰 사진은 지킬 곳 정하기 · 결과 사진 확인'];
+  const L = ['seam-carving = 빈 곳의 줄만 빼는 사진 수선집', `로켓 640×427 → 정사각형 ${SQ}초 · 로켓 ${BODY.seam}px 그대로`, '주인공이 큰 사진은 지킬 곳 정하기 · 결과 사진 확인'];
   const cd = box(110, 340, 1100, 540, 'card', { padding: '40px 44px' });
   const rows = L.map((s, i) => { const r = el('div', null, { display: 'flex', alignItems: 'center', gap: '26px', height: '150px', borderBottom: i < 2 ? '3px dashed #ddd' : 'none' }, cd);
     const b = el('div', null, { minWidth: '72px', height: '72px', border: '5px solid #141414', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '54px', fontWeight: '900', color: C.green }, r, '');
@@ -346,7 +346,7 @@ const LY = S => S.V ? { x: 70, w: 940, y: 520 } : { x: 110, w: 1480, y: 340 };
 SCENES.s_hook = S => {
   const c0 = S.cue(0), L = LY(S), sc = S.V ? 940 / 640 : 1.3;
   const cap = caption(c0 - .1, null, S.V ? [['정사각형', '인데'], ['로켓은 *그대로*?']] : [['사진을', '*정사각형*으로'], ['로켓은 *그대로*?']]);
-  const sq = seamSeq(L.x, S.V ? 560 : 330, 640 * sc, 427 * sc, '빨간 줄 = 뺄 솔기');
+  const sq = seamSeq(L.x, S.V ? 560 : 330, 640 * sc, 427 * sc, '빨간 줄 = 뺄 줄');
   const cv = carveSeq(S.V ? 70 + (940 - 427 * sc) / 2 : 1000, S.V ? 1270 : 330, 427 * sc * (S.V ? .62 : 1) , S.V ? sc * .62 : sc, null);
   const st = stamp(SQ + '초', S.V ? 640 : 1350, S.V ? 1450 : 820, 64);
   const nb = NBX(S);
@@ -362,7 +362,7 @@ SCENES.s_what = S => {
   const c0 = S.cue(0), c1 = S.cue(1), L = LY(S);
   const caps = [caption(c0 - .1, c1 - .25, S.V ? [['*seam-carving*'], ['빈 하늘 줄만']] : [['*seam-carving*', '='], ['빈', '하늘', '줄만', '쏙쏙']]), caption(c1 - .1, null, S.V ? [['213줄', '→'], ['*' + SQ + '초*']] : [['줄', '213개', '→'], ['*' + SQ + '초*']])];
   const en = photo(L.x, S.V ? 520 : 340, S.V ? 940 : 720, S.V ? 627 : 480, 'energy.jpg', '중요도 지도 (밝을수록 남김)', { fs: 26 });
-  const sq = photo(S.V ? 70 : 870, S.V ? 1230 : 340, S.V ? 427 * .7 * 640 / 427 : 720, S.V ? 427 * .7 : 480, 'seam_213.jpg', '뺄 솔기 213줄', { fs: 22 });
+  const sq = photo(S.V ? 70 : 870, S.V ? 1230 : 340, S.V ? 427 * .7 * 640 / 427 : 720, S.V ? 427 * .7 : 480, 'seam_213.jpg', '뺄 줄 213개', { fs: 22 });
   const rs = photo(S.V ? 580 : 870, S.V ? 1230 : 340, S.V ? 300 : 480, S.V ? 300 : 480, 'rocket_square_seam.jpg', '427×427', { fs: 24, lbg: '#FFF5DC' });
   const nb = NBX(S);
   return t => {
@@ -374,10 +374,10 @@ SCENES.s_what = S => {
 };
 SCENES.s_conv = S => {
   const c0 = S.cue(0), c1 = S.cue(1), L = LY(S);
-  const caps = [caption(c0 - .1, c1 - .25, S.V ? [['눌러', '줄이기', 'vs'], ['*솔기* 빼기']] : [['눌러', '줄이기', 'vs'], ['*솔기* 빼기']]), caption(c1 - .1, null, S.V ? [['피뢰탑', '지우기'], ['*' + RM + '초*']] : [['피뢰탑', '지우기'], ['*' + RM + '초*']])];
+  const caps = [caption(c0 - .1, c1 - .25, S.V ? [['눌러', '줄이기', 'vs'], ['*줄* 빼기']] : [['눌러', '줄이기', 'vs'], ['*줄* 빼기']]), caption(c1 - .1, null, S.V ? [['피뢰탑', '지우기'], ['*' + RM + '초*']] : [['피뢰탑', '지우기'], ['*' + RM + '초*']])];
   const s = S.V ? 455 : 430;
   const a = photo(L.x, S.V ? 520 : 340, s, s, 'rocket_square_squash.jpg', `눌러 줄이기 · 로켓 ${BODY.squash}px`, { fs: 22 });
-  const b = photo(L.x + s + 30, S.V ? 520 : 340, s, s, 'rocket_square_seam.jpg', `솔기 · 로켓 ${BODY.seam}px`, { fs: 22, lbg: '#FFF5DC' });
+  const b = photo(L.x + s + 30, S.V ? 520 : 340, s, s, 'rocket_square_seam.jpg', `줄 빼기 · 로켓 ${BODY.seam}px`, { fs: 22, lbg: '#FFF5DC' });
   const p1 = pill('✗ 홀쭉', false, L.x, (S.V ? 520 : 340) + s + 70, s, 60), p2 = pill('✓ 그대로', true, L.x + s + 30, (S.V ? 520 : 340) + s + 70, s, 60);
   const bx = photo(S.V ? 70 : 1040, S.V ? 1140 : 340, S.V ? 450 : 540, S.V ? 300 : 360, 'rocket_drop_box.jpg', '지울 곳', { fs: 22 });
   const rm = photo(S.V ? 560 : 1040, S.V ? 1140 : 340, S.V ? 450 : 540, S.V ? 300 : 360, 'rocket_removed_samesize.jpg', '지운 결과', { fs: 22, lbg: '#FFF5DC' });
@@ -394,7 +394,7 @@ SCENES.s_conv = S => {
 SCENES.s_limit = S => {
   const c0 = S.cue(0), L = LY(S), s = S.V ? 455 : 470;
   const cap = caption(c0 - .1, null, S.V ? [['빈', '곳이', '적으면'], ['*지킬 곳* 정하기']] : [['빈', '곳이', '적으면', '찌그러짐'], ['→', '*지킬 곳* 정하기']]);
-  const a = photo(L.x, S.V ? 560 : 340, s, s, 'coffee_square_seam.jpg', '그냥 솔기 빼기', { fs: 24 });
+  const a = photo(L.x, S.V ? 560 : 340, s, s, 'coffee_square_seam.jpg', '그냥 줄 빼기', { fs: 24 });
   const b = photo(L.x + s + 30, S.V ? 560 : 340, s, s, 'coffee_square_keep.jpg', '지킬 곳 정함', { fs: 24, lbg: '#FFF5DC' });
   const p1 = pill('✗ 잔 찌그러짐', false, L.x, (S.V ? 560 : 340) + s + 70, s, 60), p2 = pill('✓ 잔 그대로', true, L.x + s + 30, (S.V ? 560 : 340) + s + 70, s, 60);
   const ring = pen(ellipsePath(L.x + s / 2 - 20, (S.V ? 560 : 340) + s * .4, s * .36, s * .32), 6);

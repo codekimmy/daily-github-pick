@@ -4,7 +4,7 @@
 // 비유 하나: 그래픽카드 메모리(VRAM) = 책상, 저장 공간 = 책장 — 약 128GB 백과사전을 다 펴지 않고 지금 읽을 쪽만 꺼내 옴(가중치 스트리밍)
 // 2026-11-28-spec-MiniMax-H3-Image 의 도우미(gpuCard·rowCard·fadeIn·dropIn 등)를 고쳐 씀
 const { C, P, eOut, eIO, eBack, lerp, popIn, out, shake, el, box, tf, caption, stamp, hand, pen, ellipsePath, arrowPath, count, term, pill, pillRender, stars, iconTile, ending } = M;
-const DISCLAIMER = ['정보 제공용 · 그래픽카드가 필요해 직접 실행하지 않음 · 2026-12-02 공식 GitHub README 기준 정리 (메모리 숫자는 README의 추정 계획 예산)',
+const DISCLAIMER = ['정보 제공용 · 그래픽카드가 필요해 직접 실행하지 않음 · 2026-12-02 공식 GitHub README 기준 정리 (메모리 숫자는 README의 추정 사용 계획값)',
   '모델 라이선스(MiniMax H3 Community License) 제외 지역에 대한민국 포함 · 법률 판단은 전문가 확인'];
 const SCENES = {};
 const capsOf = (S, arr) => arr.map((L, i) => caption(S.cue(i) - .1, i < arr.length - 1 ? S.cue(i + 1) - .25 : null, L));
@@ -31,11 +31,11 @@ function rowCard(x, y, w, h, name, value, o = {}) {
   const v = el('div', null, { fontSize: (o.fs || 32) + 'px', fontWeight: '900', whiteSpace: 'nowrap' }, b, value);
   return { b, v };
 }
-// VRAM 계획 예산 사다리 — 줄마다 막대가 자라며 MiB → GiB 표시 (README requirements 표의 대표 줄)
+// VRAM 사용 계획값 사다리 — 줄마다 막대가 자라며 MiB → GiB 표시 (README requirements 표의 대표 줄)
 function ladder(x, y, w, rows, o = {}) {
   const rh = o.rh || 92, max = o.max || 28672, lw = o.lw || 380, fs = o.fs || 30;
   const b = box(x, y, w, rows.length * rh + 90, 'card', { padding: '22px 28px' });
-  el('div', null, { fontSize: (fs - 2) + 'px', fontWeight: '900' }, b, M.esc(o.title || 'VRAM 계획 예산 (README 표 · 추정값)'));
+  el('div', null, { fontSize: (fs - 2) + 'px', fontWeight: '900' }, b, M.esc(o.title || 'VRAM 사용 계획값 (README 표 · 추정값)'));
   const R = rows.map((r, i) => {
     const top = 74 + i * rh;
     el('div', null, { position: 'absolute', left: '28px', top: top + 'px', width: lw + 'px', fontSize: (fs - 4) + 'px', fontWeight: '800', lineHeight: (rh - 22) + 'px', whiteSpace: 'nowrap' }, b, M.esc(r[0]));
@@ -169,11 +169,11 @@ SCENES.what = S => {
 };
 SCENES.spec = S => {
   const c = [0, 1, 2, 3, 4, 5, 6].map(S.cue);
-  const caps = capsOf(S, [[['필요', '사양'], ['*공식 자료*로']], [['Vulkan', '그래픽카드'], ['+ *드라이버*']], [['README', '표'], ['*계획 예산* (추정)']], [['가장', '작은', '줄'], ['VRAM *약 1.4GiB*']], [['832×480', '5초'], ['*약 3.5GiB*']], [['풀HD', '10초'], ['*약 25.9GiB*']], [['운영체제·드라이버', '몫은'], ['*따로*']]]);
+  const caps = capsOf(S, [[['필요', '사양'], ['*공식 자료*로']], [['Vulkan', '그래픽카드'], ['+ *드라이버*']], [['README', '표'], ['*사용 계획값* (추정)']], [['가장', '작은', '줄'], ['VRAM *약 1.4GiB*']], [['832×480', '5초'], ['*약 3.5GiB*']], [['풀HD', '10초'], ['*약 25.9GiB*']], [['운영체제·드라이버', '몫은'], ['*따로*']]]);
   const gpu = gpuCard(110, 340, 520, 200, 'Vulkan GPU', '+ 드라이버 필요', 44);
   const note = box(110, 570, 520, 340, 'card', { padding: '24px 28px', background: '#FDE2DC' });
   el('div', null, { fontSize: '28px', fontWeight: '900', lineHeight: '1.5' }, note, '읽는 법 (README)');
-  el('div', null, { fontSize: '24px', fontWeight: '800', lineHeight: '1.55', marginTop: '8px' }, note, '· 디스크에서 꺼내 쓰는 방식 기준 추정<br>· 128MiB 단위로 올림<br>· 운영체제·드라이버 몫은 따로<br>· RAM은 예산을 넘을 수 있음<br>· 공식 "최소 VRAM" 표기는 없음');
+  el('div', null, { fontSize: '24px', fontWeight: '800', lineHeight: '1.55', marginTop: '8px' }, note, '· 디스크에서 꺼내 쓰는 방식 기준 추정<br>· 128MiB 단위로 올림<br>· 운영체제·드라이버 몫은 따로<br>· RAM은 계획값보다 더 쓸 수 있음<br>· 공식 "최소 VRAM" 표기는 없음');
   const L = ladder(670, 340, 920, [SPEC.ladder[0], SPEC.ladder[1], SPEC.ladder[2], SPEC.ladder[3], SPEC.ladder[4]], { rh: 100, lw: 300, fs: 28 });
   const nb = NB();
   return t => {
@@ -201,7 +201,7 @@ SCENES.desk = S => {
 };
 SCENES.disk = S => {
   const c = [0, 1, 2, 3, 4].map(S.cue);
-  const caps = capsOf(S, [[['저장', '공간이'], ['*가장 큰 벽*']], [['글', '→', '영상', '기본'], ['*약 128GB*']], [['첫·끝', '장면', '+2.9GB'], ['참고 기능 *+70GB*']], [['모델', '폴더', '전체'], ['*약 206GB*']], [['+', '임시', '공간'], ['*수십 GiB*']]]);
+  const caps = capsOf(S, [[['저장', '공간이'], ['*가장 큰 걸림돌*']], [['글', '→', '영상', '기본'], ['*약 128GB*']], [['첫·끝', '장면', '+2.9GB'], ['참고 기능 *+70GB*']], [['모델', '폴더', '전체'], ['*약 206GB*']], [['+', '임시', '공간'], ['*수십 GiB*']]]);
   const D = diskBar(110, 340, 1480, '모델 파일 (README Download)', [[SPEC.diskT2VA, C.orange, '글 → 영상 기본 약 128'], [SPEC.addFL2VA, C.yellow, ''], [SPEC.addRef2VA, C.lilac, '참고 기능 +약 70']], 230, 230);
   const rows = [['글 → 영상+소리 (T2VA)', `약 ${SPEC.diskT2VA}GB`], ['+ 첫·끝 장면 (FL2VA)', `+약 ${SPEC.addFL2VA}GB`], ['+ 참고 영상 (Ref2VA)', `+약 ${SPEC.addRef2VA}GB`], ['모델 폴더 전체', `약 ${SPEC.diskAll}GB`]].map((r, i) => rowCard(110 + (i % 2) * 750, 610 + Math.floor(i / 2) * 110, 730, 90, r[0], M.esc(r[1]), { fs: 32, nw: 330 }));
   const tmp = chip('+ 꺼내 쓰는 임시 폴더: 수십 GiB 여유 (H3_WEIGHT_TMPDIR · README)', 110, 845, { fontSize: '30px', background: C.ink, color: '#fff' });
@@ -220,7 +220,7 @@ SCENES.speed = S => {
   const caps = capsOf(S, [[['속도는'], ['*공식 벤치마크*만']], [['RX 9060 XT'], ['한 단계 *51.15초*']], [['RTX 3060'], ['한 단계 *101.46초*']], [['기본', '*50단계*'], ['전체 시간 *측정값 없음*']], [['가벼운', '설정'], ['*rough 모드* · 추가 파일']], [['먼저'], ['*--estimate-memory*']]]);
   const B = SPEC.bench, MAX = 400;
   const cd = box(110, 340, 1000, 400, 'card', { padding: '24px 28px' });
-  el('div', null, { fontSize: '28px', fontWeight: '900' }, cd, `README 벤치마크 · ${B.shape} · RAM 예산 ${B.ramBudget}GiB`);
+  el('div', null, { fontSize: '28px', fontWeight: '900' }, cd, `README 벤치마크 · ${B.shape} · RAM 계획값 ${B.ramBudget}GiB`);
   el('div', null, { fontSize: '22px', fontWeight: '800', color: '#666' }, cd, '두 번째 단계 1번에 걸린 초 (작을수록 빠름)');
   const BR = [['RX 9060 XT · h3-ncnn-vulkan', B.rx, C.green], ['RX 9060 XT · stable-diffusion.cpp', B.sdRx, '#bbb'], ['RTX 3060 · h3-ncnn-vulkan', B.rtx, C.green], ['RTX 3060 · stable-diffusion.cpp', B.sdRtx, '#bbb']].map((r, i) => {
     el('div', null, { position: 'absolute', left: '28px', top: (110 + i * 70) + 'px', fontSize: '22px', fontWeight: '800', width: '400px', whiteSpace: 'nowrap' }, cd, M.esc(r[0]));
@@ -291,7 +291,7 @@ SCENES.check = S => {
   const pane = el('div', null, { position: 'absolute', left: '280px', top: '80px', right: '20px', bottom: '20px', fontSize: '32px', fontWeight: '800', lineHeight: '1.8' }, tm, '');
   const cmp = box(1050, 340, 540, 540, 'card', { padding: '26px 30px' });
   el('div', null, { fontSize: '30px', fontWeight: '900', marginBottom: '10px' }, cmp, '공식 README 값');
-  const R = [['VRAM 계획 예산 (추정)', `약 ${SPEC.minVramG}GiB(작은 영상) ~ 약 25.9GiB(풀HD 10초)`], ['그래픽카드', 'Vulkan 지원 + 드라이버'], ['저장 공간', `약 ${SPEC.diskT2VA}GB + 임시 공간 수십 GiB`]].map(r => { const d = el('div', null, { padding: '14px 0', borderBottom: '3px dashed #ddd' }, cmp); el('div', null, { fontSize: '23px', color: '#666', fontWeight: '800' }, d, r[0]); el('div', null, { fontSize: '27px', fontWeight: '900' }, d, r[1]); return d; });
+  const R = [['VRAM 사용 계획값 (추정)', `약 ${SPEC.minVramG}GiB(작은 영상) ~ 약 25.9GiB(풀HD 10초)`], ['그래픽카드', 'Vulkan 지원 + 드라이버'], ['저장 공간', `약 ${SPEC.diskT2VA}GB + 임시 공간 수십 GiB`]].map(r => { const d = el('div', null, { padding: '14px 0', borderBottom: '3px dashed #ddd' }, cmp); el('div', null, { fontSize: '23px', color: '#666', fontWeight: '800' }, d, r[0]); el('div', null, { fontSize: '27px', fontWeight: '900' }, d, r[1]); return d; });
   const nb = NB();
   return t => {
     caps.forEach(k => k.render(t));
@@ -322,7 +322,7 @@ SCENES.fit = S => {
 SCENES.summary = S => {
   const c = [0, 1, 2, 3].map(S.cue);
   const caps = capsOf(S, [[['오늘', '내용', '*정리*']], [['글·그림', '→'], ['*소리 붙은 영상*']], [['VRAM', '*1.4GiB*부터'], ['대신 *128GB* · 한 단계 51초']], [['제외', '지역에'], ['*대한민국*']]]);
-  const L = ['글·그림 → 소리 붙은 영상 (Vulkan 그래픽카드 · 실행 파일 하나)', `VRAM 계획 예산 약 ${SPEC.minVramG}GiB부터 · 파일 약 ${SPEC.diskT2VA}GB · 한 단계 ${SPEC.bench.rx}초`, '모델 라이선스 제외 지역: EU · 영국 · 대한민국 · 미국'];
+  const L = ['글·그림 → 소리 붙은 영상 (Vulkan 그래픽카드 · 실행 파일 하나)', `VRAM 사용 계획값 약 ${SPEC.minVramG}GiB부터 · 파일 약 ${SPEC.diskT2VA}GB · 한 단계 ${SPEC.bench.rx}초`, '모델 라이선스 제외 지역: EU · 영국 · 대한민국 · 미국'];
   const cd = box(110, 340, 1480, 540, 'card', { padding: '40px 50px' });
   const rows = L.map((s, i) => { const r = el('div', null, { display: 'flex', alignItems: 'center', gap: '30px', height: '150px', borderBottom: i < 2 ? '3px dashed #ddd' : 'none' }, cd);
     const b = el('div', null, { minWidth: '76px', height: '76px', border: '5px solid #141414', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '58px', fontWeight: '900', color: i === 2 ? C.red : C.green }, r, '');
@@ -342,7 +342,7 @@ const LY = S => S.V ? { x: 70, w: 940, y: 520 } : { x: 110, w: 1480, y: 340 };
 SCENES.s_hook = S => {
   const c0 = S.cue(0), L = LY(S);
   const cap = caption(c0 - .1, null, [['영상', 'AI를'], ['그래픽카드'], ['*1.4GiB*로?']], { size: S.V ? 80 : 70 });
-  const gpu = gpuCard(L.x, S.V ? 760 : 380, S.V ? L.w : 900, S.V ? 300 : 260, 'VRAM 1,408MiB', 'README 계획 예산 · 640×352 · 2.33초', S.V ? 56 : 50);
+  const gpu = gpuCard(L.x, S.V ? 760 : 380, S.V ? L.w : 900, S.V ? 300 : 260, 'VRAM 1,408MiB', 'README 사용 계획값 · 640×352 · 2.33초', S.V ? 56 : 50);
   const q = el('div', null, { position: 'absolute', left: (S.V ? 780 : 1150) + 'px', top: (S.V ? 1120 : 420) + 'px', fontSize: '220px', fontWeight: '900', color: C.orange, textShadow: '6px 6px 0 #141414' }, null, '?');
   const nb = NBX(S);
   return t => {
@@ -402,7 +402,7 @@ SCENES.s_end = S => {
   const W = S.V ? L.w : 1000;
   const tm = box(L.x, L.y, W, S.V ? 600 : 500, 'card', { padding: '0', overflow: 'hidden' });
   el('div', null, { background: '#dfe6ee', fontSize: '28px', fontWeight: '800', padding: '14px 24px' }, tm, 'Ctrl + Shift + Esc → 성능 → GPU');
-  const line = el('div', null, { padding: '40px 30px', fontSize: '44px', fontWeight: '900', lineHeight: '1.6' }, tm, `전용 GPU 메모리 <span style="color:#FF5A1F">? GB</span><br><span style="font-size:32px;color:#666">비교: README 계획 예산 약 ${SPEC.minVramG}~25.9GiB<br>저장 공간 약 ${SPEC.diskT2VA}GB + 임시 공간</span>`);
+  const line = el('div', null, { padding: '40px 30px', fontSize: '44px', fontWeight: '900', lineHeight: '1.6' }, tm, `전용 GPU 메모리 <span style="color:#FF5A1F">? GB</span><br><span style="font-size:32px;color:#666">비교: README 사용 계획값 약 ${SPEC.minVramG}~25.9GiB<br>저장 공간 약 ${SPEC.diskT2VA}GB + 임시 공간</span>`);
   const nb = NBX(S);
   return t => { cap.render(t); dropIn(tm, t, c0, 300); line.style.opacity = fadeIn(t, c0 + .6); nb.render(t, [{ at: c0 + .2, a: 'enter' }, { at: c0 + .8, a: 'point', dir: 'left' }, { at: c0 + 2.6, a: 'happy' }]); };
 };

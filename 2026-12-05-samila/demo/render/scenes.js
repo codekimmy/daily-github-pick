@@ -1,10 +1,10 @@
 // samila (2026-12-05 픽, 2026-12-05 시연) 모션 장면 — tools/motion 키트 (GUIDE 5-4)
 // 숫자: data.js 의 RES (= demo/results.json 시연 측정값)만 씀 · PTS = 예제 파일 공식으로 samila가 실제로 계산한 점 일부(각도, 거리)
-// 그림: mkdata.py 가 만든 img/*.jpg — samila 실제 결과 그림을 줄인 것 (ex_* = 예제 파일, rnd* = 명령어 무작위 공식, seed_* = 씨앗 번호 시연)
+// 그림: mkdata.py 가 만든 img/*.jpg — samila 실제 결과 그림을 줄인 것 (ex_* = 예제 파일, rnd* = 명령어 무작위 공식, seed_* = 시드 번호 시연)
 // 시간: 모두 S.cue(i)(자막 i 의 시작 초) 기준 → 음성 길이에 맞춰 구간이 바뀌어도 그대로 따라감
 // 롱폼 14개 장 + 숏폼 5장면 모두 직접 만듦 (기본 장면 없음), end 를 뺀 모든 장·장면에 냥봇(2~4번 반응)
-// 비유 하나: '수학 씨앗 화분' — 씨앗 번호를 심으면 공식이 점을 찍어 그림을 키움, 같은 번호 = 같은 그림
-// 이 편에서 새로 만든 연출: 점 키우기(grow — samila가 계산한 점을 계산 순서대로 찍어 그림이 자라는 모습, 원 모양)
+// 비유 하나: '수학 그림 자판기' — 시드 번호를 넣으면 공식이 점을 찍어 그림을 뽑아 줌, 같은 번호 = 같은 그림
+// 이 편에서 새로 만든 연출: 점 찍기(grow — samila가 계산한 점을 계산 순서대로 찍어 그림이 완성되는 모습, 원 모양)
 //   · 결과 그림 격자(gallery — 작은 그림 20장이 잔물결로 깔리고, 채운 비율 % 표시, 기준 아래는 회색 + ✗)
 const { C, P, eOut, eIO, lerp, popIn, el, box, tf, caption, stamp, hand, pen, ellipsePath, arrowPath, count, term, pill, pillRender, stars, iconTile, ending } = M;
 const DISCLAIMER = ['정보 제공용 · 2026-12-05 클라우드 시연 결과(운영자 직접 검증 아님) · 그림은 samila가 만든 실제 결과',
@@ -39,7 +39,7 @@ function art(x, y, w, h, src, name, o = {}) {
   const im = el('img', null, { position: 'absolute', left: '0', top: bh + 'px', width: w + 'px', height: h + 'px', objectFit: 'contain', display: 'block' }, b); if (src) im.src = IMG(src);
   return { b, im, bar, h: h + bh };
 }
-// 점 키우기: samila가 계산한 점(PTS)을 계산 순서대로 찍음. 원 모양(각도, 거리) — 거리는 가장 작은 값~가장 큰 값을 0~반지름으로 (matplotlib 원 모양과 같은 방식)
+// 점 찍기: samila가 계산한 점(PTS)을 계산 순서대로 찍음. 원 모양(각도, 거리) — 거리는 가장 작은 값~가장 큰 값을 0~반지름으로 (matplotlib 원 모양과 같은 방식)
 function grow(x, y, size, key, o = {}) {
   const cv = el('canvas', null, { position: 'absolute', left: x + 'px', top: y + 'px', borderRadius: '18px', border: '4px solid #141414', boxShadow: '9px 9px 0 #141414' }, o.par); cv.width = size; cv.height = size;
   const g = cv.getContext('2d'), p = PTS[key].p, n = p.length / 2;
@@ -73,11 +73,11 @@ function gallery(x, y, cols, cell, srcs, covers, o = {}) {
 const N20 = n => Array.from({ length: 20 }, (_, i) => n + String(i + 1).padStart(2, '0') + '.jpg');
 
 // ======================= 롱폼 (1920×1080) =======================
-// ---- 미리보기: 씨앗 1018 → 점이 찍히며 그림이 자람 + 점 수 카운터 → 약 4초 도장 → 같은 번호 다시 = 같은 그림 ----
+// ---- 미리보기: 시드 1018 → 점이 찍히며 그림이 완성됨 + 점 수 카운터 → 약 4초 도장 → 같은 번호 다시 = 같은 그림 ----
 SCENES.preview = S => {
   const c0 = S.cue(0), c1 = S.cue(1), c2 = S.cue(2);
-  const caps = [caption(c0 - .1, c1 - .3, [['씨앗', '번호', '*1018*'], ['점을', '찍기', '시작']]), caption(c1 - .1, c2 - .3, [['*' + f1(EX) + '초*', '만에'], ['하나뿐인', '그림']]), caption(c2 - .06, null, [['같은', '번호'], ['→', '*같은 그림*']])];
-  const seed = chipAt('씨앗 1018', 110, 340, { fontSize: '40px', background: C.yellow });
+  const caps = [caption(c0 - .1, c1 - .3, [['시드', '번호', '*1018*'], ['점을', '찍기', '시작']]), caption(c1 - .1, c2 - .3, [['*' + f1(EX) + '초*', '만에'], ['하나뿐인', '그림']]), caption(c2 - .06, null, [['같은', '번호'], ['→', '*같은 그림*']])];
+  const seed = chipAt('시드 1018', 110, 340, { fontSize: '40px', background: C.yellow });
   const gw = grow(110, 430, 480, 1018);
   const cn = big(640, 460, '0', 92); const cl = label(640, 590, '개 점의 자리 계산', 30);
   const st = stamp(f1(EX) + '초', 720, 680, 64);
@@ -94,7 +94,7 @@ SCENES.preview = S => {
     nb.render(t, [{ at: c0 + .5, a: 'enter' }, { at: c0 + 1.6, a: 'point', dir: 'left' }, { at: c1 + 1.6 - .35, a: 'stamp' }, { at: c2 + 1.6, a: 'nod' }]);
   };
 };
-// ---- 타이틀: 이름 + 별점 + 흐름(씨앗 번호 → samila → 그림) ----
+// ---- 타이틀: 이름 + 별점 + 흐름(시드 번호 → samila → 그림) ----
 SCENES.title = S => {
   const c0 = S.cue(0), c1 = S.cue(1), c2 = S.cue(2);
   const tag = el('div', 'chip', { left: '110px', top: '200px', background: C.ink, color: '#fff', fontSize: '30px' }, null, '오늘의 오픈소스 · 2026.12.05');
@@ -106,7 +106,7 @@ SCENES.title = S => {
   const half = el('div', null, { position: 'absolute', left: (40 + 2 * 84) + 'px', top: '96px', width: '36px', height: '72px', overflow: 'hidden', opacity: 0 }, rc, '<svg width="72" height="72" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#FFC531" stroke="#141414" stroke-width="1.6"/></svg>');
   const score = el('div', null, { position: 'absolute', left: '40px', top: '196px', fontSize: '56px', fontWeight: '900' }, rc, '2.5 <span style="color:#999;font-size:40px">/ 5</span>');
   const fl = box(110, 560, 1480, 330, 'card', { padding: '22px 34px', display: 'flex', alignItems: 'center', gap: '30px' });
-  const sd = el('div', 'chip', { position: 'relative', fontSize: '44px', background: C.yellow }, fl, '씨앗 1018');
+  const sd = el('div', 'chip', { position: 'relative', fontSize: '44px', background: C.yellow }, fl, '시드 1018');
   const ar = () => el('div', null, { fontSize: '60px', fontWeight: '900', color: C.orange }, fl, '→');
   const a1 = ar();
   const mid = el('div', 'mono', { fontSize: '40px', fontWeight: '900', padding: '14px 22px', border: '4px dashed #141414', borderRadius: '16px', color: C.orange, lineHeight: '1.3', textAlign: 'center' }, fl, 'samila<br><span style="font-size:24px;color:#141414">공식 2개 · 점 약 40만 개</span>');
@@ -126,13 +126,13 @@ SCENES.title = S => {
     nb.render(t, [{ at: c0 + .6, a: 'enter' }, { at: c0 + 1.2, a: 'wave' }, { at: c1 + 2.5, a: 'nod' }, { at: c2 + 3.6 - .35, a: 'stamp' }]);
   };
 };
-// ---- 01 무엇인가: 씨앗이 화분에 쏙 → 공식 카드 + 점 카운트 → 같은 씨앗 = 같은 그림 / 1만 바꿔도 다른 그림 → 정보 알약 ----
+// ---- 01 무엇인가: 시드 번호가 자판기에 쏙 → 공식 카드 + 점 카운트 → 같은 시드 = 같은 그림 / 1만 바꿔도 다른 그림 → 정보 알약 ----
 SCENES.what = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['samila', '='], ['*수학 씨앗 화분*']], [['공식', '2개가'], ['점', '*약 40만 개*']], [['같은', '씨앗', '→'], ['*같은 그림*']], [['2021년', '공개'], ['*MIT*', '무료']]]);
-  const seed = chipAt('씨앗 번호', 250, 330, { fontSize: '34px', background: C.yellow });
-  const pot = box(140, 560, 420, 300, 'card', { background: '#FBE4D6', padding: '28px', borderRadius: '22px 22px 120px 120px' });
-  el('div', null, { fontSize: '38px', fontWeight: '900', textAlign: 'center', marginTop: '60px' }, pot, '수학 화분');
+  const caps = capsOf(S, [[['samila', '='], ['*수학 그림 자판기*']], [['공식', '2개가'], ['점', '*약 40만 개*']], [['같은', '시드', '→'], ['*같은 그림*']], [['2021년', '공개'], ['*MIT*', '무료']]]);
+  const seed = chipAt('시드 번호', 250, 330, { fontSize: '34px', background: C.yellow });
+  const pot = box(140, 560, 420, 300, 'card', { background: '#FBE4D6', padding: '28px', borderRadius: '22px' });
+  el('div', null, { fontSize: '38px', fontWeight: '900', textAlign: 'center', marginTop: '60px' }, pot, '그림 자판기');
   el('div', 'mono', { fontSize: '26px', fontWeight: '800', textAlign: 'center', color: '#555', marginTop: '14px' }, pot, 'f1(x, y) · f2(x, y)');
   const gw = grow(640, 330, 460, 77, { color: '#FFD700', bg: '#191970', alpha: .35 });
   const fc = box(1150, 330, 450, 250, 'card dark', { padding: '22px 26px' });
@@ -203,15 +203,15 @@ SCENES.demo1 = S => {
     nb.render(t, [{ at: c[0] + .4, a: 'enter' }, { at: c[1] + 1.4, a: 'look' }, { at: c[2] + .6, a: 'oops' }, { at: c[3] + .8, a: 'point', dir: 'left' }]);
   };
 };
-// ---- 04 시연 ② 같은 씨앗: 1004 두 장 = 같음 → 1005 다름 → 명령에 씨앗 두 개 ----
+// ---- 04 시연 ② 같은 시드: 1004 두 장 = 같음 → 1005 다름 → 명령에 시드 두 개 ----
 SCENES.demo2 = S => {
   const c = [0, 1, 2].map(S.cue);
-  const caps = capsOf(S, [[['씨앗', '1004', '두 번'], ['→', '*똑같음*']], [['그림', '씨앗만'], ['*1005*', '→', '다름']], [['명령어는'], ['*씨앗 두 개*', '함께']]]);
-  const A = art(110, 330, 400, 400, 'seed_a.jpg', '씨앗 1004 · 첫 번째 (가운데 확대)', { bg: '#fff' }), B = art(560, 330, 400, 400, 'seed_b.jpg', '씨앗 1004 · 두 번째 (가운데 확대)', { bg: '#fff' });
-  const Cc = art(1100, 330, 400, 400, 'seed_c.jpg', '그림 씨앗만 1005 (가운데 확대)', { bg: '#fff', barBg: '#FBE4D6' });
+  const caps = capsOf(S, [[['시드', '1004', '두 번'], ['→', '*똑같음*']], [['그림', '시드만'], ['*1005*', '→', '다름']], [['명령어는'], ['*시드 두 개*', '함께']]]);
+  const A = art(110, 330, 400, 400, 'seed_a.jpg', '시드 1004 · 첫 번째 (가운데 확대)', { bg: '#fff' }), B = art(560, 330, 400, 400, 'seed_b.jpg', '시드 1004 · 두 번째 (가운데 확대)', { bg: '#fff' });
+  const Cc = art(1100, 330, 400, 400, 'seed_c.jpg', '그림 시드만 1005 (가운데 확대)', { bg: '#fff', barBg: '#FBE4D6' });
   const p1 = pill('✓ 파일 내용까지 같음 (' + RES.seed_a.md5.slice(0, 6) + '…)', true, 110, 800, 850, 56), p2 = pill('✗ 다른 그림', false, 1100, 800, 446, 56);
   const tm = term(110, 330, 1490, 300, { fs: 30 });
-  const k1 = chipAt('공식 씨앗', 560, 680, { fontSize: '30px', background: C.yellow }), k2 = chipAt('그림 씨앗', 1000, 680, { fontSize: '30px', background: '#E2F3EA' });
+  const k1 = chipAt('공식 시드', 560, 680, { fontSize: '30px', background: C.yellow }), k2 = chipAt('그림 시드', 1000, 680, { fontSize: '30px', background: '#E2F3EA' });
   const nb = NB();
   return t => {
     caps.forEach(k => k.render(t));
@@ -224,10 +224,10 @@ SCENES.demo2 = S => {
     nb.render(t, [{ at: c[0] + .4, a: 'enter' }, { at: c[0] + 2.4, a: 'nod' }, { at: c[1] + 1.2, a: 'look' }, { at: c[2] + 2.4, a: 'point', dir: 'left' }]);
   };
 };
-// ---- 05 시연 ③ 예제 파일: 명령 → 1018이 자람 + 4초 도장 → 씨앗 1~20 격자(모두 20% 넘음) → 설정 파일로 다시 = 같음 ----
+// ---- 05 시연 ③ 예제 파일: 명령 → 1018 그림이 완성됨 + 4초 도장 → 시드 1~20 격자(모두 20% 넘음) → 설정 파일로 다시 = 같음 ----
 SCENES.demo3 = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['예제', '파일에'], ['씨앗', '*1018*']], [['원', '모양', '밤하늘'], ['약', '*' + f1(EX) + '초*']], [['씨앗', '1~20'], ['*20장 모두*', '20%', '넘게']], [['설정', '파일로'], ['다시', '→', '*같은 그림*']]]);
+  const caps = capsOf(S, [[['예제', '파일에'], ['시드', '*1018*']], [['원', '모양', '밤하늘'], ['약', '*' + f1(EX) + '초*']], [['시드', '1~20'], ['*20장 모두*', '20%', '넘게']], [['설정', '파일로'], ['다시', '→', '*같은 그림*']]]);
   const tm = term(110, 330, 700, 230, { fs: 24 });
   const gw = grow(860, 330, 520, 1018);
   const st = stamp(f1(EX) + '초', 1250, 780, 60);
@@ -241,7 +241,7 @@ SCENES.demo3 = S => {
   return t => {
     caps.forEach(k => k.render(t));
     const f1o = 1 - P(t, c[2] - .3, c[2] + .1);
-    upIn(tm.el, t, c[0] + .1, 300, f1o); tm.render(t, [{ at: c[0] + .5, text: 'py 수학그림.py 1018', dur: .9 }, { at: c[1] + .2, kind: 'out', text: '씨앗 1018 → 수학그림_1018_밤하늘_원_정사각.png' }, { at: c[1] + .6, kind: 'out', text: '(' + f1(EX) + '초)' }]);
+    upIn(tm.el, t, c[0] + .1, 300, f1o); tm.render(t, [{ at: c[0] + .5, text: 'py 수학그림.py 1018', dur: .9 }, { at: c[1] + .2, kind: 'out', text: '시드 1018 → 수학그림_1018_밤하늘_원_정사각.png' }, { at: c[1] + .6, kind: 'out', text: '(' + f1(EX) + '초)' }]);
     upIn(gw.el, t, c[0] + 1.2, 300, f1o); gw.draw(eIO(P(t, c[1] - .3, c[1] + 2.4))); st.render(t, c[1] + 2.8, c[2] - .2);
     const f2o = 1 - P(t, c[3] - .3, c[3] + .1);
     gl.render(t, c[2] + .2); gl.items.forEach(k => { k.b.style.opacity = (k.b.style.opacity || 1) * f2o; k.lab.style.opacity *= f2o; });
@@ -254,7 +254,7 @@ SCENES.demo3 = S => {
 SCENES.demo4 = S => {
   const c = [0, 1, 2, 3].map(S.cue);
   const caps = capsOf(S, [[['색', '바꾸기'], ['금빛·*노을*·연필']], [['휴대폰', '배경'], ['*1080×1920*']], [['바탕화면'], ['*1920×1080*']], [['결과', '이름에'], ['*번호·색*', '붙음']]]);
-  const G = art(110, 330, 380, 380, 'ex_77.jpg', '--색 금빛 · 씨앗 77');
+  const G = art(110, 330, 380, 380, 'ex_77.jpg', '--색 금빛 · 시드 77');
   const N = art(530, 330, 300, 533, 'ex_2026_phone.jpg', '--색 노을 --크기 휴대폰', { fs: 18 });
   const W = art(870, 330, 730, 411, 'ex_wall.jpg', '--색 연필 --모양 네모 --크기 바탕화면', { bg: '#fff', fs: 20 });
   const pN = pill('1080×1920', true, 530, 880, 300, 54), pW = pill('1920×1080', true, 870, 800, 300, 54);
@@ -297,8 +297,8 @@ SCENES.demo5 = S => {
 // ---- 08 자주 쓰는 옵션: 옵션 표가 줄마다 + 원 모양 그림 ----
 SCENES.opts = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['자주', '쓰는'], ['*옵션*']], [['같은', '그림', '다시'], ['*씨앗 두 개*']], [['*polar*'], ['→', '원', '모양']], [['점 색·바탕색'], ['*--color*']]]);
-  const R = [['--function-seed 숫자 · --seed 숫자', '공식 씨앗 · 그림 씨앗 (둘 다 적으면 같은 그림)'], ['--projection polar', '원 모양 (기본은 네모)'], ['--color 색 · --bgcolor 색', '점 색 · 바탕색 (white, black, gold …)']];
+  const caps = capsOf(S, [[['자주', '쓰는'], ['*옵션*']], [['같은', '그림', '다시'], ['*시드 두 개*']], [['*polar*'], ['→', '원', '모양']], [['점 색·바탕색'], ['*--color*']]]);
+  const R = [['--function-seed 숫자 · --seed 숫자', '공식 시드 · 그림 시드 (둘 다 적으면 같은 그림)'], ['--projection polar', '원 모양 (기본은 네모)'], ['--color 색 · --bgcolor 색', '점 색 · 바탕색 (white, black, gold …)']];
   const cd = box(110, 330, 1000, 560, 'card', { padding: '28px 34px' });
   const rows = R.map((r, i) => { const d = el('div', null, { padding: '22px 0', borderBottom: i < 2 ? '3px dashed #ddd' : 'none' }, cd);
     el('div', 'mono', { fontSize: '28px', fontWeight: '900', color: C.orange }, d, M.esc(r[0])); el('div', null, { fontSize: '28px', fontWeight: '800', marginTop: '8px' }, d, M.esc(r[1])); return d; });
@@ -315,7 +315,7 @@ SCENES.opts = S => {
 SCENES.uses = S => {
   const c = [0, 1, 2].map(S.cue);
   const caps = capsOf(S, [[['휴대폰·컴퓨터'], ['*바탕화면*']], [['블로그·발표', '자료'], ['*표지*', '그림']], [['기념일', '숫자로'], ['*하나뿐인 그림*']]]);
-  const T = [['image', '바탕화면', '휴대폰 1080×1920', '컴퓨터 1920×1080', 'ex_2026_phone.jpg'], ['file', '표지 그림', '블로그 글 · 발표 자료', '맨 앞 장', 'ex_77.jpg'], ['person', '기념일 선물', '생일 0521 → 씨앗 521', '같은 번호면 다시 만들 수 있음', 'ex_1018.jpg']];
+  const T = [['image', '바탕화면', '휴대폰 1080×1920', '컴퓨터 1920×1080', 'ex_2026_phone.jpg'], ['file', '표지 그림', '블로그 글 · 발표 자료', '맨 앞 장', 'ex_77.jpg'], ['person', '기념일 선물', '생일 0521 → 시드 521', '같은 번호면 다시 만들 수 있음', 'ex_1018.jpg']];
   const cards = T.map((k, i) => { const b = box(110 + i * 505, 340, 470, 560, 'card', { padding: '30px 32px' });
     el('div', null, {}, b, iconTile(k[0], 96)); el('div', null, { fontSize: '36px', fontWeight: '900', marginTop: '20px' }, b, k[1]);
     el('div', null, { fontSize: '25px', fontWeight: '800', marginTop: '12px', color: '#444', lineHeight: '1.5' }, b, k[2] + '<br>' + k[3]);
@@ -348,8 +348,8 @@ SCENES.cons = S => {
 // ---- 정리: ✓ 3줄 + 그림 ----
 SCENES.summary = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['오늘', '내용', '*정리*']], [['samila', '='], ['*수학 씨앗 화분*']], [['같은', '씨앗'], ['*같은 그림*', '· 약 ' + f1(EX) + '초']], [['명령어보다'], ['*예제 파일*']]]);
-  const L = ['samila = 씨앗 번호로 그림을 키우는 수학 화분', `같은 번호 → 같은 그림 · 예제 파일 한 장 약 ${f1(EX)}초`, '명령어 옵션 일부 작동 안 함 → 예제 파일 수학그림.py'];
+  const caps = capsOf(S, [[['오늘', '내용', '*정리*']], [['samila', '='], ['*수학 그림 자판기*']], [['같은', '시드'], ['*같은 그림*', '· 약 ' + f1(EX) + '초']], [['명령어보다'], ['*예제 파일*']]]);
+  const L = ['samila = 시드 번호로 그림을 뽑는 수학 그림 자판기', `같은 번호 → 같은 그림 · 예제 파일 한 장 약 ${f1(EX)}초`, '명령어 옵션 일부 작동 안 함 → 예제 파일 수학그림.py'];
   const cd = box(110, 340, 1060, 540, 'card', { padding: '40px 44px' });
   const rows = L.map((s, i) => { const r = el('div', null, { display: 'flex', alignItems: 'center', gap: '26px', height: '150px', borderBottom: i < 2 ? '3px dashed #ddd' : 'none' }, cd);
     const b = el('div', null, { minWidth: '72px', height: '72px', border: '5px solid #141414', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '54px', fontWeight: '900', color: C.green }, r, '');
@@ -364,7 +364,7 @@ SCENES.summary = S => {
   };
 };
 // ---- 엔딩 (유의사항 2줄) ----
-SCENES.end = S => ending(S, { name: 'samila · 씨앗 번호로 그림을 키우는 수학 화분', lines: [['다음에 또 멋진'], ['*오픈소스*', '소개하겠습니다!']], disclaimer: DISCLAIMER });
+SCENES.end = S => ending(S, { name: 'samila · 시드 번호로 그림을 뽑는 수학 그림 자판기', lines: [['다음에 또 멋진'], ['*오픈소스*', '소개하겠습니다!']], disclaimer: DISCLAIMER });
 
 // ======================= 숏폼 · 과정 애니메이션 (세로 1080×1920 / 가로 1920×1080 둘 다) =======================
 SCENES.s_hook = S => {
@@ -382,7 +382,7 @@ SCENES.s_hook = S => {
 };
 SCENES.s_what = S => {
   const c0 = S.cue(0), c1 = S.cue(1);
-  const caps = [caption(c0 - .1, c1 - .25, S.V ? [['*samila*'], ['씨앗으로 그림']] : [['*samila*', '='], ['씨앗', '번호로', '그림']]), caption(c1 - .1, null, S.V ? [['점 약 40만 개'], ['*' + f1(EX) + '초*', '만에']] : [['점', '약', '40만', '개'], ['*' + f1(EX) + '초*', '만에']])];
+  const caps = [caption(c0 - .1, c1 - .25, S.V ? [['*samila*'], ['시드로 그림']] : [['*samila*', '='], ['시드', '번호로', '그림']]), caption(c1 - .1, null, S.V ? [['점 약 40만 개'], ['*' + f1(EX) + '초*', '만에']] : [['점', '약', '40만', '개'], ['*' + f1(EX) + '초*', '만에']])];
   const sz = S.V ? 860 : 560;
   const gw = grow(S.V ? 110 : 110, S.V ? 520 : 330, sz, 1018);
   const tm = term(S.V ? 110 : 740, S.V ? 1410 : 330, S.V ? 860 : 860, 150, { fs: 26 });
@@ -433,7 +433,7 @@ SCENES.s_end = S => {
   el('div', null, { fontSize: '30px', fontWeight: '800', color: '#666' }, rc, '일반인 쓸모 별점');
   const sr = stars(34, 80, 64, 2, 5, rc);
   const half = el('div', null, { position: 'absolute', left: (34 + 2 * 76) + 'px', top: '80px', width: '32px', height: '64px', overflow: 'hidden', opacity: 0 }, rc, '<svg width="64" height="64" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#FFC531" stroke="#141414" stroke-width="1.6"/></svg>');
-  const A = art(S.V ? 680 : 760, S.V ? 800 : 600, 330, 330, 'ex_77.jpg', '씨앗 77 · 금빛', { fs: 18 });
+  const A = art(S.V ? 680 : 760, S.V ? 800 : 600, 330, 330, 'ex_77.jpg', '시드 77 · 금빛', { fs: 18 });
   const nb = NBX(S);
   return t => {
     cap.render(t); upIn(tm.el, t, c0 + .1); tm.render(t, [{ at: c0 + .4, text: 'py -m pip install samila', dur: 1.0 }, { at: c0 + 1.6, kind: 'out', text: 'Successfully installed … samila-1.6' }]);

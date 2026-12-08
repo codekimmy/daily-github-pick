@@ -9,8 +9,8 @@ const THUMBS = {
   // ---- 롱폼 썸네일 1280×720 ----
   thumb: { w: 1280, h: 720, file: 'thumbnail.jpg', bg: C.lilac, scene: S => {
     const cap = caption(-1, null, [['숫자', '하나로'], ['*하나뿐인 그림*']], { x: 40, y: 30, size: 72 });
-    const a = art(40, 230, 400, 400, 'ex_1018.jpg', '씨앗 1018', { fs: 22 }); a.b.style.transform = 'rotate(-2deg)';
-    const b = art(470, 270, 300, 300, 'ex_77.jpg', '씨앗 77 · 금빛', { fs: 20 }); b.b.style.transform = 'rotate(2deg)';
+    const a = art(40, 230, 400, 400, 'ex_1018.jpg', '시드 1018', { fs: 22 }); a.b.style.transform = 'rotate(-2deg)';
+    const b = art(470, 270, 300, 300, 'ex_77.jpg', '시드 77 · 금빛', { fs: 20 }); b.b.style.transform = 'rotate(2deg)';
     const st = stamp('약 ' + f1(EX) + '초', 560, 600, 50, -8);
     gname(810, 420, 96);
     const pl = pill('같은 번호 = 같은 그림', true, 815, 560, 360, 56); done(pl, true);
@@ -29,20 +29,20 @@ const THUMBS = {
   // ---- 블로그 그림 1: 명령어 무작위 공식 20장 vs 예제 파일 20장 ----
   compare: { w: 1600, h: 900, file: 'compare.png', bg: C.beige, scene: S => {
     const cap = caption(-1, null, [['무작위 공식', '*9/20* 거의 빈 그림', '· 예제 파일', '*20/20*']], { x: 60, y: 40, size: 54 });
-    label(60, 140, '명령어 samila (공식도 무작위, 씨앗 1~20) · 화면을 채운 비율', 26);
+    label(60, 140, '명령어 samila (공식도 무작위, 시드 1~20) · 화면을 채운 비율', 26);
     const g1 = gallery(60, 190, 10, 100, N20('rnd'), RS.cover, { th: 5, fs: 18, gap: 40 }); g1.render(9, 0, 0);
-    label(60, 500, '예제 파일 수학그림.py (공식 README 예시 공식, 씨앗 1~20)', 26);
+    label(60, 500, '예제 파일 수학그림.py (공식 README 예시 공식, 시드 1~20)', 26);
     const g2 = gallery(60, 550, 10, 100, N20('ex'), XS.cover, { th: 5, fs: 18, gap: 40, bg: '#000' }); g2.render(9, 0, 0);
     foot();
     return t => { cap.render(t); };
   } },
-  // ---- 블로그 그림 2: 같은 씨앗 = 같은 그림 ----
+  // ---- 블로그 그림 2: 같은 시드 = 같은 그림 ----
   seed: { w: 1600, h: 900, file: 'seed.png', bg: C.blue, scene: S => {
-    const cap = caption(-1, null, [['같은', '씨앗', '번호', '→', '*점 하나까지 같은 그림*']], { x: 60, y: 40, size: 58 });
+    const cap = caption(-1, null, [['같은', '시드', '번호', '→', '*점 하나까지 같은 그림*']], { x: 60, y: 40, size: 58 });
     const a = art(60, 170, 430, 430, 'ex_1018.jpg', '1018 · 첫 번째'), b = art(530, 170, 430, 430, 'ex_1018.jpg', '1018 · 다시'), c = art(1000, 170, 430, 430, 'ex_1018.jpg', '설정 파일(.json)로 다시');
     [pill('✓ 같음', true, 530, 680, 430, 56), pill('✓ 같음', true, 1000, 680, 430, 56)].forEach(p => done(p, true));
     label(60, 760, '예제 파일 한 장 약 ' + f1(EX) + '초 · 2000×2000 PNG', 28);
-    label(60, 810, '명령어는 --function-seed(공식 씨앗)와 --seed(그림 씨앗)를 함께 적어야 같은 그림 (1004 두 번 = 같음, 1005 = 다름)', 24, null, { color: '#444' });
+    label(60, 810, '명령어는 --function-seed(공식 시드)와 --seed(그림 시드)를 함께 적어야 같은 그림 (1004 두 번 = 같음, 1005 = 다름)', 24, null, { color: '#444' });
     foot();
     return t => { cap.render(t); };
   } },

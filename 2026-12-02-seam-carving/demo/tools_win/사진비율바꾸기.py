@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""사진 속 중요한 것은 그대로 두고, 덜 중요한 줄(솔기)만 빼거나 더해 사진 비율을 바꾸는 예제
+"""사진 속 중요한 것은 그대로 두고, 덜 중요한 줄만 빼거나 더해 사진 비율을 바꾸는 예제
 (seam-carving 1.1.0 사용, 2026-12-02 시연용으로 만든 파일)
 
 사용 (명령 프롬프트, 사진이 있는 폴더에서):
@@ -9,7 +9,7 @@
   py 사진비율바꾸기.py 사진.jpg --비율 1:1 --지킬곳 150,40,450,360   → 이 네모(왼쪽,위,오른쪽,아래) 안은 건드리지 않음
   py 사진비율바꾸기.py 사진.jpg --지울곳 160,115,216,427             → 이 네모 안 물건을 지움 (사진 크기는 그대로 다시 채움)
   --지킬곳·--지울곳에는 네모 좌표 대신 흰색으로 칠한 가림 그림(사진과 같은 크기 PNG)을 줘도 됩니다
-결과: 원본과 같은 폴더에 "이름_솔기_가로x세로.확장자" (원본은 바뀌지 않음). JPG는 화질 95로 저장
+결과: 원본과 같은 폴더에 "이름_비율_가로x세로.확장자" (원본은 바뀌지 않음). JPG는 화질 95로 저장
 - 휴대폰 사진의 회전 정보(세로로 찍은 사진)를 먼저 반영합니다
 - 큰 사진은 오래 걸립니다 (시연: 1920 → 1280픽셀 29.2초). 먼저 사진 크기를 줄이면 빨라집니다"""
 import argparse, os, sys, time
@@ -44,7 +44,7 @@ def 목표크기(w, h, 비율):
 
 
 def main():
-    p = argparse.ArgumentParser(description='솔기 깎기(seam carving)로 사진 비율 바꾸기')
+    p = argparse.ArgumentParser(description='줄 깎기(seam carving)로 사진 비율 바꾸기')
     p.add_argument('사진'); p.add_argument('가로', nargs='?', type=int); p.add_argument('세로', nargs='?', type=int)
     p.add_argument('--비율'); p.add_argument('--지킬곳'); p.add_argument('--지울곳')
     p.add_argument('--앞으로', action='store_true', help='forward 방식(줄이 이어지는 자국을 덜 남기려는 계산)')
@@ -64,15 +64,15 @@ def main():
     keep = 가림(a.지킬곳, (w, h)) if a.지킬곳 else None
     drop = 가림(a.지울곳, (w, h)) if a.지울곳 else None
     if drop is not None:
-        print(f'원본 {w}x{h} → 지울 곳({int(drop.sum())}점)을 솔기로 빼낸 뒤 {tw}x{th} 크기로 다시 채움')
+        print(f'원본 {w}x{h} → 지울 곳({int(drop.sum())}점)을 줄로 빼낸 뒤 {tw}x{th} 크기로 다시 채움')
     else:
-        print(f'원본 {w}x{h} → 목표 {tw}x{th} (솔기 {abs(w - tw) + abs(h - th)}줄)')
+        print(f'원본 {w}x{h} → 목표 {tw}x{th} (줄 {abs(w - tw) + abs(h - th)}줄)')
     t = time.perf_counter()
     out = seam_carving.resize(np.array(원본), (tw, th), energy_mode='forward' if a.앞으로 else 'backward',
                               keep_mask=keep, drop_mask=drop)
     이름, 확장자 = os.path.splitext(a.사진)
     확장자 = 확장자.lower() if 확장자.lower() in ('.jpg', '.jpeg', '.png', '.webp') else '.png'
-    결과 = f'{이름}_솔기_{out.shape[1]}x{out.shape[0]}{확장자}'
+    결과 = f'{이름}_비율_{out.shape[1]}x{out.shape[0]}{확장자}'
     Image.fromarray(out).save(결과, quality=95) if 확장자 in ('.jpg', '.jpeg') else Image.fromarray(out).save(결과)
     print(f'완료 {time.perf_counter() - t:.2f}초 → {결과}')
 

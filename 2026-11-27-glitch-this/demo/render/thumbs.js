@@ -51,7 +51,7 @@ const THUMBS = {
     [1, 5, 10].forEach((v, i) => { pic(830, 160 + i * 180, 300, 165, 'png', '세기 ' + v, `img/lv${v}.png`, { fs: 22 });
       chip(`달라진 부분 ${RES.levels[v].changed_pct}%`, 1150, 210 + i * 180, { fontSize: '28px' }); });
     chip(`명령: glitch_this 겨울바다.png 5  → ${ONE_T()}초 · 결과는 glitched_겨울바다.png`, 70, 720, { fontSize: '26px', fontFamily: '"DejaVu Sans Mono", monospace' });
-    [['✓ 원본은 그대로', true], ['✓ 같은 씨앗 번호(-sd) = 같은 결과', true]].forEach((p, i) => { const e = pill(p[0], true, 70 + i * 340, 800, i ? 470 : 320, 56); e.style.fontSize = '22px'; pillOn(e, true); });
+    [['✓ 원본은 그대로', true], ['✓ 같은 시드 번호(-sd) = 같은 결과', true]].forEach((p, i) => { const e = pill(p[0], true, 70 + i * 340, 800, i ? 470 : 320, 56); e.style.fontSize = '22px'; pillOn(e, true); });
     foot(); return t => cap.render(t);
   } },
   // ---- 블로그 그림: 색 어긋남 · 줄무늬 · GIF ----

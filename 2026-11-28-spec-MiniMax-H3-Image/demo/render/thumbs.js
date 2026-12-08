@@ -34,7 +34,7 @@ const THUMBS = {
   thumbv: { w: 1080, h: 1920, file: 'thumbnail-shorts.jpg', bg: C.lilac, scene: S => {
     const cap = caption(-1, null, [['1,600만', '화소'], ['그림 AI,'], ['*내 PC로*', '돌아갈까?']], { x: 70, y: 280, size: 90 });
     gpu(70, 690, 940, 230, 62);
-    bar(70, 960, 940, '큰 덩이 2개 (각 약 62GB)', BOTH, `약 ${SPEC.part * 2}GB`, 140, C.red);
+    bar(70, 960, 940, '큰 부분 2개 (각 약 62GB)', BOTH, `약 ${SPEC.part * 2}GB`, 140, C.red);
     bar(70, 1160, 940, '80GB에서 번갈아 올리기', PEAK, `최고 약 ${SPEC.peak}GB`);
     el('div', null, { position: 'absolute', left: 0, right: 0, top: '1400px', textAlign: 'center', fontSize: '92px', fontWeight: '900', letterSpacing: '-3px' }, null, 'MiniMax-H3-Image');
     chip('라이선스 제외 지역: 대한민국', 210, 1540, { fontSize: '40px', padding: '14px 30px', background: C.red, color: '#fff' });
@@ -44,7 +44,7 @@ const THUMBS = {
   spec: { w: 1600, h: 900, file: 'spec-card.png', bg: C.blue, scene: S => {
     const cap = caption(-1, null, [['MiniMax-H3-Image', '필요', '사양', '—', '*공식 최소 VRAM 표기 없음*']], { x: 70, y: 46, size: 52 });
     gpu(70, 150, 640, 200, 46);
-    bar(760, 150, 770, '큰 덩이 2개를 다 올리면 (bfloat16)', BOTH, `약 ${SPEC.part * 2}GB`, 140, C.red);
+    bar(760, 150, 770, '큰 부분 2개를 다 올리면 (bfloat16)', BOTH, `약 ${SPEC.part * 2}GB`, 140, C.red);
     bar(760, 345, 770, `자동 오프로드 · ${SPEC.peakShape} 1장`, PEAK, `최고 약 ${SPEC.peak}GB`);
     const R = [['저장 공간 (원래 파일)', `그림 본체 ${SPEC.dit} + 글 읽기 ${SPEC.te} + VAE ${SPEC.vae}GB ≈ ${SPEC.disk}GB`], ['ComfyUI 줄인 파일', `본체 ${SPEC.comfy.dit} + 글 읽기 ${SPEC.comfy.te} + VAE ${SPEC.comfy.vae}GB ≈ ${SPEC.comfy.sum}GB (필요 VRAM 표기 없음)`], ['운영체제 · RAM', '공식 표기 없음'], ['생성 시간', `${SPEC.speed} (공식 블로그 · 그래픽카드 종류 표기 없음)`]];
     R.forEach((r, i) => { const b = box(70, 545 + i * 80, 1460, 68, 'card', { display: 'flex', alignItems: 'center', gap: '24px', padding: '0 24px' }); el('div', null, { width: '300px', flex: 'none', fontSize: '25px', fontWeight: '800', color: '#666' }, b, r[0]); el('div', null, { fontSize: '25px', fontWeight: '900', whiteSpace: 'nowrap' }, b, M.esc(r[1])); });

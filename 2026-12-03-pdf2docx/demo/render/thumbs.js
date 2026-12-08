@@ -47,7 +47,7 @@ const THUMBS = {
     doc(70, 170, W, 'table_docx.jpg', '바꾼 직후 (58,700원)', 'docx', { h: H, fs: 24 });
     doc(830, 170, W, 'table_edit.jpg', '고친 뒤 (52,700원)', 'docx', { h: H, fs: 24 });
     pen(ellipsePath(830 + W * .6, 170 + 52 + H * .525, 90, 22), 6).set(1); pen(ellipsePath(830 + W * .6, 170 + 52 + H * .935, 95, 22), 6).set(1);
-    chipAt('난방비 12월·증감, 합계 12월·증감 4칸 · 표 모양·머리줄 색 그대로', 70, 650, { fontSize: '27px' });
+    chipAt('난방비 12월·증감, 합계 12월·증감 4칸 · 표 모양·맨 윗줄 색 그대로', 70, 650, { fontSize: '27px' });
     chipAt('고친 방법: python-docx로 칸 글자만 바꿈 (워드에서 직접 고치는 것과 같은 결과를 흉내 냄)', 70, 730, { fontSize: '24px' });
     foot(); return t => {};
   } },

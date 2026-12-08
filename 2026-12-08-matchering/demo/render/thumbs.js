@@ -63,11 +63,11 @@ const THUMBS = {
     foot();
     return t => cap.render(t);
   } },
-  // ---- 블로그 그림: 최고점 제한 ----
+  // ---- 블로그 그림: 소리 넘침 막기 ----
   limiter: { w: 1600, h: 900, file: 'limiter.png', bg: C.peach, scene: S => {
-    const cap = caption(-1, null, [['최고점', '제한을', '끄면', '*' + sg(NL.peak) + 'dB*', '넘침']], { x: 60, y: 40, size: 54 });
-    const a = waveCard(60, 160, 1480, 230, WAVE['맞춤_신나는'], '최고점 제한 켬 (기본)', { badge: f1(MS.result.lufs) + ' LUFS', badgeCol: C.green, band: '#E2F3EA', over: true, right: '최고점 ' + f1(MS.result.peak) + 'dB' }); a.draw(9);
-    const b = waveCard(60, 450, 1480, 230, WAVE['리미터끔'], '최고점 제한 끔', { badge: f1(NL.lufs) + ' LUFS', badgeCol: C.red, band: '#FBE4D6', over: true, right: '최고점 ' + sg(NL.peak) + 'dB' }); b.draw(9);
+    const cap = caption(-1, null, [['소리', '넘침', '막기를', '끄면', '*' + sg(NL.peak) + 'dB*', '넘침']], { x: 60, y: 40, size: 54 });
+    const a = waveCard(60, 160, 1480, 230, WAVE['맞춤_신나는'], '소리 넘침 막기 켬 (기본)', { badge: f1(MS.result.lufs) + ' LUFS', badgeCol: C.green, band: '#E2F3EA', over: true, right: '최고점 ' + f1(MS.result.peak) + 'dB' }); a.draw(9);
+    const b = waveCard(60, 450, 1480, 230, WAVE['리미터끔'], '소리 넘침 막기 끔', { badge: f1(NL.lufs) + ' LUFS', badgeCol: C.red, band: '#FBE4D6', over: true, right: '최고점 ' + sg(NL.peak) + 'dB' }); b.draw(9);
     label(60, 740, '점선 = 0dB (넘으면 소리가 찢어짐) · 빨강 = 0dB를 넘은 곳 · 참고곡 ' + f1(RS.lufs) + ' LUFS', 30);
     foot();
     return t => cap.render(t);

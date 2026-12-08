@@ -34,7 +34,7 @@ pdf2docx(피디에프 투 독스)는 **문서 코팅 벗기개**입니다.
 |---|---|
 | 설치 | `pip install pdf2docx` 새 가상환경(캐시 없이) **6.0초** · 함께 설치되는 프로그램 **19개**(PyMuPDF 2.2 · python-docx 1.2.0 · opencv-python-headless 5.1.0.95 · numpy 2.5.5 · fonttools 4.69.1 · onnxruntime 1.32.0 · lxml 6.2.1 등) · 합쳐서 **약 467MB** · pdf2docx는 모든 운영체제용(`py3-none-any`), PyMuPDF·numpy·opencv·onnxruntime·lxml·fonttools는 Windows 64비트용 설치 파일이 PyPI에 있음 |
 | 첫 실행에서 막힌 점 | 없음 (예비 후보였던 unsilence는 `ModuleNotFoundError: No module named 'pkg_resources'`로 바로 멈춰 `setuptools<80`을 따로 깔아야 했던 것과 다름). 실행할 때마다 `FutureWarning: The fitz API is deprecated …` 경고가 나오지만 결과에는 영향 없음 |
-| ① 관리비 안내문 | 1쪽 PDF → 워드 문서 **0.54초** · 표 **10줄 × 4칸** 그대로(머리줄 하늘색·합계 줄 색 포함) · 글자 **497자 → 497자** · 띄어쓰기 **79곳 → 79곳** · 굵은 글씨 그대로 · 결과 37.9KB · 칸 안 글이 PDF와 같은 순서로 읽힌 비율은 83.1%(표 칸을 읽는 순서가 PDF와 달라서 — 글자는 모두 있음) |
+| ① 관리비 안내문 | 1쪽 PDF → 워드 문서 **0.54초** · 표 **10줄 × 4칸** 그대로(맨 윗줄 하늘색·합계 줄 색 포함) · 글자 **497자 → 497자** · 띄어쓰기 **79곳 → 79곳** · 굵은 글씨 그대로 · 결과 37.9KB · 칸 안 글이 PDF와 같은 순서로 읽힌 비율은 83.1%(표 칸을 읽는 순서가 PDF와 달라서 — 글자는 모두 있음) |
 | ② 워드에서 고치기 | 바뀐 문서의 표에서 **난방비 12월·증감, 합계 12월·증감 4칸**의 글자만 바꿈(58,700 → 52,700원 등, python-docx로 워드에서 고치는 것을 흉내 냄) → 표 모양·색은 그대로, 숫자만 바뀐 안내문 |
 | ③ 쪽 고르기 | 회의록 2쪽 가운데 2쪽만: `--pages=1`(**첫 쪽이 0**) → '4. 회비 정산'부터 시작하는 문서 0.50초 · `--pages=2 --zero_based_index=False`로 사람이 세는 대로 써도 같은 결과 · 결과 이름을 빼면 PDF 옆에 **같은 이름.docx** |
 | ③ 암호 PDF | 암호 1234를 건 안내문: 암호 없이 → `[ERROR] Require password for ….pdf.` 뒤에 `KeyError: 'raw_exceptions'` 오류 글이 길게 나오고 문서 안 생김 · 틀린 암호 → `[ERROR] Incorrect password.` · `--password=1234` → **0.68초** |

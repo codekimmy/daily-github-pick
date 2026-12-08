@@ -185,7 +185,7 @@ SCENES.demo2 = S => {
   const ring = pen(ellipsePath(rx, ry, 120, 30), 6), ring2 = pen(ellipsePath(110 + W * .6, 330 + 52 + H * .935, 130, 28), 6);
   const hn = hand('58,700 → 52,700', 1150, 380, 40, -4);
   const ch = ['난방비 12월', '난방비 증감', '합계 12월', '합계 증감'].map((s, i) => chipAt(s, 1150, 470 + i * 64, { fontSize: '25px' }));
-  const pl = pill('✓ 표 모양·머리줄 색 그대로', true, 1150, 760, 450, 70);
+  const pl = pill('✓ 표 모양·맨 윗줄 색 그대로', true, 1150, 760, 450, 70);
   const nb = NB();
   return t => {
     caps.forEach(k => k.render(t));

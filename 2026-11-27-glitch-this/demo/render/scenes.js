@@ -170,10 +170,10 @@ SCENES.demo1 = S => {
     nb.render(t, [{ at: c[0] + .4, a: 'enter' }, { at: c[0] + 3.0, a: 'look' }, { at: c[1] + 2.4, a: 'nod' }, { at: c[2] + 1.4, a: 'happy' }]);
   };
 };
-// ---- 04 시연 ②: 색 어긋남(확대) → 줄무늬 + 밝기 막대 161 → 81 → 씨앗 번호: 같은 그림 두 장 = ----
+// ---- 04 시연 ②: 색 어긋남(확대) → 줄무늬 + 밝기 막대 161 → 81 → 시드 번호: 같은 그림 두 장 = ----
 SCENES.demo2 = S => {
   const c = [0, 1, 2].map(S.cue);
-  const caps = capsOf(S, [[['-c'], ['*색 어긋남*']], [['-s', '줄무늬'], ['밝기', '*절반*']], [['-sd', '씨앗', '번호'], ['같은', '번호', '=', '*같은 결과*']]]);
+  const caps = capsOf(S, [[['-c'], ['*색 어긋남*']], [['-s', '줄무늬'], ['밝기', '*절반*']], [['-sd', '시드', '번호'], ['같은', '번호', '=', '*같은 결과*']]]);
   const co = pic(110, 330, 720, 420, 'png', '-c 색 어긋남', 'img/color.png', { fs: 24 });
   const zoom = box(110, 770, 720, 150, 'card', { padding: '0', overflow: 'hidden' });
   const zi = el('img', null, { position: 'absolute', left: '-60px', top: '-135px', width: '2000px' }, zoom); zi.src = 'img/color.png';
@@ -199,10 +199,10 @@ SCENES.demo2 = S => {
     nb.render(t, [{ at: c[0] + .4, a: 'enter' }, { at: c[0] + 1.6, a: 'look' }, { at: c[1] + 2.2, a: 'oops' }, { at: c[2] + 1.6, a: 'nod' }]);
   };
 };
-// ---- 05 시연 ③: GIF 가 실제로 움직임 + 장 수 카운트 23 + 1.41초 도장 → -fr/-d 칩 → 씨앗+GIF = 1장 경고 → -ig ----
+// ---- 05 시연 ③: GIF 가 실제로 움직임 + 장 수 카운트 23 + 1.41초 도장 → -fr/-d 칩 → 시드+GIF = 1장 경고 → -ig ----
 SCENES.demo3 = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['-g', '→'], ['*GIF ' + RES.gif.frames + '장*', GIFS + '초']], [['장', '수', '·'], ['*한 장 시간*', '바꾸기']], [['씨앗', '번호와', '함께면'], ['*1장짜리*']], [['움직이는', 'GIF도'], ['*-ig*', '로']]]);
+  const caps = capsOf(S, [[['-g', '→'], ['*GIF ' + RES.gif.frames + '장*', GIFS + '초']], [['장', '수', '·'], ['*한 장 시간*', '바꾸기']], [['시드', '번호와', '함께면'], ['*1장짜리*']], [['움직이는', 'GIF도'], ['*-ig*', '로']]]);
   const gf = pic(110, 330, 900, 560, 'gif', `움직임.gif · ${RES.gif.kb}KB`, GF[0]);
   const cnt = el('div', null, { position: 'absolute', left: '1050px', top: '330px', fontSize: '120px', fontWeight: '900', color: C.orange, textShadow: '5px 5px 0 #141414' }, null, '0장');
   const st = stamp(GIFS + '초', 1430, 420, 52);
@@ -272,8 +272,8 @@ SCENES.demo5 = S => {
 // ---- 08 옵션: 옵션 카드(0.8초 간격) 3줄 ----
 SCENES.opts = S => {
   const c = [0, 1, 2, 3].map(S.cue);
-  const caps = capsOf(S, [[['자주', '쓰는'], ['*옵션*', '모음']], [['세기', '·', '*-c*', '·'], ['*-s*']], [['*-g*', 'GIF', '·', '장', '수'], ['한', '장', '시간']], [['*-sd*', '씨앗', '·'], ['*-o*', '이름', '·', '*-f*']]]);
-  const O = [[['숫자 0.1~10', '망가뜨리는 세기'], ['-c', '한 색 어긋남'], ['-s', '줄무늬 (어두워짐)']], [['-g', 'GIF 로 만들기'], ['-fr 23', '장 수'], ['-d 200', '한 장 시간(밀리초)'], ['-ig', 'GIF 넣기']], [['-sd 42', '씨앗 번호'], ['-o 결과.png', '결과 이름'], ['-f', '덮어쓰기 허락']]];
+  const caps = capsOf(S, [[['자주', '쓰는'], ['*옵션*', '모음']], [['세기', '·', '*-c*', '·'], ['*-s*']], [['*-g*', 'GIF', '·', '장', '수'], ['한', '장', '시간']], [['*-sd*', '시드', '·'], ['*-o*', '이름', '·', '*-f*']]]);
+  const O = [[['숫자 0.1~10', '망가뜨리는 세기'], ['-c', '한 색 어긋남'], ['-s', '줄무늬 (어두워짐)']], [['-g', 'GIF 로 만들기'], ['-fr 23', '장 수'], ['-d 200', '한 장 시간(밀리초)'], ['-ig', 'GIF 넣기']], [['-sd 42', '시드 번호'], ['-o 결과.png', '결과 이름'], ['-f', '덮어쓰기 허락']]];
   const cards = O.map((row, r) => row.map((o, i) => { const w = row.length === 4 ? 355 : 475; const b = box(110 + i * (w + 20), 340 + r * 195, w, 175, 'card', { padding: '20px 24px' });
     el('div', 'mono', { fontSize: '32px', fontWeight: '900', color: C.orange, whiteSpace: 'nowrap' }, b, M.esc(o[0])); el('div', null, { fontSize: '28px', fontWeight: '800' }, b, o[1]); return { b, r, i }; })).flat();
   const nb = NB();
@@ -305,7 +305,7 @@ SCENES.cons = S => {
   const c = [0, 1, 2, 3, 4].map(S.cue);
   const caps = capsOf(S, [[['아쉬운', '점도'], ['*짚어*', '보겠습니다']], [['①', '*파이썬*', '먼저'], ['명령어', '도구']], [['②', '효과는'], ['*세 가지뿐*']], [['③', '마지막', '수정'], ['*2024년*']], [['④', '도움말과'], ['*단위가 다름*']]]);
   const K = [['파이썬을 먼저 설치 · 버튼·창 없는 명령어 도구', 'Windows: winget install Python.Python.3.13 → py -m pip install glitch-this'], ['효과는 띠 밀기 · 색 어긋남 · 줄무늬 세 가지', '어느 부분을 망가뜨릴지 고를 수 없음 · 줄무늬를 켜면 밝기가 절반'],
-    ['마지막 수정 2024년 · 실행 때 PyPI 에 최신 버전 확인', '확인 결과는 14일 동안 기억 · 인터넷이 끊겨도 그림은 만들어짐(시연)'], ['도움말: -d 는 1/100초 → 실제 GIF 는 밀리초', `기본 200 = 한 장 ${RES.gif.duration_ms / 1000}초 · 씨앗 번호와 -g 를 같이 쓰면 1장짜리`]];
+    ['마지막 수정 2024년 · 실행 때 PyPI 에 최신 버전 확인', '확인 결과는 14일 동안 기억 · 인터넷이 끊겨도 그림은 만들어짐(시연)'], ['도움말: -d 는 1/100초 → 실제 GIF 는 밀리초', `기본 200 = 한 장 ${RES.gif.duration_ms / 1000}초 · 시드 번호와 -g 를 같이 쓰면 1장짜리`]];
   const cards = K.map((k, i) => { const b = box(110, 330 + i * 150, 1480, 132, 'card', { display: 'flex', alignItems: 'center', gap: '26px', padding: '0 30px' });
     el('div', null, { minWidth: '68px', height: '68px', borderRadius: '16px', background: C.red, color: '#fff', fontWeight: '900', fontSize: '38px', display: 'flex', alignItems: 'center', justifyContent: 'center' }, b, String(i + 1));
     const tx = el('div', null, {}, b); const h = el('div', null, { fontSize: '34px', fontWeight: '900', whiteSpace: 'nowrap' }, tx, M.esc(k[0])); el('div', null, { fontSize: '25px', fontWeight: '700', color: '#666' }, tx, M.esc(k[1])); return { b, h }; });

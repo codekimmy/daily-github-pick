@@ -151,7 +151,7 @@ SCENES.what = S => {
 };
 SCENES.spec = S => {
   const c = [0, 1, 2, 3, 4, 5].map(S.cue);
-  const caps = capsOf(S, [[['필요', '사양'], ['*공식 자료*로']], [['공식', '최소', 'VRAM'], ['*표기 없음*']], [['큰', '덩이', '2개'], ['각 *약 62GB*']], [['80GB', '1장에'], ['*같이 안 들어감*']], [['공식', '예시는'], ['*자동 오프로드*']], [['큰', '그림', '1장'], ['최고 *약 65GB*']]]);
+  const caps = capsOf(S, [[['필요', '사양'], ['*공식 자료*로']], [['공식', '최소', 'VRAM'], ['*표기 없음*']], [['큰', '부분', '2개'], ['각 *약 62GB*']], [['80GB', '1장에'], ['*같이 안 들어감*']], [['공식', '예시는'], ['*자동 오프로드*']], [['큰', '그림', '1장'], ['최고 *약 65GB*']]]);
   const none = box(110, 340, 520, 200, 'card', { padding: '26px 30px', background: '#FDE2DC' });
   el('div', null, { fontSize: '30px', fontWeight: '800', color: '#666' }, none, '공식 최소 VRAM'); el('div', null, { fontSize: '56px', fontWeight: '900', color: C.red, marginTop: '8px' }, none, '표기 없음');
   const s1 = slab(680, 340, 440, 200, '글 읽는 부분 (bfloat16)', SPEC.part, C.lilac), s2 = slab(1150, 340, 440, 200, '그림 본체 (bfloat16)', SPEC.part, C.peach);
@@ -349,7 +349,7 @@ SCENES.s_hook = S => {
 };
 SCENES.s_spec = S => {
   const c0 = S.cue(0), c1 = S.cue(1), L = LY(S);
-  const caps = [caption(c0 - .1, c1 - .25, [['최소', 'VRAM', '*표기 없음*'], ['큰 덩이 2개', '*각 62GB*']]), caption(c1 - .1, null, [['80GB에서', '번갈아도'], ['최고 *약 65GB*']])];
+  const caps = [caption(c0 - .1, c1 - .25, [['최소', 'VRAM', '*표기 없음*'], ['큰 부분 2개', '*각 62GB*']]), caption(c1 - .1, null, [['80GB에서', '번갈아도'], ['최고 *약 65GB*']])];
   const W = S.V ? L.w : 1480, hw = S.V ? (L.w - 30) / 2 : 720;
   const s1 = slab(L.x, L.y, hw, 200, '글 읽는 부분', SPEC.part, C.lilac), s2 = slab(L.x + hw + 30, L.y, hw, 200, '그림 본체', SPEC.part, C.peach);
   const bar = memBar(L.x, S.V ? 790 : 590, W, '80GB 그래픽카드 1장');

@@ -307,11 +307,11 @@ SCENES.demo3 = S => {
 // ---- 06 시연 ④: 크기 자(결과 −10.9 · 참고곡 −8.8, 차이 2.1) → 리미터 상자 → 제한 끈 소리 모양(넘친 곳 빨강) + 펜 ----
 SCENES.demo4 = S => {
   const c = [0, 1, 2].map(i => S.cue(i)), gap = RS.lufs - MS.result.lufs;
-  const caps = capsOf(S, [[['참고곡보다'], ['*' + f1(gap) + '*', 'LUFS', '작음']], [['*최고점 제한*이'], ['큰 소리를', '누름']], [['제한을', '끄면'], ['*' + sg(NL.peak) + 'dB*', '넘침']]]);
+  const caps = capsOf(S, [[['참고곡보다'], ['*' + f1(gap) + '*', 'LUFS', '작음']], [['*소리 넘침 막기*가'], ['큰 소리를', '누름']], [['제한을', '끄면'], ['*' + sg(NL.peak) + 'dB*', '넘침']]]);
   const mt = meter(110, 330, 1000, { h: 230, lo: -20, hi: 0 });
   const nT = mt.needle('맞춤 결과', TEAL, true), nR = mt.needle('참고곡', REFC, false);
   const lim = box(1160, 330, 440, 230, 'card', { padding: '22px 28px', background: '#FFF6D6' });
-  label(28, 18, '최고점 제한 (리미터)', 32, lim); label(28, 76, '0dB 넘는 큰 소리를 눌러', 26, lim, { color: '#555' }); label(28, 116, '찢어지지 않게 함 · 기본으로 켜짐', 26, lim, { color: '#555' });
+  label(28, 18, '소리 넘침 막기 (리미터)', 32, lim); label(28, 76, '0dB 넘는 큰 소리를 눌러', 26, lim, { color: '#555' }); label(28, 116, '찢어지지 않게 함 · 기본으로 켜짐', 26, lim, { color: '#555' });
   const onp = pill('✓ 켜짐 → 최고점 ' + f1(MS.result.peak) + 'dB', true, 28, 156, 380, 52); lim.appendChild(onp);
   const wOn = waveCard(110, 620, 720, 220, WAVE['맞춤_신나는'], '제한 켬 (기본)', { badge: f1(MS.result.lufs) + ' LUFS', badgeCol: C.green, band: '#E2F3EA', over: true, fs: 23 });
   const wOff = waveCard(880, 620, 720, 220, WAVE['리미터끔'], '제한 끔', { badge: f1(NL.lufs) + ' LUFS', badgeCol: C.red, band: '#FBE4D6', over: true, fs: 23, right: '최고점 ' + sg(NL.peak) + 'dB' });

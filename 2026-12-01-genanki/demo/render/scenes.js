@@ -26,7 +26,7 @@ const out1 = (t, a) => 1 - eIO(P(t, a - .3, a));    // a 직전 0.3초 동안 �
 const IMG = s => 'img/' + s;
 const big = (x, y, s, size = 100, par) => el('div', null, { position: 'absolute', left: x + 'px', top: y + 'px', fontSize: size + 'px', fontWeight: '900', color: C.orange, textShadow: '5px 5px 0 #141414', whiteSpace: 'nowrap' }, par || null, s);
 
-// CSV 카드: 위 초록 띠(파일 이름) + 칸 머리줄 + 줄이 하나씩(잔물결) 차오름. rows: [[앞, 뒤, 예문], …], mark: {줄번호: 'edit'|'new'}
+// CSV 카드: 위 초록 띠(파일 이름) + 칸 맨 윗줄 + 줄이 하나씩(잔물결) 차오름. rows: [[앞, 뒤, 예문], …], mark: {줄번호: 'edit'|'new'}
 function sheet(x, y, w, name, rows, o = {}) {
   const fs = o.fs || 26, rh = fs + 22, cols = o.cols || [.3, .3, .4], head = o.head || ['앞면', '뒷면', '예문'];
   const b = box(x, y, w, 70 + rh * (rows.length + 1) + (o.more ? rh : 0) + 14, 'card', { padding: '0', overflow: 'hidden' }, o.par);

@@ -22,7 +22,7 @@ const THUMBS = {
   // ---- 숏폼 썸네일 1080×1920 (글자는 위아래 250px 안쪽) ----
   thumbv: { w: 1080, h: 1920, file: 'thumbnail-shorts.jpg', bg: C.beige, scene: S => {
     const cap = caption(-1, null, [['정사각형인데'], ['로켓은 *그대로*']], { x: 70, y: 290, size: 92 });
-    const a = photo(120, 560, 840, 560, 'seam_213.jpg', '빨간 줄 = 뺄 솔기 213개', { fs: 30 }); a.b.style.transform = 'rotate(-2deg)';
+    const a = photo(120, 560, 840, 560, 'seam_213.jpg', '빨간 줄 = 뺄 줄 213개', { fs: 30 }); a.b.style.transform = 'rotate(-2deg)';
     arrowTxt(500, 1180, 80, '↙');
     const b = photo(160, 1250, 290, 290, 'rocket_square_seam.jpg', null);
     const st = stamp(SQ + '초', 560, 1330, 80, -9);
@@ -30,22 +30,22 @@ const THUMBS = {
     const nb = M.buddy(790, 300, .4);
     return t => { cap.render(t); st.render(t, 0); nb.render(t, [{ at: 2.4, a: 'point', dir: 'left' }]); };
   } },
-  // ---- 블로그 그림 1600×900: 자르기·눌러 줄이기·솔기 빼기 비교 ----
+  // ---- 블로그 그림 1600×900: 자르기·눌러 줄이기·줄 빼기 비교 ----
   compare: { w: 1600, h: 900, file: 'compare.png', bg: C.blue, scene: S => {
     caption(-1, null, [['640×427', '→', '정사각형', '*세', '가지', '방법*']], { x: 70, y: 46, size: 56 }).render(9);
-    const P3 = [['rocket_square_crop.jpg', '가운데 자르기', `✗ 양쪽 ${RES.crop_cut_each_side}px씩 잘림`, false], ['rocket_square_squash.jpg', '눌러 줄이기', `✗ 로켓 ${BODY.orig} → ${BODY.squash}px`, false], ['rocket_square_seam.jpg', '솔기 빼기 (seam-carving)', `✓ 로켓 ${BODY.seam}px · ${SQ}초`, true]];
+    const P3 = [['rocket_square_crop.jpg', '가운데 자르기', `✗ 양쪽 ${RES.crop_cut_each_side}px씩 잘림`, false], ['rocket_square_squash.jpg', '눌러 줄이기', `✗ 로켓 ${BODY.orig} → ${BODY.squash}px`, false], ['rocket_square_seam.jpg', '줄 빼기 (seam-carving)', `✓ 로켓 ${BODY.seam}px · ${SQ}초`, true]];
     P3.forEach((p, i) => { photo(70 + i * 500, 170, 440, 440, p[0], p[1], { fs: 26, lbg: p[3] ? '#FFF5DC' : '#fff' }); done({ e: pill(p[2], p[3], 70 + i * 500, 700, 440, 64), ok: p[3] }); });
     foot(); return t => {};
   } },
-  // ---- 블로그 그림: 솔기가 빠지는 과정 (중요도 지도 → 뺄 솔기 → 결과) ----
+  // ---- 블로그 그림: 줄이 빠지는 과정 (중요도 지도 → 뺄 줄 → 결과) ----
   seams: { w: 1600, h: 900, file: 'seams.png', bg: C.mint, scene: S => {
     caption(-1, null, [['밝은', '곳은', '남기고', '*빈', '하늘', '줄*만', '뺌']], { x: 70, y: 46, size: 56 }).render(9);
     photo(70, 180, 480, 320, 'energy.jpg', '① 중요도 지도 (밝을수록 남김)', { fs: 22 });
     arrowTxt(565, 300, 56);
-    photo(630, 180, 480, 320, 'seam_213.jpg', `② 뺄 솔기 ${RES.square_seams}줄 (빨강)`, { fs: 22 });
+    photo(630, 180, 480, 320, 'seam_213.jpg', `② 뺄 줄 ${RES.square_seams}개 (빨강)`, { fs: 22 });
     arrowTxt(1125, 300, 56);
     photo(1190, 180, 340, 340, 'rocket_square_seam.jpg', '③ 427×427', { fs: 22, lbg: '#FFF5DC' });
-    chipAt(`솔기 ${RES.square_seams}줄을 뺀 정사각형 · ${SQ}초 · seam-carving ${RES.version}`, 70, 620, { fontSize: '27px' });
+    chipAt(`줄 ${RES.square_seams}개를 뺀 정사각형 · ${SQ}초 · seam-carving ${RES.version}`, 70, 620, { fontSize: '27px' });
     chipAt('줄은 위에서 아래까지 이어진 한 점 폭의 길 (가로로 한 칸씩만 옮겨 감)', 70, 700, { fontSize: '25px' });
     foot(); return t => {};
   } },
@@ -53,7 +53,7 @@ const THUMBS = {
   keep: { w: 1600, h: 900, file: 'keep.png', bg: C.peach, scene: S => {
     caption(-1, null, [['주인공이', '크면', '*지킬', '곳*을', '정함']], { x: 70, y: 46, size: 56 }).render(9);
     photo(70, 190, 540, 360, 'coffee_keep_box.jpg', `지킬 곳 = 초록 타원 (사진의 ${RES.coffee_keep_area_pct}%)`, { fs: 23 });
-    photo(660, 170, 400, 400, 'coffee_square_seam.jpg', '그냥 솔기 빼기', { fs: 24 });
+    photo(660, 170, 400, 400, 'coffee_square_seam.jpg', '그냥 줄 빼기', { fs: 24 });
     photo(1110, 170, 400, 400, 'coffee_square_keep.jpg', '지킬 곳을 정한 결과', { fs: 24, lbg: '#FFF5DC' });
     done({ e: pill('✗ 잔·접시 테두리 찌그러짐', false, 660, 660, 400, 64), ok: false }); done({ e: pill(`✓ 잔 모양 그대로 · ${CK}초`, true, 1110, 660, 400, 64), ok: true });
     chipAt('커피잔 600×400 → 400×400', 70, 660, { fontSize: '26px' });

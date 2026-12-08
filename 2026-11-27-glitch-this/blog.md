@@ -3,8 +3,8 @@
 <!-- 🖼️ 이미지 대체 텍스트 (티스토리에서 이미지 클릭 → '대체 텍스트' 칸에 붙여넣기, GUIDE 5-2장)
 thumbnail.jpg → glitch-this 썸네일: 가상 겨울바다 원본 그림 카드에서 화살표로 색이 어긋난 결과 카드로 바뀌고 0.17초 도장, '멀쩡한 그림을 고장 난 TV처럼'·'움직이는 GIF 23장도 1.41초' 글자
 terminal.gif → glitch-this 터미널 시연: 버전 확인 → 세기 5로 망가뜨려 glitched_겨울바다.png 생성 → 색 어긋남과 줄무늬 → 움직이는 GIF 23장 331,500바이트 → 같은 이름이 있어 멈춘 오류 순으로 바뀌는 명령 창 화면
-levels.png → glitch-this 세기 비교 그림: 왼쪽 가상 원본 겨울바다 그림, 오른쪽 세기 1·5·10 결과와 달라진 부분 0.4%·7.8%·9.7%, 원본은 그대로·같은 씨앗 번호는 같은 결과 알약
-effects.png → glitch-this 효과 비교 그림: 색 어긋남(-c) 결과, 줄무늬(-s)로 밝기가 161에서 81로 어두워진 결과, 움직이는 GIF 23장 중 한 장, 씨앗 번호와 GIF를 같이 쓰면 1장짜리가 된다는 경고
+levels.png → glitch-this 세기 비교 그림: 왼쪽 가상 원본 겨울바다 그림, 오른쪽 세기 1·5·10 결과와 달라진 부분 0.4%·7.8%·9.7%, 원본은 그대로·같은 시드 번호는 같은 결과 알약
+effects.png → glitch-this 효과 비교 그림: 색 어긋남(-c) 결과, 줄무늬(-s)로 밝기가 161에서 81로 어두워진 결과, 움직이는 GIF 23장 중 한 장, 시드 번호와 GIF를 같이 쓰면 1장짜리가 된다는 경고
 install-limits.png → glitch-this 설치와 아쉬운 점 그림: Windows 파이썬 설치와 pip 설치 명령 창, 가상 포스터에 색 어긋남을 넣은 결과, 효과 세 가지뿐·촬영 정보 안 남음·마지막 수정 2024년·같은 이름은 덮어쓰지 않음 알약
 -->
 # glitch-this란? 사진을 고장 난 TV 화면·글리치 GIF로 만드는 무료 효과 프로그램 사용법 총정리 (설치법 포함)
@@ -48,13 +48,13 @@ glitch-this는 **일부러 고장 낸 텔레비전**입니다.
 
 **① 세기 바꾸기** — `glitch_this 겨울바다.png 5`를 넣자 **0.17초** 만에 `glitched_겨울바다.png`가 새로 생겼고, 원본은 그대로였습니다. 원본과 달라진 부분은 세기 1에서 0.4%, 5에서 7.8%, 10에서 9.7%였습니다.
 
-[이미지: levels.png | 대체 텍스트: glitch-this 세기 비교 그림: 왼쪽 가상 원본 겨울바다 그림, 오른쪽 세기 1·5·10 결과와 달라진 부분 0.4%·7.8%·9.7%, 원본은 그대로·같은 씨앗 번호는 같은 결과 알약]
+[이미지: levels.png | 대체 텍스트: glitch-this 세기 비교 그림: 왼쪽 가상 원본 겨울바다 그림, 오른쪽 세기 1·5·10 결과와 달라진 부분 0.4%·7.8%·9.7%, 원본은 그대로·같은 시드 번호는 같은 결과 알약]
 
-**② 색 어긋남·줄무늬** — `-c`를 붙이자 한 색이 옆으로 밀려 번졌고 밝기는 그대로였습니다. `-s`를 붙이자 한 줄 건너 한 줄이 검게 칠해져 평균 밝기가 161에서 **81로 절반**이 됐습니다. 씨앗 번호(`-sd 42`)를 같게 주면 몇 번을 돌려도 같은 파일이 나왔습니다.
+**② 색 어긋남·줄무늬** — `-c`를 붙이자 한 색이 옆으로 밀려 번졌고 밝기는 그대로였습니다. `-s`를 붙이자 한 줄 건너 한 줄이 검게 칠해져 평균 밝기가 161에서 **81로 절반**이 됐습니다. 시드 번호(`-sd 42`)를 같게 주면 몇 번을 돌려도 같은 파일이 나왔습니다.
 
-**③ 움직이는 GIF** — `-g`를 붙이자 **23장짜리 GIF가 1.41초** 만에 나왔습니다(333KB, 한 장 0.2초). 다만 씨앗 번호와 같이 쓰면 모든 장이 똑같아져 움직이지 않는 1장짜리가 됐습니다.
+**③ 움직이는 GIF** — `-g`를 붙이자 **23장짜리 GIF가 1.41초** 만에 나왔습니다(333KB, 한 장 0.2초). 다만 시드 번호와 같이 쓰면 모든 장이 똑같아져 움직이지 않는 1장짜리가 됐습니다.
 
-[이미지: effects.png | 대체 텍스트: glitch-this 효과 비교 그림: 색 어긋남(-c) 결과, 줄무늬(-s)로 밝기가 161에서 81로 어두워진 결과, 움직이는 GIF 23장 중 한 장, 씨앗 번호와 GIF를 같이 쓰면 1장짜리가 된다는 경고]
+[이미지: effects.png | 대체 텍스트: glitch-this 효과 비교 그림: 색 어긋남(-c) 결과, 줄무늬(-s)로 밝기가 161에서 81로 어두워진 결과, 움직이는 GIF 23장 중 한 장, 시드 번호와 GIF를 같이 쓰면 1장짜리가 된다는 경고]
 
 **④ 크게·많이** — 결과를 표로 정리했습니다.
 
@@ -137,7 +137,7 @@ glitch_this 사진.png 5 -g -c -o 움짤.gif
 :: ④ 장 수 10장 · 한 장 0.1초 (-d 는 밀리초로 저장됨)
 glitch_this 사진.png 5 -g -c -fr 10 -d 100 -o 짧은움짤.gif
 
-:: ⑤ 똑같은 결과를 다시 만들기 (씨앗 번호, 한 장짜리 그림에만)
+:: ⑤ 똑같은 결과를 다시 만들기 (시드 번호, 한 장짜리 그림에만)
 glitch_this 사진.png 5 -c -sd 42 -o 고정.png
 
 :: ⑥ 같은 이름 결과를 덮어쓰기 (-f 가 없으면 멈춤)
@@ -205,7 +205,7 @@ winget uninstall Python.Python.3.13
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>-s</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">줄무늬 (한 줄 건너 검게, 그림이 어두워짐)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>-g</code> · <code>-fr 숫자</code> · <code>-d 숫자</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">GIF로 만들기 · 장 수(기본 23) · 한 장 시간(기본 200, 실제 저장은 밀리초)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>-ig</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">이미 움직이는 GIF를 넣을 때</td></tr>
-<tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>-sd 숫자</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">씨앗 번호 — 같은 번호면 같은 결과 (GIF에 쓰면 1장짜리)</td></tr>
+<tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>-sd 숫자</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">시드 번호 — 같은 번호면 같은 결과 (GIF에 쓰면 1장짜리)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>-o 이름</code> · <code>-f</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">결과 이름(확장자는 무시) · 같은 이름 덮어쓰기 허락</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>-l 숫자</code> · <code>-i 숫자</code> · <code>-cy</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">GIF 반복 횟수(0 = 계속) · 장마다 세기를 조금씩 올리기 · 세기가 범위를 넘으면 처음으로 (시연하지 않음)</td></tr>
 </tbody>

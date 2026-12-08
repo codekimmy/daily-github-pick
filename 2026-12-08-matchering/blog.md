@@ -5,7 +5,7 @@ thumbnail.jpg → matchering 썸네일: 가상 내 노래 -25.0 LUFS 소리 모�
 loudness.png → matchering 소리 크기 그림: 가상 내 노래 -25.0 LUFS와 신나는 참고곡에 맞춘 -10.9 LUFS 결과의 소리 모양, LUFS 자 위의 내 노래 전·맞춤 결과·참고곡 -8.8 바늘, 0.55초·최고점 -10.6에서 -0.6dB 알약
 color.png → matchering 소리 색깔·좌우 넓이 그림: 높낮이 28칸 막대(맞춤 결과)와 참고곡 주황 점선, 모양 차이 12.0에서 4.6dB, 좌우 퍼짐 점 그림 3장(내 노래 3.2%·맞춤 결과 26.8%·참고곡 24.8%)
 twoversions.png → matchering 참고곡 바꾸기 그림: 같은 가상 내 노래(-25.0 LUFS·넓이 3.2%)를 신나는 참고곡에 맞춘 -10.9 LUFS·26.8%, 잔잔한 참고곡에 맞춘 -17.1 LUFS·7.8% 결과의 소리 모양 비교와 처리 시간 0.55초·0.60초
-limiter.png → matchering 최고점 제한 그림: 최고점 제한을 켠 결과(-10.9 LUFS, 최고점 -0.6dB)와 끈 결과(-9.3 LUFS, 최고점 +6.9dB, 0dB 점선 위로 넘친 곳 빨강)의 소리 모양 비교
+limiter.png → matchering 소리 넘침 막기 그림: 소리 넘침 막기를 켠 결과(-10.9 LUFS, 최고점 -0.6dB)와 끈 결과(-9.3 LUFS, 최고점 +6.9dB, 0dB 점선 위로 넘친 곳 빨강)의 소리 모양 비교
 terminal.gif → matchering 터미널 시연: 버전 2.0.6 확인 → 예제 파일로 가상 내 노래 40초를 신나는 참고곡에 맞춰 0.69초 → 잔잔한 참고곡에 맞춰 (2) 파일 → 측정 코드로 크기 -25.0, -10.9, -17.1 LUFS와 좌우 넓이 비교 → 같은 파일을 두 번 넣어 실패하는 순서로 바뀌는 명령 창 화면
 -->
 # matchering이란? 내 노래를 좋아하는 곡처럼 자동으로 다듬는 무료 마스터링 프로그램 사용법 총정리 (설치법 포함)
@@ -40,7 +40,7 @@ matchering은 **노래 맞춤 재단사**입니다. 마음에 드는 견본 옷�
 - **견본 옷 = 참고곡**: 사용자가 "이 곡처럼"이라고 고른 노래입니다
 - **치수 세 가지**: 소리 크기, 색깔(낮은 소리와 높은 소리의 균형), 품(좌우 넓이)을 잽니다
 - **내 옷 고치기**: 내 노래의 크기·높낮이 균형·좌우 넓이를 참고곡에 가깝게 바꿉니다
-- **단 처리**: 마지막에 최고점 제한(리미터)으로 소리가 찢어지지 않게 누릅니다. 원본 파일은 바뀌지 않습니다
+- **단 처리**: 마지막에 소리 넘침 막기(리미터)로 소리가 찢어지지 않게 누릅니다. 원본 파일은 바뀌지 않습니다
 
 ## 3. 실제 화면으로 보기
 아래는 2026-12-08에 클라우드(리눅스, 그래픽카드 없음, CPU 4개, 파이썬 3.13)에서 matchering 2.0.6을 자동 실행한 결과입니다. 노래 세 곡은 모두 시연용 가상 자료(40초)입니다.
@@ -72,9 +72,9 @@ matchering은 **노래 맞춤 재단사**입니다. 마음에 드는 견본 옷�
 
 같은 노래도 참고곡만 바꾸면 결과가 달라졌습니다. 잔잔한 참고곡에 맞춘 결과는 크기와 넓이가 잔잔한 곡과 거의 같았습니다.
 
-[이미지: limiter.png | 대체 텍스트: matchering 최고점 제한 그림: 최고점 제한을 켠 결과(-10.9 LUFS, 최고점 -0.6dB)와 끈 결과(-9.3 LUFS, 최고점 +6.9dB, 0dB 점선 위로 넘친 곳 빨강)의 소리 모양 비교]
+[이미지: limiter.png | 대체 텍스트: matchering 소리 넘침 막기 그림: 소리 넘침 막기를 켠 결과(-10.9 LUFS, 최고점 -0.6dB)와 끈 결과(-9.3 LUFS, 최고점 +6.9dB, 0dB 점선 위로 넘친 곳 빨강)의 소리 모양 비교]
 
-신나는 참고곡에 맞춘 결과는 참고곡보다 2.1 LUFS 작았습니다. 마지막 최고점 제한이 큰 소리를 눌렀기 때문이고, 제한을 끄면 -9.3 LUFS가 되지만 최고점이 +6.9dB로 넘쳤습니다.
+신나는 참고곡에 맞춘 결과는 참고곡보다 2.1 LUFS 작았습니다. 마지막 소리 넘침 막기가 큰 소리를 눌렀기 때문이고, 제한을 끄면 -9.3 LUFS가 되지만 최고점이 +6.9dB로 넘쳤습니다.
 
 [이미지: terminal.gif | 대체 텍스트: matchering 터미널 시연: 버전 2.0.6 확인 → 예제 파일로 가상 내 노래 40초를 신나는 참고곡에 맞춰 0.69초 → 잔잔한 참고곡에 맞춰 (2) 파일 → 측정 코드로 크기 -25.0, -10.9, -17.1 LUFS와 좌우 넓이 비교 → 같은 파일을 두 번 넣어 실패하는 순서로 바뀌는 명령 창 화면]
 
@@ -145,7 +145,7 @@ explorer .
 ```
 - 같은 이름 결과가 있으면 `(2)`를 붙여 새로 만들고 **덮어쓰지 않습니다**
 - 읽는 파일: wav · flac · mp3(리눅스 시연에서 ffmpeg 없이 읽음, Windows에서도 같은 soundfile 0.14를 쓰지만 확인하지 못함[확인 필요]) · m4a 등은 ffmpeg 설치 후
-- 노래 길이는 **15분까지**입니다. 처음부터 끝까지 다 들어 있는 원본(wav·flac)을 넣는 편이 좋습니다. 이미 최고점 제한을 건 파일이나 찢어진 파일을 넣으면 matchering이 경고합니다(matchering 소스의 안내 문구)
+- 노래 길이는 **15분까지**입니다. 처음부터 끝까지 다 들어 있는 원본(wav·flac)을 넣는 편이 좋습니다. 이미 소리 넘침 막기를 적용한 파일이나 찢어진 파일을 넣으면 matchering이 경고합니다(matchering 소스의 안내 문구)
 
 ### 4. 명령어 없이 쓰기 — 끌어다 놓는 실행 파일
 - GitHub 저장소의 [`demo/tools_win/참고곡맞추기.bat`](https://github.com/codekimmy/daily-github-pick/blob/main/2026-12-08-matchering/demo/tools_win/참고곡맞추기.bat)과 [`참고곡맞추기.py`](https://github.com/codekimmy/daily-github-pick/blob/main/2026-12-08-matchering/demo/tools_win/참고곡맞추기.py)를 **같은 폴더에** 받아 두고, **내 노래 파일을 마우스로 끌어 .bat 파일 위에 놓습니다**
@@ -207,7 +207,7 @@ winget uninstall Gyan.FFmpeg
 <tbody>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>mg.process(target=…, reference=…, results=[…])</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">내 노래(target)를 참고곡(reference)에 맞춰 저장</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>mg.pcm16(파일)</code> · <code>mg.pcm24(파일)</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">16비트·24비트 wav로 저장</td></tr>
-<tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>mg.Result(파일, "PCM_16", use_limiter=False)</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">최고점 제한 없이 저장 (시연: 최고점 +6.9dB로 넘침)</td></tr>
+<tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>mg.Result(파일, "PCM_16", use_limiter=False)</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">소리 넘침 막기 없이 저장 (시연: 최고점 +6.9dB로 넘침)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>preview_target=…</code>, <code>preview_result=…</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">30초 미리듣기 파일</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;"><code>mg.log(print)</code></td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">처리 과정을 화면에 보여 줌</td></tr>
 </tbody>

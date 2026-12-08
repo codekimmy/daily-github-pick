@@ -1,4 +1,4 @@
-// mkdata.py 가 만듦 — RES = demo/results.json (2026-12-02 시연 측정값), STEPS = 솔기 단계 그림 번호(img/seam_NNN.jpg · carve_NNN.jpg)
+// mkdata.py 가 만듦 — RES = demo/results.json (2026-12-02 시연 측정값), STEPS = 줄 단계 그림 번호(img/seam_NNN.jpg · carve_NNN.jpg)
 const RES = {"import_s": 0.51, "version": "1.1.0", "rocket_size": [640, 427], "first_call_s": 0.1, "square_s": 1.12, "square_forward_s": 1.2, "square_seams": 213, "rocket_body_px": {"orig": 13, "seam": 13, "squash": 9, "wide_seam": 13, "wide_stretch": 15}, "crop_cut_each_side": 106, "widen_s": 0.7, "remove_s": 0.35, "remove_size": [584, 427], "remove_keep_s": 0.72, "coffee_s": 1.02, "coffee_keep_s": 0.98, "coffee_size": [600, 400], "coffee_keep_area_pct": 44.3, "tall_916_s": 1.71, "tall_916_seams": 400, "tall_916_pct": 62.5, "big_1920_to_1280_s": 29.2, "install": {"seconds": 17.9, "size_mb": 371, "packages": ["seam-carving 1.1.0", "numpy 2.5.5", "scipy 1.18.1", "numba 0.68.1", "llvmlite 0.50.0", "pillow 13.0.0"]}};
 const STEPS = [0, 1, 3, 10, 30, 60, 100, 150, 213];
 const SAME = true;

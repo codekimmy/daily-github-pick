@@ -170,7 +170,7 @@ SCENES.install = S => {
   const ex = box(110, 330, 860, 400, 'card', { padding: '34px 40px', background: '#FFF6CC' });
   el('div', null, { fontSize: '40px', fontWeight: '900' }, ex, '📄 수학그림.py (예제 파일)');
   el('div', 'mono', { fontSize: '28px', lineHeight: '1.8', marginTop: '20px' }, ex, 'py 수학그림.py 1018<br>py 수학그림.py 1018 --색 금빛<br>py 수학그림.py 2026 --크기 휴대폰');
-  el('div', null, { fontSize: '26px', fontWeight: '800', color: '#555', marginTop: '16px' }, ex, '이 채널 GitHub 저장소 · demo/tools_win/');
+  el('div', null, { fontSize: '26px', fontWeight: '800', color: '#555', marginTop: '16px' }, ex, '저희 GitHub 저장소 · demo/tools_win/');
   const nb = NB();
   return t => {
     caps.forEach(k => k.render(t));

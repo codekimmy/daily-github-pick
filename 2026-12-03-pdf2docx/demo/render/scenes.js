@@ -307,7 +307,7 @@ SCENES.cons = S => {
   const c = [0, 1, 2, 3, 4].map(S.cue);
   const caps = capsOf(S, [[['아쉬운', '점도'], ['*짚어*', '보겠습니다']], [['①', '스캔본은'], ['글자 *0자*']], [['②', '띄어쓰기·칸', '배치'], ['*흐트러짐*']], [['③', '명령어', '도구'], ['쪽 번호 *0부터*']], [['④', '회사', '일엔'], ['*라이선스* 확인']]]);
   const K = [['스캔본은 글자 0자 · OCR 먼저', '글자 정보가 없는 PDF는 쪽 전체가 그림 1장으로 들어감'], [`PDF에 따라 띄어쓰기 사라짐 · 두 칸 배치 흐트러짐`, `글꼴 조각본 띄어쓰기 ${FS.pdf_spaces} → ${FS.docx_spaces}곳 · 두 칸 회의록 2쪽 → 3쪽 (LibreOffice로 연 모습)`],
-    ['명령어 도구 · 쪽 번호는 0부터', '화면 대신 .bat 끌어다 놓기 (이 채널 예제) · --zero_based_index=False 로 1부터'], ['회사 일에 쓰기 전 라이선스 확인', 'pdf2docx는 MIT, 함께 설치되는 PyMuPDF는 AGPL-3.0 또는 유료 상용 라이선스']];
+    ['명령어 도구 · 쪽 번호는 0부터', '화면 대신 .bat 끌어다 놓기 (저희 예제) · --zero_based_index=False 로 1부터'], ['회사 일에 쓰기 전 라이선스 확인', 'pdf2docx는 MIT, 함께 설치되는 PyMuPDF는 AGPL-3.0 또는 유료 상용 라이선스']];
   const cards = K.map((k, i) => { const b = box(110, 330 + i * 150, 1480, 132, 'card', { display: 'flex', alignItems: 'center', gap: '26px', padding: '0 30px' });
     el('div', null, { minWidth: '68px', height: '68px', borderRadius: '16px', background: C.red, color: '#fff', fontWeight: '900', fontSize: '38px', display: 'flex', alignItems: 'center', justifyContent: 'center' }, b, String(i + 1));
     const tx = el('div', null, {}, b); const sp = k[0].split(' · '); const h = el('div', null, { fontSize: '33px', fontWeight: '900', whiteSpace: 'nowrap' }, tx, `<span>${M.esc(sp[0])}</span>` + (sp.length > 1 ? ' · ' + M.esc(sp.slice(1).join(' · ')) : '')); el('div', null, { fontSize: '23px', fontWeight: '700', color: '#666', whiteSpace: 'nowrap' }, tx, M.esc(k[1])); return { b, h }; });

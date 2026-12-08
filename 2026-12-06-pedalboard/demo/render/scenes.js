@@ -478,7 +478,7 @@ SCENES.s_limit = S => {
   const ex = box(L.x, S.V ? 1060 : 340, S.V ? 940 : 540, S.V ? 330 : 400, 'card', { padding: '30px 36px', background: '#E2F3EA' });
   if (!S.V) ex.style.left = '1050px';
   label(36, 26, '✓ 예제 파일', 40, ex, { color: C.green }); el('div', 'mono', { position: 'absolute', left: '36px', top: '100px', right: '30px', fontSize: '30px', lineHeight: '1.6' }, ex, 'py 소리효과.py<br>내녹음.wav 다람쥐');
-  const hn = hand('이 채널 GitHub 저장소', S.V ? 300 : 1060, S.V ? 1420 : 760, 40, -4);
+  const hn = hand('저희 GitHub 저장소', S.V ? 300 : 1060, S.V ? 1420 : 760, 40, -4);
   const nb = NBX(S);
   return t => {
     cap.render(t);

@@ -345,7 +345,7 @@ SCENES.uses = S => {
 SCENES.cons = S => {
   const c = [0, 1, 2, 3, 4].map(S.cue);
   const caps = capsOf(S, [[['아쉬운', '점도'], ['*짚어*', '보겠습니다']], [['①', '명령어·화면'], ['*없음*']], [['②', '단순 CSV는'], ['Anki *가져오기*로도']], [['③', '고친', '단어'], ['*또 생김*']], [['④', '마지막', '버전'], ['*2023년 11월*']]]);
-  const K = [['명령어·화면 없음 · 파이썬 예제 파일 필요', 'genanki는 다른 파이썬 코드가 불러 쓰는 도구 (이 채널 예제: 단어장만들기.py · .bat)'], ['단순한 단어장은 Anki 자체 가져오기로도 됨', 'Anki의 파일 → 가져오기가 CSV·글 파일을 읽음 (Anki 공식 설명서) · 그림·빈칸·여러 장은 genanki가 편함'],
+  const K = [['명령어·화면 없음 · 파이썬 예제 파일 필요', 'genanki는 다른 파이썬 코드가 불러 쓰는 도구 (저희 예제: 단어장만들기.py · .bat)'], ['단순한 단어장은 Anki 자체 가져오기로도 됨', 'Anki의 파일 → 가져오기가 CSV·글 파일을 읽음 (Anki 공식 설명서) · 그림·빈칸·여러 장은 genanki가 편함'],
     ['기본 번호로 다시 만들면 고친 단어가 또 생김', `기본: 단어 ${RES.update.default.notes}개(같은 단어 3쌍) · 앞면으로 번호 고정: ${RES.update.fixed.notes}개`], ['마지막 버전 0.13.1 (2023-11-12)', '그 뒤로 새 버전 없음 (2026-12-01 PyPI 확인)']];
   const cards = K.map((k, i) => { const b = box(110, 330 + i * 150, 1480, 132, 'card', { display: 'flex', alignItems: 'center', gap: '26px', padding: '0 30px' });
     el('div', null, { minWidth: '68px', height: '68px', borderRadius: '16px', background: C.red, color: '#fff', fontWeight: '900', fontSize: '38px', display: 'flex', alignItems: 'center', justifyContent: 'center' }, b, String(i + 1));

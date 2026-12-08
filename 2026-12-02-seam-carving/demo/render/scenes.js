@@ -303,7 +303,7 @@ SCENES.uses = S => {
 SCENES.cons = S => {
   const c = [0, 1, 2, 3, 4].map(S.cue);
   const caps = capsOf(S, [[['아쉬운', '점도'], ['*짚어*', '보겠습니다']], [['①', '명령어·화면'], ['*없음*']], [['②', '빈', '곳이', '적으면'], ['*찌그러짐*']], [['③', '큰', '사진은'], ['*느림*']], [['④', '마지막', '버전'], ['*2022년 11월*']]]);
-  const K = [['명령어·화면 없음 · 파이썬 예제 파일 필요', 'seam-carving은 다른 파이썬 코드가 불러 쓰는 도구 (이 채널 예제: 사진비율바꾸기.py · .bat)'], ['빈 곳이 적으면 주인공이 찌그러짐 · 지킬 곳 정하기', `커피잔 그냥 빼기 → 테두리 찌그러짐 · 9:16(가로의 ${RES.tall_916_pct}% 빼기) → 철탑 겹침`],
+  const K = [['명령어·화면 없음 · 파이썬 예제 파일 필요', 'seam-carving은 다른 파이썬 코드가 불러 쓰는 도구 (저희 예제: 사진비율바꾸기.py · .bat)'], ['빈 곳이 적으면 주인공이 찌그러짐 · 지킬 곳 정하기', `커피잔 그냥 빼기 → 테두리 찌그러짐 · 9:16(가로의 ${RES.tall_916_pct}% 빼기) → 철탑 겹침`],
     [`큰 사진은 느림 · 1920 → 1280px ${BG}초`, `640px 사진 정사각형은 ${SQ}초 (CPU 4개 작업 공간) · 사진 크기를 먼저 줄이면 빨라짐`], ['마지막 버전 1.1.0 (2022-11-12)', '그 뒤로 새 버전 없음 (2026-12-02 PyPI 확인)']];
   const cards = K.map((k, i) => { const b = box(110, 330 + i * 150, 1480, 132, 'card', { display: 'flex', alignItems: 'center', gap: '26px', padding: '0 30px' });
     el('div', null, { minWidth: '68px', height: '68px', borderRadius: '16px', background: C.red, color: '#fff', fontWeight: '900', fontSize: '38px', display: 'flex', alignItems: 'center', justifyContent: 'center' }, b, String(i + 1));

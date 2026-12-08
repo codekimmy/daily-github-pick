@@ -3,7 +3,7 @@
 | 파일 | 하는 일 |
 |---|---|
 | `sample/결재표.hwp` | kordoc GitHub 저장소 `tests/fixtures/textbox-nested/textbox-nested.hwp`(MIT, 글은 모두 합성 — 한/글이 HWP 5.0으로 저장한 21,504바이트 결재표)를 이름만 바꿔 둔 것 |
-| `sample/안내문.md` · `안내문_수정.md` | 이 채널이 만든 가상 가정통신문 21줄(이름·전화번호·이메일 모두 가상, `example.com`) · 수정본은 40명 → 45명, '점심 식사(도시락 지참)' |
+| `sample/안내문.md` · `안내문_수정.md` | 저희가 만든 가상 가정통신문 21줄(이름·전화번호·이메일 모두 가상, `example.com`) · 수정본은 40명 → 45명, '점심 식사(도시락 지참)' |
 | `bench.py` | kordoc 4.25.51로 ① 새 폴더 설치(기본·`--omit=optional`) ② HWP → 글·HWPX·쪽 그림 ③ 메모장 글 → 공문서·되읽기·표기법 검사 ④ 개인정보 가리기(기본·이름 포함) ⑤ 두 문서 대조 ⑥ PDF(Chromium으로 만든 안내문 PDF) → 글 ⑦ 가상 보고서 100개 절 ⑧ 글자 인식 모델·오류 문구·덮어쓰기를 재서 → `results.json`, 결과 파일은 `work/`(커밋하지 않음) |
 | `mkdata.py` | `work/`의 kordoc 실제 쪽 그림을 잘라 줄여 `render/img/`(notice·notice_redact·approval.png), 실제 입출력 글과 측정값 → `render/data.js`(RES·TXT) |
 | `tools_win/한글문서변환.bat` | Windows용: 문서를 끌어다 놓으면 1 글로(.md) · 2 HWPX로(HWP만) · 3 쪽 그림(PNG) · 4 가린 사본 중 골라 같은 폴더에 만듦, 같은 이름이면 `(2)` (UTF-8 · CRLF · `chcp 65001`). 안 명령은 리눅스에서 확인, .bat 자체는 Windows 실행 확인 전 |

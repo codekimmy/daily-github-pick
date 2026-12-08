@@ -31,7 +31,7 @@ terminal.gif → pdf2docx 터미널 시연: pdf2docx 0.5.13 확인 → 가상 �
 ## 1. pdf2docx란 무엇입니까?
 pdf2docx(피디에프 투 독스)는 PDF를 워드 문서(.docx)로 바꿔 주는 무료 오픈소스(누구나 무료로 쓰고 고칠 수 있게 공개된 프로그램)입니다. 2019년에 GitHub 저장소가 만들어졌고, 지금은 PDF 프로그램 회사 Artifex의 GitHub 저장소(ArtifexSoftware/pdf2docx)에서 관리됩니다. GitHub 별은 3,549개, 최신 버전은 2026-05-01에 PyPI에 올라온 0.5.13입니다.
 
-PDF는 어디서 열어도 모양이 같아 주고받기에 좋지만, 글자 하나 고치기가 어렵습니다. pdf2docx는 PDF 쪽마다 글자·표 테두리·그림이 어디에 있는지 읽고, 워드의 문단·표·그림으로 다시 만들어 줍니다. 명령어로 쓰는 도구라서, 명령어 없이 PDF를 끌어다 놓아 쓰는 **.bat 파일과 예제 파일(PDF워드로.py)**을 이 채널 GitHub 저장소에 함께 올려 두었습니다.
+PDF는 어디서 열어도 모양이 같아 주고받기에 좋지만, 글자 하나 고치기가 어렵습니다. pdf2docx는 PDF 쪽마다 글자·표 테두리·그림이 어디에 있는지 읽고, 워드의 문단·표·그림으로 다시 만들어 줍니다. 명령어로 쓰는 도구라서, 명령어 없이 PDF를 끌어다 놓아 쓰는 **.bat 파일과 예제 파일(PDF워드로.py)**을 저희 GitHub 저장소에 함께 올려 두었습니다.
 
 ## 2. 비유로 쉽게 이해하기
 pdf2docx는 **문서 코팅 벗기개**입니다.
@@ -88,7 +88,7 @@ pdf2docx는 **문서 코팅 벗기개**입니다.
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">운영체제</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">Windows 10·11 (64비트)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">필요한 프로그램</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">파이썬 3.12 이상 (시연 3.13) + pdf2docx 0.5.13</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">따로 설치할 것</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">없음 (결과를 열 워드 프로그램: Word·한컴오피스·LibreOffice 등)</td></tr>
-<tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">예제 파일</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">이 채널 GitHub 저장소의 <code>PDF워드로.py</code>·<code>PDF워드로.bat</code> (같은 폴더에)</td></tr>
+<tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">예제 파일</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">저희 GitHub 저장소의 <code>PDF워드로.py</code>·<code>PDF워드로.bat</code> (같은 폴더에)</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">함께 설치되는 것</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">PyMuPDF·python-docx·opencv·numpy 등 19개, 약 467MB</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">화면</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">명령어 도구 · .bat에 PDF를 끌어다 놓아 쓸 수 있음</td></tr>
 <tr><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">인터넷</td><td style="border: 1px solid #bbbbbb; padding: 6px 10px;">설치할 때만 필요 (PDF는 PC 밖으로 나가지 않음)</td></tr>
@@ -202,14 +202,14 @@ A. 시연의 한글 안내문은 글자·띄어쓰기가 모두 남았습니다.
 A. pdf2docx는 내 PC 안에서 바꿉니다. 인터넷은 설치할 때만 필요합니다.
 
 ## 마무리
-pdf2docx는 'PDF밖에 없는데 숫자 하나만 고치고 싶을 때' 문서를 처음부터 다시 만들지 않아도 되게 해 주는 무료 도구입니다. 표와 글 위주의 PDF라면 끌어다 놓는 .bat으로 바꿔 보시고, 바뀐 문서의 띄어쓰기와 쪽 수를 원본과 비교해 보시기 바랍니다. 예제 파일과 시연 코드는 이 채널 GitHub 저장소(codekimmy/daily-github-pick)의 `2026-12-03-pdf2docx` 폴더에 있습니다.
+pdf2docx는 'PDF밖에 없는데 숫자 하나만 고치고 싶을 때' 문서를 처음부터 다시 만들지 않아도 되게 해 주는 무료 도구입니다. 표와 글 위주의 PDF라면 끌어다 놓는 .bat으로 바꿔 보시고, 바뀐 문서의 띄어쓰기와 쪽 수를 원본과 비교해 보시기 바랍니다. 예제 파일과 시연 코드는 저희 GitHub 저장소(codekimmy/daily-github-pick)의 `2026-12-03-pdf2docx` 폴더에 있습니다.
 
 ## ⚠️ 유의사항
 ※ 이 글은 오픈소스 프로젝트를 소개하는 정보 제공용이며, 특정 프로그램 사용을 권하거나 결과를 보장하지 않습니다.
 
 - 글에 나온 실행 결과는 **2026-12-03에 클라우드 작업 공간(리눅스)에서 시연용 가상 PDF로 자동 실행한 시연 결과**입니다. 운영자가 모든 기능을 직접 검증한 것은 아니며, 버전이나 내 PC 환경(Windows·PDF를 만든 프로그램·워드 프로그램 등)에 따라 다를 수 있습니다.
 - 별 수·버전·기능은 작성 시점 기준이며 바뀔 수 있습니다. 설치 전에 공식 GitHub 저장소를 꼭 확인하시기 바랍니다.
-- 이 채널은 pdf2docx 제작자와 관련이 없고, 광고·제휴가 아닙니다. 프로그램은 제작자의 라이선스(pdf2docx MIT, 함께 설치되는 PyMuPDF AGPL-3.0 또는 상용)를 따릅니다.
+- 저희는 pdf2docx 제작자와 관련이 없고, 광고·제휴가 아닙니다. 프로그램은 제작자의 라이선스(pdf2docx MIT, 함께 설치되는 PyMuPDF AGPL-3.0 또는 상용)를 따릅니다.
 - 프로그램 설치·사용으로 생기는 문제(파일 손상, 데이터 손실, 보안 문제 등)의 책임은 사용자에게 있습니다. 중요한 파일은 먼저 백업하고, 공식 GitHub 저장소·PyPI에서만 받으시기 바랍니다.
 - 원본 PDF는 따로 보관하고, 바뀐 워드 문서의 띄어쓰기·표·쪽 수를 원본과 꼭 비교하시기 바랍니다. 다른 사람이 만든 문서를 고쳐 원본처럼 쓰거나 공문서·증명서를 고치면 문제 될 수 있으니 고친 문서임을 밝히시기 바랍니다.
 

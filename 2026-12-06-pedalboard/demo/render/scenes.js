@@ -3,7 +3,7 @@
 //   WAVE·PITCH·SPEC·LEVEL 은 pedalboard 가 실제로 만든 결과 소리 파일(demo/work/out/)에서 mkdata.py 가 잰 값
 // 시간: 모두 S.cue(i)(자막 i 의 시작 초) 기준 → 음성 길이에 맞춰 구간이 바뀌어도 그대로 따라감
 // 롱폼 14개 장 + 숏폼 5장면 모두 직접 만듦 (기본 장면 없음), end 를 뺀 모든 장·장면에 냥봇(2~4번 반응)
-// 비유 하나: '소리 효과 페달 발판' — 녹음이 효과 페달(울림·높이·크기)을 차례로 지나가며 바뀜
+// 비유 하나: '소리 효과 페달 발판' — 가상 목소리가 효과 페달(울림·높이·소리 크기)을 차례로 거치면서 바뀜
 // 이 편에서 새로 만든 연출: 소리 모양 카드(waveCard — 실제 결과 파일의 소리 최고점 막대, 초 눈금·빨간 자르는 선·주황 여운 구간)
 //   · 효과 페달(pedal — 발로 밟는 이펙터 상자, 켜지면 불이 들어옴) + 페달 줄(소리 점이 케이블을 따라 지나감)
 //   · 높이 선 그래프(pitchGraph — 0.05초마다 목소리 높이 점) · 높낮이 막대(specBars — 낮은 소리 → 높은 소리 28칸, 3.4kHz 선)
@@ -478,7 +478,7 @@ SCENES.s_limit = S => {
   const ex = box(L.x, S.V ? 1060 : 340, S.V ? 940 : 540, S.V ? 330 : 400, 'card', { padding: '30px 36px', background: '#E2F3EA' });
   if (!S.V) ex.style.left = '1050px';
   label(36, 26, '✓ 예제 파일', 40, ex, { color: C.green }); el('div', 'mono', { position: 'absolute', left: '36px', top: '100px', right: '30px', fontSize: '30px', lineHeight: '1.6' }, ex, 'py 소리효과.py<br>내녹음.wav 다람쥐');
-  const hn = hand('이 채널 GitHub 저장소', S.V ? 300 : 1060, S.V ? 1420 : 760, 40, -4);
+  const hn = hand('저희 GitHub 저장소', S.V ? 300 : 1060, S.V ? 1420 : 760, 40, -4);
   const nb = NBX(S);
   return t => {
     cap.render(t);

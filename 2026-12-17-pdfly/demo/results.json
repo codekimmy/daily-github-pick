@@ -1,0 +1,223 @@
+{
+ "date": "2026-12-17",
+ "env": "리눅스 클라우드 작업 공간 · CPU 2개 · 그래픽카드 없음 · Python 3.13.18",
+ "install": {
+  "sec": 5.4,
+  "mb": 126.5,
+  "deps": 36,
+  "dep_names": [
+   "annotated-doc",
+   "annotated-types",
+   "arabic-reshaper",
+   "asn1crypto",
+   "attrs",
+   "bcrypt",
+   "brotli",
+   "certifi",
+   "cffi",
+   "charset-normalizer",
+   "cryptography",
+   "endesive",
+   "fonttools",
+   "fpdf2",
+   "idna",
+   "invoke",
+   "lxml",
+   "markdown-it-py",
+   "mdurl",
+   "paramiko",
+   "pillow",
+   "pycparser",
+   "pydantic",
+   "pydantic_core",
+   "Pygments",
+   "pykcs11",
+   "PyNaCl",
+   "pypdf",
+   "python-bidi",
+   "requests",
+   "rich",
+   "shellingham",
+   "typer",
+   "typing_extensions",
+   "typing-inspection",
+   "urllib3"
+  ],
+  "version": "pdfly 0.7.1 ·   using pypdf==7.4.0",
+  "rc": 0
+ },
+ "merge": {
+  "sec": 0.62,
+  "rc": 0,
+  "inputs": [
+   {
+    "name": "01_의료비_영수증.pdf",
+    "pages": 1,
+    "bytes": 31150
+   },
+   {
+    "name": "02_교육비_납입증명서.pdf",
+    "pages": 2,
+    "bytes": 34074
+   },
+   {
+    "name": "03_기부금_영수증.pdf",
+    "pages": 1,
+    "bytes": 28149
+   },
+   {
+    "name": "04_안경구입_영수증.pdf",
+    "pages": 1,
+    "bytes": 30000
+   }
+  ],
+  "out": {
+   "pages": 5,
+   "bytes": 121982,
+   "first": [
+    "의료비 납입 영수증",
+    "교육비 납입 증명서 (1/2)",
+    "교육비 납입 증명서 (2/2)",
+    "기부금 영수증",
+    "안경 구입 영수증"
+   ],
+   "size_cm": [
+    21.0,
+    29.7
+   ]
+  },
+  "out_name": "연말정산_제출서류.pdf"
+ },
+ "remove": {
+  "sec": 0.58,
+  "rc": 0,
+  "cmd_ranges": "1 6:8",
+  "human": "2, 7, 8쪽",
+  "in": {
+   "pages": 8,
+   "bytes": 50825,
+   "first": [
+    "12월 관리비 안내",
+    "광고",
+    "난방비 안내",
+    "주차 안내",
+    "공사 안내",
+    "분리수거 안내",
+    "광고",
+    "(이 쪽은 비워 두었습니다)"
+   ],
+   "size_cm": [
+    21.0,
+    29.7
+   ]
+  },
+  "out": {
+   "pages": 5,
+   "bytes": 49294,
+   "first": [
+    "12월 관리비 안내",
+    "난방비 안내",
+    "주차 안내",
+    "공사 안내",
+    "분리수거 안내"
+   ],
+   "size_cm": [
+    21.0,
+    29.7
+   ]
+  }
+ },
+ "photos": {
+  "sec": 0.81,
+  "rc": 0,
+  "in": [
+   {
+    "name": "영수증 사진 1.jpg",
+    "bytes": 294416,
+    "px": [
+     3000,
+     4000
+    ]
+   },
+   {
+    "name": "영수증 사진 2.jpg",
+    "bytes": 294158,
+    "px": [
+     3000,
+     4000
+    ]
+   },
+   {
+    "name": "영수증 사진 3.jpg",
+    "bytes": 290475,
+    "px": [
+     3000,
+     4000
+    ]
+   }
+  ],
+  "out": {
+   "pages": 3,
+   "bytes": 881342,
+   "first": [
+    "",
+    "",
+    ""
+   ],
+   "size_cm": [
+    105.8,
+    141.1
+   ]
+  }
+ },
+ "password": {
+  "cat_rc": 1,
+  "cat_err": [
+   "│ ❱ 127 │   │   raise RuntimeError(f\"Error while reading {filename}\") from     │",
+   "RuntimeError: Error while reading "
+  ],
+  "decrypt_sec": 0.63,
+  "decrypt_rc": 0,
+  "wrong_rc": 1,
+  "wrong_msg": "Error: Invalid password.",
+  "merge_after_rc": 0,
+  "merge_after_pages": 6
+ },
+ "zero": {
+  "rc": 0,
+  "left_first": [
+   "12월 관리비 안내",
+   "광고",
+   "주차 안내",
+   "공사 안내",
+   "분리수거 안내",
+   "광고",
+   "(이 쪽은 비워 두었습니다)"
+  ]
+ },
+ "out_of_range": {
+  "rc": 0,
+  "msg": "WARNING: Page range 9 is out of bounds",
+  "pages": 8
+ },
+ "overwrite": {
+  "rc": 0,
+  "asked": false,
+  "now_pages": 1
+ },
+ "big": {
+  "files": 30,
+  "sec": 0.74,
+  "rc": 0,
+  "pages": 240,
+  "mb": 1.52,
+  "in_mb": 1.52
+ },
+ "hwp": {
+  "rc": 1,
+  "err": [
+   "RuntimeError: Error while reading "
+  ]
+ },
+ "original_kept": true
+}
